@@ -1,0 +1,249 @@
+<title>Cartes Révolution et partis</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap">
+<style>
+/* Mise en page : une colonne de lecture, carte centrale, barre de progression Leitner en haut. */
+:root{
+  --bg:#f3f5f8; --surface:#ffffff; --fg:#17202e; --muted:#5b6678; --line:#d9dee7;
+  --accent:#a61b3a; --accent-fg:#ffffff; --ok:#1f7a4d; --ok-bg:#e3f3ea; --mid:#9a6700; --bad:#b42318; --bad-bg:#fbe9e7; --soft:#eef1f6;
+  --serif:'Newsreader',Georgia,serif; --sans:'Instrument Sans',system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#10151d; --surface:#18202b; --fg:#e8ecf2; --muted:#9aa5b6; --line:#2b3544;
+  --accent:#ff6b86; --accent-fg:#1a0a0f; --ok:#5fd19a; --ok-bg:#12301f; --mid:#e0b04a; --bad:#ff8f84; --bad-bg:#3a1a17; --soft:#202a37; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#10151d; --surface:#18202b; --fg:#e8ecf2; --muted:#9aa5b6; --line:#2b3544;
+  --accent:#ff6b86; --accent-fg:#1a0a0f; --ok:#5fd19a; --ok-bg:#12301f; --mid:#e0b04a; --bad:#ff8f84; --bad-bg:#3a1a17; --soft:#202a37; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:16px;line-height:1.5;
+  padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px));padding-block:20px 48px}
+main{max-width:720px;margin:0 auto;display:flex;flex-direction:column;gap:18px}
+header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px}
+h1{font-family:var(--serif);font-weight:500;font-size:1.6rem;margin:0;text-wrap:balance}
+.sub{color:var(--muted);font-size:.9rem}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.seg{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--surface)}
+.seg button{border:0;background:none;color:var(--fg);font:inherit;font-size:.88rem;padding:7px 12px;cursor:pointer;min-height:40px}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-fg)}
+select{font:inherit;font-size:.88rem;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--fg);min-height:40px;max-width:100%}
+.boxes{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:6px 8px;font-size:.78rem;color:var(--muted);text-align:center}
+.box b{display:block;font-size:1.1rem;color:var(--fg);font-variant-numeric:tabular-nums}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:22px;display:flex;flex-direction:column;gap:16px;min-width:0}
+.theme{font-size:.8rem;color:var(--muted);display:flex;justify-content:space-between;gap:8px}
+.q{font-family:var(--serif);font-size:1.45rem;line-height:1.3;margin:0;text-wrap:balance}
+textarea{width:100%;min-height:140px;resize:vertical;font:inherit;font-size:1rem;padding:12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg)}
+textarea:focus,button:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.btn{font:inherit;font-weight:600;font-size:.95rem;border-radius:8px;padding:10px 16px;min-height:44px;cursor:pointer;border:1px solid var(--line);background:var(--surface);color:var(--fg)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-fg)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.hint{color:var(--muted);font-size:.85rem;margin:0}
+.score{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.score strong{font-size:1.5rem;font-variant-numeric:tabular-nums}
+.pts{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.pt{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--soft);cursor:pointer;text-align:left;font:inherit;color:var(--fg);width:100%}
+.pt[aria-pressed="true"]{background:var(--ok-bg);border-color:var(--ok)}
+.pt .mk{flex:none;width:22px;height:22px;border-radius:50%;border:2px solid var(--muted);display:grid;place-items:center;font-size:.8rem;margin-top:1px}
+.pt[aria-pressed="true"] .mk{border-color:var(--ok);background:var(--ok);color:var(--surface)}
+.pt .auto{font-size:.75rem;color:var(--muted);display:block}
+.mine{background:var(--soft);border-radius:8px;padding:10px 12px;font-size:.92rem;color:var(--muted);white-space:pre-wrap;overflow-wrap:anywhere}
+.stats{font-size:.88rem;color:var(--muted);display:flex;flex-wrap:wrap;gap:6px 18px}
+details{font-size:.9rem;color:var(--muted)}
+summary{cursor:pointer;min-height:32px}
+code{background:var(--soft);padding:1px 5px;border-radius:4px;font-size:.85em}
+.empty{text-align:center;padding:30px 10px;color:var(--muted)}
+@media (prefers-reduced-motion:no-preference){.card{animation:in .18s ease-out}@keyframes in{from{opacity:.4}to{opacity:1}}}
+</style>
+
+<main>
+  <header>
+    <h1>Cartes de rappel actif</h1>
+    <span class="sub" id="chapName">Politique et idées de révolution : partis et révolution (1871-1936)</span>
+  </header>
+
+  <div class="bar">
+    <div class="seg" role="group" aria-label="File de cartes">
+      <button id="m-due" aria-pressed="true">À revoir</button>
+      <button id="m-err" aria-pressed="false">Mes erreurs</button>
+      <button id="m-all" aria-pressed="false">Toutes</button>
+    </div>
+    <select id="themeSel" aria-label="Thème"></select>
+  </div>
+
+  <div class="boxes" id="boxes" aria-label="Boîtes de Leitner"></div>
+
+  <section class="card" id="card" aria-live="polite"></section>
+
+  <div class="stats" id="stats"></div>
+
+  <details>
+    <summary>Comment ça marche et comment l'héberger</summary>
+    <p>Tu réponds d'abord, la correction s'affiche ensuite sous forme de points clés. Le score compte les idées présentes, pas la formulation ni l'ordre. Les mots-clés cochent automatiquement ce que tu as couvert; tu peux corriger à la main. Une bonne réponse (80 % ou plus) fait monter la carte d'une boîte, une réponse faible la renvoie en boîte 1. Les boîtes hautes reviennent plus rarement: 1 = tout de suite, 2 = 1 jour, 3 = 3 jours, 4 = 7 jours, 5 = 14 jours.</p>
+    <p>Pour GitHub Pages: dépose ce fichier sous le nom <code>index.html</code> dans un dépôt, puis Settings, Pages, branche <code>main</code>. Les questions sont dans le tableau <code>CARDS</code> en bas du fichier; pour un nouveau chapitre, ajoute des objets au même format ou duplique le fichier. Ta progression reste dans le navigateur de l'appareil utilisé.</p>
+  </details>
+</main>
+
+<script>
+const CHAPTER="rev-partis";
+const CARDS=[
+{id:"v-iiirep",theme:"Révolution : 1871-1905",q:"Comment la IIIe République (1871-1905) s'enracine-t-elle sans raviver la flamme révolutionnaire ?",points:[
+ {t:"« République des partis » : parlementarisme et compromis partisan qui canalisent, voire étouffent, l'idéal de transformation radicale",kw:["republique des partis","parlementarisme","compromis","canalis"]},
+ {t:"Opportunistes (Gambetta, Ferry) : rassurer la France rurale et conservatrice, négocier avec les monarchistes modérés",kw:["opportuniste","gambetta","ferry","rural","monarchiste"]},
+ {t:"Lois constitutionnelles de 1875 : régime parlementaire bicaméral, Sénat conservateur (« chambre de résistance ») ; refus des Révolutions (la Commune = chaos) mais acceptation des acquis de 1789",
+  kw:["1875","bicameral","senat","resistance","commune","1789"]},
+ {t:"Amendement Wallon (30 janvier 1875) : le mot « République » devient officiel, le mot « Révolution » n'est plus employé",kw:["wallon","30 janvier","1875","republique officiel"]}]},
+{id:"v-1789",theme:"Révolution : 1871-1905",q:"Comment les républicains constitutionnalisent-ils l'héritage de 1789 et « clôturent-ils la Révolution » ?",points:[
+ {t:"Libertés inscrites dans le droit : presse et réunion (1881), liberté syndicale (loi Waldeck-Rousseau, 1884)",kw:["presse","reunion","1881","syndical","waldeck","1884"]},
+ {t:"Lois scolaires (1881-1882) : école primaire gratuite, laïque et obligatoire, pour arracher les consciences à l'Église (jugée royaliste) et former des citoyens dévoués à la République",kw:["1881","1882","gratuite","laique","obligatoire","eglise"]},
+ {t:"Symboles : la Marseillaise hymne national (1879), le 14 juillet fête nationale (1880)",kw:["marseillaise","1879","14 juillet","1880"]},
+ {t:"« Clore la Révolution » (Gambetta, Ferry) : prouver que la République = ordre, propriété, légalité ; les radicaux de Clemenceau : « la Révolution est un bloc », réformes plus profondes (séparation Église/État, impôt sur le revenu, amnistie des communards)",kw:["clore","clemenceau","bloc","separation","impot sur le revenu","amnistie","communard"]},
+ {t:"La Révolution ne se fait plus dans la rue par les armes : elle se prolonge et s'achève pacifiquement par les lois",kw:["rue","armes","pacifique","lois"]}]},
+{id:"v-boulang",theme:"Révolution : boulangisme",q:"Qu'est-ce que le boulangisme (1886-1889) et la « révolution de droite » ?",points:[
+ {t:"Basculement du nationalisme (historiquement de gauche et jacobin) vers la droite antiparlementaire : naissance de l'idée d'une « révolution de droite »",kw:["nationalisme","gauche","jacobin","droite","antiparlementaire","revolution de droite"]},
+ {t:"Populisme : colère contre les élites (« opportunistes ») jugées corrompues (scandale des Décorations, 1887) ; unit ouvriers parisiens, blanquistes et monarchistes ; devise « Dissolution, Révision, Constituante »",kw:["populisme","corrompu","decorations","1887","blanquiste","dissolution","revision","constituante"]},
+ {t:"Césarisme : culte du chef, homme providentiel (le général Boulanger), lien direct peuple-dirigeant sans intermédiaires parlementaires",kw:["cesarisme","chef","providentiel","boulanger","direct"]},
+ {t:"Déroulède (Ligue des patriotes, nationalisme revanchard, république autoritaire et plébiscitaire) ; Barrès (« nationalisme de la terre et des morts », fibre sociale + rejet des étrangers)",kw:["deroulede","ligue des patriotes","revanchard","barres","terre et des morts","etranger"]},
+ {t:"Droite offensive (ligues de masse, rue, propagande) : matrice des extrêmes droites du XXe siècle, jusqu'à la « Révolution nationale » (Vichy)",kw:["offensive","ligue","matrice","extreme droite","vichy","revolution nationale"]}]},
+{id:"v-sfio",theme:"Révolution : socialisme",q:"Comment naît la SFIO (1905) et quelle est la synthèse de Jaurès ?",points:[
+ {t:"Avant 1905, socialisme fragmenté : réformistes (Jaurès) pour l'intégration au jeu républicain vs révolutionnaires (Guesde) pour la rupture avec le capitalisme",kw:["fragment","reformiste","jaures","revolutionnaire","guesde","rupture"]},
+ {t:"Sous la pression de la IIe Internationale, union au congrès du Globe (avril 1905) : SFIO (Section française de l'Internationale ouvrière)",kw:["internationale","globe","1905","sfio"]},
+ {t:"Synthèse jaurésienne : réforme républicaine comme moyen (participer aux élections, lois de progrès social ; démocratie politique = tremplin vers la démocratie sociale)",kw:["reforme","moyen","elections","progres social","tremplin","democratie sociale"]},
+ {t:"…et finalité révolutionnaire collectiviste comme but ultime (parti de lutte des classes, abolition du capitalisme) ; unité jusqu'à Tours (1920)",kw:["finalite","collectiviste","lutte des classes","abolition","capitalisme","1920"]}]},
+{id:"v-tours",theme:"Révolution : socialisme",q:"Que se passe-t-il au congrès de Tours (décembre 1920) ?",points:[
+ {t:"Contexte : après la Première Guerre mondiale et la Révolution russe de 1917, débat sur l'adhésion à la IIIe Internationale communiste (Komintern) de Lénine",kw:["1917","guerre","troisieme internationale","iiie internationale","komintern","lenine"]},
+ {t:"SFIO (Léon Blum) : garder « la vieille maison », socialisme démocratique, républicain, réformiste, refus de la soumission aux directives soviétiques",kw:["blum","vieille maison","democratique","reformiste","soviet"]},
+ {t:"SFIC (Marcel Cachin), futur PCF : alignement sur la Révolution d'Octobre, acceptation des « 21 conditions » de Lénine",kw:["sfic","cachin","pcf","octobre","21 conditions","bolchevi"]},
+ {t:"La majorité suit Moscou, la minorité reste à la SFIO : gauche durablement divisée en deux partis concurrents pendant tout le XXe siècle",kw:["majorite","moscou","minorite","divis","deux partis","xxe"]}]},
+{id:"v-lenin",theme:"Révolution : socialisme",q:"Oppose le modèle parlementaire (SFIO) et le modèle léniniste (PC) : que signifie la « bolchevisation » ?",points:[
+ {t:"Modèle parlementaire : parti de cadres et d'élus, priorité aux élections, action décentralisée, action au sein des institutions de la République",kw:["cadres","elus","elections","decentralis","institutions"]},
+ {t:"Modèle léniniste : parti de militants professionnels, tourné vers la révolution, ultra-centralisé et discipliné, « avant-garde » pour renverser le système bourgeois",kw:["militants professionnels","revolution","centralis","discipline","avant-garde"]},
+ {t:"Centralisme démocratique : la base discute et élit les délégués, mais une fois la décision prise au sommet elle s'applique à tous ; minorités soumises, tendances interdites",kw:["centralisme democratique","base","sommet","minorite","tendance"]},
+ {t:"Cellules d'usines : le parti quitte la section territoriale pour les lieux de production, pour mener la lutte des classes et couper les militants de la « démocratie bourgeoise »",kw:["cellule","usine","section territoriale","lieux de production","lutte des classes"]}]},
+{id:"v-6fev",theme:"Révolution : années 1930",q:"Que s'est-il passé le 6 février 1934 et quelles en sont les suites ?",points:[
+ {t:"Causes : Grande Dépression, instabilité ministérielle, scandale Stavisky ; limogeage du préfet de police Jean Chiappe (apprécié à droite) qui pousse ligues, nationalistes et anciens combattants à manifester",kw:["depression","instabilite","stavisky","chiappe","ligues","anciens combattants"]},
+ {t:"Manifestants place de la Concorde marchant sur le Palais Bourbon : émeute sanglante, environ 15 à 19 morts et plus de 1 500 blessés",kw:["concorde","bourbon","15","19","1 500","1500","morts","blesses"]},
+ {t:"Daladier obtient la confiance le soir même mais démissionne le 7 février par apaisement",kw:["daladier","confiance","demission","7 fevrier"]},
+ {t:"La gauche y voit une tentative de coup d'État fasciste (modèle Mussolini, Hitler) : dès le 9 février, manifestations unitaires, réflexe de défense républicaine et antifasciste",kw:["coup d'etat","fascis","mussolini","hitler","9 fevrier","unitaire","antifascis"]}]},
+{id:"v-ligues",theme:"Révolution : années 1930",q:"Que sont les ligues des années 1930 (Croix-de-Feu, PPF) ?",points:[
+ {t:"Contestation radicale de la IIIe République : organisation de masse (Croix-de-Feu du colonel de La Rocque, Parti populaire français de Jacques Doriot), des centaines de milliers de membres",kw:["croix-de-feu","croix de feu","la rocque","ppf","doriot","masse","centaines de milliers"]},
+ {t:"Encadrement strict : structure paramilitaire, défilés en uniforme, discipline inspirée des fascismes européens",kw:["paramilitaire","uniforme","discipline","fascis"]},
+ {t:"Culte du chef : autorité absolue d'un leader charismatique, obéissance aveugle au sauveur de la nation ; pouvoir de la rue contre « la peur rouge »",kw:["culte du chef","autorite absolue","charismatique","obeissance","rue","peur rouge"]},
+ {t:"Renverser la « Gueuse » (la IIIe République, jugée faible, corrompue, instable) pour un régime autoritaire, nationaliste et vertical, par une révolution de la masse portée par la rue",kw:["gueuse","antiparlementarisme","autoritaire","nationaliste","vertical","rue"]}]},
+{id:"v-fp",theme:"Révolution : années 1930",q:"Pourquoi le Front populaire (1936) est-il une « révolution par les urnes » ?",points:[
+ {t:"Alliance électorale PC (SFIC), SFIO et Parti radical contre le fascisme, mot d'ordre « Pain, Paix, Liberté »",kw:["sfic","communiste","sfio","radical","pain","paix","liberte"]},
+ {t:"Victoire aux législatives de mai 1936 : Léon Blum (SFIO) à la tête du gouvernement ; expression de la presse de gauche pour contrebalancer les ligues (révolution de la rue)",kw:["mai 1936","blum","urnes","presse de gauche","ligues"]},
+ {t:"Grève générale « joyeuse » spontanée (environ 2 millions de travailleurs) avec occupation des usines",kw:["greve","2 millions","occupation","usines","joyeuse"]},
+ {t:"Accords de Matignon (juin 1936, patrons, CGT) : semaine de 48 à 40 heures sans baisse de salaire, deux semaines de congés payés, droit syndical, fortes hausses de salaires",kw:["matignon","juin 1936","40 heures","conges payes","droit syndical","salaires"]},
+ {t:"Bilan : la gauche se redivise : socialistes et radicaux = les urnes permettent des avancées ; communistes = la grève et la Révolution obtiennent les acquis",kw:["redivise","socialiste","radical","urnes","communiste","greve"]}]},
+];
+
+/* ---------- état ---------- */
+const KEY="cartes:"+CHAPTER;
+const BOX_DAYS=[0,1,3,7,14], DAY=86400000;
+let S={cards:{},log:[]};
+try{const r=localStorage.getItem(KEY); if(r) S=JSON.parse(r)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const st=id=>S.cards[id]||(S.cards[id]={box:1,due:0,last:null,tries:0});
+
+let mode="due", theme="", queue=[], cur=null, revealed=false, ticks=[], auto=[];
+
+const $=id=>document.getElementById(id);
+const norm=s=>s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[’']/g," ").replace(/\s+/g," ");
+
+function pool(){
+  const now=Date.now();
+  return CARDS.filter(c=>(!theme||c.theme===theme)).filter(c=>{
+    const s=st(c.id);
+    if(mode==="all") return true;
+    if(mode==="err") return s.last!==null && s.last<0.8;
+    return s.due<=now;
+  });
+}
+function nextCard(){
+  queue=pool();
+  cur=queue.length?queue[Math.floor(Math.random()*queue.length)]:null;
+  if(cur&&queue.length>1&&cur.id===lastId){ cur=queue.find(c=>c.id!==lastId)||cur }
+  revealed=false; render();
+}
+let lastId=null;
+
+function check(card,text){
+  const t=norm(text);
+  return card.points.map(p=>p.kw.some(k=>t.includes(norm(k))));
+}
+
+function render(){
+  renderBoxes(); renderStats();
+  const el=$("card");
+  if(!cur){
+    el.innerHTML='<div class="empty"><p><strong>'+(mode==="err"?"Aucune erreur à retravailler.":mode==="all"?"Aucune carte.":"Rien à revoir pour le moment.")+'</strong></p><p>'+(mode==="due"?"Passe en « Toutes » pour continuer à t'entraîner.":"")+'</p></div>';
+    return;
+  }
+  const s=st(cur.id);
+  let h='<div class="theme"><span>'+cur.theme+'</span><span>Boîte '+s.box+' sur 5</span></div><h2 class="q">'+cur.q+'</h2>';
+  if(!revealed){
+    h+='<textarea id="ans" placeholder="Écris ta réponse ici, ou dicte-la. Les idées comptent, pas la formulation." aria-label="Ta réponse"></textarea>'
+     +'<div class="row"><button class="btn primary" id="go" disabled>Valider ma réponse</button><button class="btn" id="mic">Dicter</button><button class="btn" id="skip">Passer</button></div>'
+     +'<p class="hint" id="micMsg">La correction reste cachée tant que tu n\'as pas répondu.</p>';
+  }else{
+    const n=ticks.filter(Boolean).length,tot=cur.points.length,pct=Math.round(100*n/tot);
+    h+='<div class="mine"><b>Ta réponse :</b>\n'+esc($("ans")?$("ans").value:window._lastAns||"")+'</div>'
+     +'<div class="score"><strong style="color:'+(pct>=80?'var(--ok)':pct>=50?'var(--mid)':'var(--bad)')+'">'+n+' / '+tot+'</strong><span>points clés couverts ('+pct+' %). Corrige les cases si besoin.</span></div>'
+     +'<ul class="pts">'+cur.points.map((p,i)=>'<li><button class="pt" data-i="'+i+'" aria-pressed="'+ticks[i]+'"><span class="mk">'+(ticks[i]?'✓':'')+'</span><span>'+p.t+(auto[i]?'<span class="auto">détecté dans ta réponse</span>':'')+'</span></button></li>').join('')+'</ul>'
+     +'<div class="row"><button class="btn primary" id="next">Carte suivante</button></div>';
+  }
+  el.innerHTML=h;
+  if(!revealed){
+    const ta=$("ans"),go=$("go");
+    ta.addEventListener("input",()=>{go.disabled=ta.value.trim().length<8});
+    go.onclick=()=>{window._lastAns=ta.value;auto=check(cur,ta.value);ticks=auto.slice();revealed=true;render()};
+    $("skip").onclick=()=>{lastId=cur.id;nextCard()};
+    $("mic").onclick=dictate;
+    ta.focus({preventScroll:true});
+  }else{
+    document.querySelectorAll(".pt").forEach(b=>b.onclick=()=>{const i=+b.dataset.i;ticks[i]=!ticks[i];auto[i]=false;render()});
+    $("next").onclick=finish;
+  }
+}
+function esc(s){return s.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]))}
+
+function finish(){
+  const s=st(cur.id),r=ticks.filter(Boolean).length/cur.points.length;
+  s.last=r; s.tries++;
+  s.box = r>=0.8 ? Math.min(5,s.box+1) : r<0.5 ? 1 : s.box;
+  s.due = Date.now()+BOX_DAYS[s.box-1]*DAY;
+  if(r<0.8 && s.box===1) s.due=Date.now();
+  S.log.push({id:cur.id,r,t:Date.now()}); if(S.log.length>500) S.log.shift();
+  save(); lastId=cur.id; nextCard();
+}
+
+function dictate(){
+  const msg=$("micMsg"),SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR){msg.textContent="La dictée n'est pas disponible dans ce navigateur. Utilise le micro du clavier de ton téléphone.";return}
+  try{
+    const r=new SR();r.lang="fr-FR";r.interimResults=false;r.continuous=false;
+    r.onresult=e=>{const ta=$("ans");ta.value=(ta.value+" "+e.results[0][0].transcript).trim();ta.dispatchEvent(new Event("input"));msg.textContent="Dictée ajoutée."};
+    r.onerror=()=>{msg.textContent="Micro indisponible ici. Il fonctionne sur ta page GitHub, ou avec le micro du clavier."};
+    r.start();msg.textContent="J'écoute…";
+  }catch(e){msg.textContent="Micro indisponible ici."}
+}
+
+function renderBoxes(){
+  const c=[0,0,0,0,0];CARDS.forEach(x=>c[st(x.id).box-1]++);
+  $("boxes").innerHTML=c.map((n,i)=>'<div class="box">Boîte '+(i+1)+'<b>'+n+'</b></div>').join("");
+}
+function renderStats(){
+  const seen=CARDS.filter(c=>st(c.id).tries>0).length;
+  const last=S.log.slice(-20);const avg=last.length?Math.round(100*last.reduce((a,b)=>a+b.r,0)/last.length):null;
+  $("stats").innerHTML='<span>'+seen+' / '+CARDS.length+' cartes vues</span><span>'+pool().length+' dans cette file</span>'+(avg===null?'':'<span>Moyenne des 20 dernières : '+avg+' %</span>');
+}
+
+/* ---------- commandes ---------- */
+function setMode(m){mode=m;["due","err","all"].forEach(k=>$("m-"+k).setAttribute("aria-pressed",String(k===m)));nextCard()}
+$("m-due").onclick=()=>setMode("due");$("m-err").onclick=()=>setMode("err");$("m-all").onclick=()=>setMode("all");
+const themes=[...new Set(CARDS.map(c=>c.theme))];
+$("themeSel").innerHTML='<option value="">Tous les thèmes</option>'+themes.map(t=>'<option>'+t+'</option>').join("");
+$("themeSel").onchange=e=>{theme=e.target.value;nextCard()};
+nextCard();
+</script>
