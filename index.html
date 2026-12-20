@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Mes révisions</title>
+<meta name="claude:search" content="Page d'accueil d'un site de révision en français : une toile de navigation avec quatre espaces (cartes de révision des cours, cartes de culture générale, cartes mentales, fiches de synthèse), chacun ouvrant sa propre toile de matières. Fond quadrillé de points, clair et sombre.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap">
+<style>
+:root{--bg:#f3f5f8;--surface:#fff;--fg:#17202e;--muted:#5b6678;--line:#d9dee7;--soft:#eef1f6;--dot:#cfd6e2;--accent:#a61b3a;--accent-fg:#fff;
+--c1:#b4232f;--c2:#1f6f8b;--c3:#6a4c93;--c4:#2f7d4f;--c5:#a8650f;--c6:#3b5bb5;
+--serif:'Newsreader',Georgia,serif;--sans:'Instrument Sans',system-ui,sans-serif;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10151d;--surface:#18202b;--fg:#e8ecf2;--muted:#9aa5b6;--line:#2b3544;--soft:#202a37;--dot:#2a3442;--accent:#ff6b86;--accent-fg:#1a0a0f;
+--c1:#ff7b87;--c2:#5fc3e0;--c3:#b79ae0;--c4:#6fd49a;--c5:#e8b04a;--c6:#8aa5ff;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#10151d;--surface:#18202b;--fg:#e8ecf2;--muted:#9aa5b6;--line:#2b3544;--soft:#202a37;--dot:#2a3442;--accent:#ff6b86;--accent-fg:#1a0a0f;
+--c1:#ff7b87;--c2:#5fc3e0;--c3:#b79ae0;--c4:#6fd49a;--c5:#e8b04a;--c6:#8aa5ff;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 var(--sans);padding-block:18px 48px;padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px))}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+main{max-width:1040px;margin:0 auto}
+.crumbs{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:.9rem;color:var(--muted);min-height:32px}
+.crumbs a{color:var(--muted);text-decoration:none}.crumbs a:hover{color:var(--accent)}
+.crumbs b{color:var(--fg);font-weight:600}
+h1{font:500 1.9rem/1.2 var(--serif);margin:8px 0 4px;text-wrap:balance}
+.lead{color:var(--muted);margin:0 0 16px;max-width:62ch}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.canvas{position:relative;border:1px solid var(--line);border-radius:14px;padding:28px;background-color:var(--surface);background-image:radial-gradient(var(--dot) 1.2px,transparent 1.3px);background-size:22px 22px;overflow:hidden}
+.grid{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 26px}
+.hub{position:relative;grid-column:1/-1;justify-self:center;background:var(--accent);color:var(--accent-fg);font:500 1.25rem/1.2 var(--serif);padding:14px 26px;border-radius:999px;box-shadow:0 0 0 6px var(--surface)}
+.tile{position:relative;display:flex;flex-direction:column;gap:6px;min-width:0;background:var(--surface);border:1px solid var(--line);border-left:6px solid var(--col,var(--accent));border-radius:12px;padding:16px 18px;text-decoration:none;color:var(--fg);transition:transform .12s,border-color .12s}
+a.tile:hover{transform:translateY(-2px);border-color:var(--col)}
+.tile h2{font:500 1.25rem/1.25 var(--serif);margin:0}
+.tile p{margin:0;color:var(--muted);font-size:.93rem}
+.meta{margin-top:auto;padding-top:6px;font-size:.85rem;font-weight:600;color:var(--col,var(--accent))}
+.tile.soon{border-style:dashed;border-left:6px solid var(--col);background:transparent;opacity:.8}
+.tile.soon .meta{color:var(--muted);font-weight:500}
+.tile .links{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:4px}
+.tile .links a{color:var(--col);font-size:.88rem;font-weight:600;text-decoration:none}
+.tile .links a:hover{text-decoration:underline}
+.rowgrid{position:relative;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+.note{position:relative;margin:20px 0 0;background:var(--soft);border-radius:10px;padding:12px 14px;color:var(--muted);font-size:.92rem}
+.btn{display:inline-block;margin-top:14px;font:inherit;font-weight:600;font-size:.92rem;border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:8px;padding:9px 14px;min-height:42px;text-decoration:none}
+.btn:hover{border-color:var(--accent);color:var(--accent)}
+@media (max-width:640px){.grid{grid-template-columns:1fr}.canvas{padding:18px}}
+</style>
+</head>
+<body>
+<main>
+<nav class="crumbs" id="crumbs" aria-label="Fil d'Ariane"></nav>
+<h1 id="title"></h1>
+<p class="lead" id="lead"></p>
+<div class="canvas" id="canvas"><div id="view"></div></div>
+</main>
+<script>
+(function(){
+/* ----- Contenu : pour ajouter une matière, ajoute un objet dans le bon tableau ----- */
+var COURS=[
+ {t:'Histoire de la représentation politique',d:'Cours complet, vérifié sur les diapos.',n:98,href:'histoire.html',c:1},
+ {t:'Partis politiques et idées de révolution',d:'Des clubs de 1789 à aujourd\u2019hui.',n:58,href:'revolution.html',c:2},
+ {t:'Philosophie politique',d:'La justice : vengeance, loi, démocratie, espace social.',n:31,href:'philo.html',c:3},
+ {t:'Politique et démographie',d:'Cartes à venir. La fiche et la carte mentale sont déjà prêtes.',soon:1,links:[['Fiche','fiche-demographie.html'],['Carte mentale','carte-mentale-demographie.html']],c:4},
+ {t:'Politique et mémoire',d:'À venir.',soon:1,c:5},
+ {t:'Anglais',d:'Vocabulaire et traduction : à venir.',soon:1,c:6},
+ {t:'Allemand',d:'À venir.',soon:1,c:1}
+];
+var CULTURE=[
+ {t:'Philosophie morale',d:'Concepts et auteurs à travers l\u2019histoire.',soon:1,c:1},
+ {t:'Philosophie de l\u2019action',d:'À venir.',soon:1,c:2},
+ {t:'Histoire de France',d:'À venir.',soon:1,c:3},
+ {t:'Histoire du Proche-Orient',d:'À venir.',soon:1,c:4},
+ {t:'Histoire des idées sociologiques',d:'À venir.',soon:1,c:5}
+];
+var MENTALES=[
+ {t:'Politique et démographie',d:'Les six chapitres sur une seule carte.',href:'carte-mentale-demographie.html',c:4,meta:'Ouvrir la carte'}
+];
+var FICHES=[
+ {t:'Politique et démographie',d:'Notions, Malthus, natalisme, vieillissement, immigration, politiques urbaines. Avec un mode rappel.',href:'fiche-demographie.html',c:4,meta:'Ouvrir la fiche'}
+];
+var HOME=[
+ {id:'cours',t:'Cartes de révision',d:'Les cartes de chaque cours, matière par matière.',c:1,meta:COURS.filter(function(x){return !x.soon}).length+' matières disponibles'},
+ {id:'culture',t:'Culture générale',d:'Des cartes par grands thèmes, au-delà des cours.',c:2,meta:'Bientôt'},
+ {id:'mentales',t:'Cartes mentales',d:'Voir un chapitre en un coup d\u2019œil.',c:3,meta:MENTALES.length+' carte'},
+ {id:'fiches',t:'Fiches de synthèse',d:'L\u2019essentiel d\u2019une matière sur une page.',c:4,meta:FICHES.length+' fiche'}
+];
+var VIEWS={
+ accueil:{t:'Mes révisions',lead:'Choisis un espace.',items:HOME},
+ cours:{t:'Cartes de révision',lead:'Les cartes de tes cours. Ta progression reste dans le navigateur de l\u2019appareil que tu utilises.',items:COURS},
+ culture:{t:'Cartes de culture générale',lead:'Des thèmes vus à travers l\u2019histoire, pas seulement ceux d\u2019un cours.',items:CULTURE,note:'Ces thèmes sont encore vides. Ils se construisent matière par matière : dis ce que tu veux y mettre en premier.'},
+ mentales:{t:'Cartes mentales',lead:'Un chapitre ou une matière sur une seule image.',items:MENTALES,note:'Une carte mentale par cours sera ajoutée au fur et à mesure.'},
+ fiches:{t:'Fiches de synthèse',lead:'L\u2019essentiel d\u2019une matière, avec un mode rappel pour t\u2019interroger.',items:FICHES}
+};
+var crumbs=document.getElementById('crumbs'),title=document.getElementById('title'),lead=document.getElementById('lead'),view=document.getElementById('view'),canvas=document.getElementById('canvas');
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function tile(x,home){
+  var meta=x.meta||(x.n?x.n+' cartes':(x.soon?'Bientôt':''));
+  var inner='<h2>'+esc(x.t)+'</h2><p>'+esc(x.d)+'</p>';
+  if(x.links){inner+='<div class="links">'+x.links.map(function(l){return '<a href="'+l[1]+'">'+esc(l[0])+'</a>'}).join('')+'</div>';}
+  if(meta)inner+='<span class="meta">'+esc(meta)+'</span>';
+  var style=' style="--col:var(--c'+(x.c||1)+')"';
+  if(x.soon)return '<div class="tile soon"'+style+'>'+inner+'</div>';
+  var href=x.href||('#'+x.id);
+  return '<a class="tile" href="'+href+'"'+style+'>'+inner+'</a>';
+}
+function render(){
+  var key=(location.hash||'#accueil').slice(1);if(!VIEWS[key])key='accueil';
+  var v=VIEWS[key];
+  document.title=key==='accueil'?'Mes révisions':v.t+' · Mes révisions';
+  title.textContent=v.t;lead.textContent=v.lead;
+  crumbs.innerHTML=key==='accueil'?'<b>Accueil</b>':'<a href="#accueil">Accueil</a><span aria-hidden="true">›</span><b>'+esc(v.t)+'</b>';
+  var html='';
+  if(key==='accueil'){
+    html='<div class="grid"><div class="hub" id="hub">Mes révisions</div>'+v.items.map(function(x){return tile(x,1)}).join('')+'</div>';
+  }else{
+    html='<div class="rowgrid">'+v.items.map(function(x){return tile(x)}).join('')+'</div>';
+    if(v.note)html+='<p class="note">'+esc(v.note)+'</p>';
+    html+='<a class="btn" href="#accueil">← Retour à l\u2019accueil</a>';
+  }
+  view.innerHTML=html;
+  window.scrollTo(0,0);
+  }
+window.addEventListener('hashchange',render);
+render();
+})();
+</script>
+</body>
+</html>

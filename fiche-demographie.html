@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Fiche Politique et démographie</title>
+<meta name="claude:search" content="Fiche de révision en français sur la politique et la démographie : notions, transition démographique, malthusianisme, politiques natalistes, vieillissement, immigration, politiques urbaines. Navigation par chapitre et mode rappel qui floute les définitions. Style fiche d'examen sobre, clair et sombre.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap">
+<style>
+:root{--bg:#f3f5f8;--surface:#fff;--fg:#17202e;--muted:#5b6678;--line:#d9dee7;--soft:#eef1f6;--accent:#a61b3a;--accent-fg:#fff;--ok:#1f7a4d;--okbg:#e3f3ea;--warn:#8a5a00;--warnbg:#fdf3dc;
+--serif:'Newsreader',Georgia,serif;--sans:'Instrument Sans',system-ui,sans-serif;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10151d;--surface:#18202b;--fg:#e8ecf2;--muted:#9aa5b6;--line:#2b3544;--soft:#202a37;--accent:#ff6b86;--accent-fg:#1a0a0f;--ok:#5fd19a;--okbg:#12301f;--warn:#e0b04a;--warnbg:#33290f;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#10151d;--surface:#18202b;--fg:#e8ecf2;--muted:#9aa5b6;--line:#2b3544;--soft:#202a37;--accent:#ff6b86;--accent-fg:#1a0a0f;--ok:#5fd19a;--okbg:#12301f;--warn:#e0b04a;--warnbg:#33290f;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 var(--sans);padding-block:0 60px;padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px))}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+main{max-width:780px;margin:0 auto}
+h1{font:500 1.9rem/1.2 var(--serif);margin:22px 0 4px;text-wrap:balance}
+.sub{color:var(--muted);margin:0 0 14px}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);margin-inline:-16px;padding:8px 16px;border-bottom:1px solid var(--line);display:flex;gap:8px;align-items:center}
+.top nav{display:flex;gap:6px;overflow-x:auto;flex:1;min-width:0;scrollbar-width:thin}
+.top a{flex:none;text-decoration:none;color:var(--fg);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:7px 11px;font-size:.88rem;min-height:38px;display:grid;place-items:center}
+.top a:hover{border-color:var(--accent)}
+.rec{flex:none;font:inherit;font-size:.88rem;font-weight:600;min-height:38px;padding:7px 12px;border-radius:8px;border:1px solid var(--accent);background:var(--surface);color:var(--accent);cursor:pointer}
+.rec[aria-pressed="true"]{background:var(--accent);color:var(--accent-fg)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+section{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px;margin-top:18px;min-width:0}
+h2{font:500 1.45rem/1.25 var(--serif);margin:0 0 12px;text-wrap:balance}
+h3{font:600 .95rem/1.3 var(--sans);margin:18px 0 8px;color:var(--accent)}
+p{margin:0 0 10px}
+.terms{margin:0;display:grid;gap:8px}
+.t{display:grid;grid-template-columns:minmax(0,11rem) minmax(0,1fr);gap:4px 14px;padding:10px 12px;background:var(--soft);border-radius:8px}
+.t dt{font-weight:600}
+.t dd{margin:0;overflow-wrap:anywhere}
+.f{display:block;font-family:var(--serif);font-size:1.02rem;margin-top:3px;color:var(--muted)}
+@media (max-width:560px){.t{grid-template-columns:1fr}}
+body.recall .def{filter:blur(7px);cursor:pointer;user-select:none;transition:filter .15s}
+body.recall .def.shown{filter:none;user-select:auto}
+ul{margin:0 0 10px;padding-left:20px}li{margin:3px 0}
+.phases{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:6px 0 4px}
+.ph{background:var(--soft);border-radius:8px;padding:10px 12px;font-size:.92rem}
+.ph b{display:block;color:var(--accent);margin-bottom:2px}
+.cmp{width:100%;border-collapse:collapse;font-size:.92rem}
+.cmp th,.cmp td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+.cmp th{background:var(--soft)}
+.tw{overflow-x:auto}
+.key{background:var(--okbg);border-left:4px solid var(--ok);border-radius:6px;padding:10px 12px;margin:12px 0 0;font-size:.95rem}
+.add{background:var(--warnbg);border-left:4px solid var(--warn);border-radius:6px;padding:10px 12px;margin:12px 0 0;font-size:.9rem}
+.add b,.key b{display:block;margin-bottom:2px}
+.tag{font-size:.72rem;font-weight:600;color:var(--warn);background:var(--warnbg);border-radius:4px;padding:1px 6px;margin-left:6px;white-space:nowrap}
+.foot{color:var(--muted);font-size:.85rem;margin-top:22px}
+</style>
+</head>
+<body>
+<main>
+<p style="margin:12px 0 0"><a href="index.html#fiches" style="color:var(--accent);font-weight:600">← Accueil des révisions</a></p>
+<h1>Politique et démographie</h1>
+<p class="sub">Fiche de révision, partiel du jeudi 17 décembre. Appuie sur « Mode rappel » pour flouter les définitions et t'interroger : clique sur une définition pour la révéler.</p>
+
+<div class="top">
+<nav aria-label="Chapitres">
+<a href="#ch1">1 Notions</a><a href="#ch2">2 Malthus</a><a href="#ch3">3 Natalisme</a><a href="#ch4">4 Vieillissement</a><a href="#ch5">5 Immigration</a><a href="#ch6">6 Urbain</a><a href="#methode">Méthode</a>
+</nav>
+<button class="rec" id="rec" aria-pressed="false">Mode rappel</button>
+</div>
+
+<section id="ch1">
+<h2>1. Notions et transition démographique</h2>
+<dl class="terms">
+<div class="t"><dt>Taux brut de natalité</dt><dd class="def">Naissances de l'année ÷ population moyenne × 1000. <span class="f">France : environ 10 ‰.</span></dd></div>
+<div class="t"><dt>Taux brut de mortalité</dt><dd class="def">Décès de l'année ÷ population moyenne × 1000. <span class="f">France : environ 9-10 ‰.</span></dd></div>
+<div class="t"><dt>Mortalité infantile</dt><dd class="def">Décès avant 1 an ÷ naissances vivantes × 1000. <span class="f">France : environ 3,5-4 ‰.</span></dd></div>
+<div class="t"><dt>Fécondité</dt><dd class="def">Nombre moyen d'enfants par femme (indicateur conjoncturel de fécondité, ICF). Seuil de renouvellement : <b>2,1</b>. France : environ 1,6. À ne pas confondre avec la <i>fertilité</i> (capacité biologique).</dd></div>
+<div class="t"><dt>Solde naturel</dt><dd class="def">Naissances − décès.</dd></div>
+<div class="t"><dt>Solde migratoire</dt><dd class="def">Entrées − sorties (immigrants − émigrants).</dd></div>
+<div class="t"><dt>Taux d'accroissement</dt><dd class="def">(Solde naturel + solde migratoire) ÷ population totale.</dd></div>
+<div class="t"><dt>Espérance de vie</dt><dd class="def">Nombre moyen d'années qu'un nouveau-né vivrait avec les conditions de mortalité de l'année. France : environ 85 ans (femmes), 80 ans (hommes).</dd></div>
+<div class="t"><dt>Espérance de vie sans incapacité</dt><dd class="def">Années vécues sans limitation d'activité liée à la santé. France : environ 64-65 ans.</dd></div>
+<div class="t"><dt>Pyramide des âges</dt><dd class="def">Population par âge (ou génération) et par sexe : hommes à gauche, femmes à droite. <b>Base</b> = natalité ; <b>sommet</b> = mortalité et vieillissement ; <b>creux</b> = guerres (1914-18, 1939-45) ; <b>renflement</b> = baby-boom (1946-1973). Base large = pays jeune ; toupie ou bulbe = pays vieillissant.</dd></div>
+</dl>
+<h3>Transition démographique (4 phases)</h3>
+<div class="phases">
+<div class="ph"><b>Phase 1</b>Natalité et mortalité fortes. Croissance faible.</div>
+<div class="ph"><b>Phase 2</b>La mortalité chute (médecine, hygiène, alimentation), la natalité reste forte. <b style="display:inline">Explosion démographique.</b></div>
+<div class="ph"><b>Phase 3</b>La natalité baisse (contraception, scolarisation des filles, urbanisation). La croissance ralentit.</div>
+<div class="ph"><b>Phase 4</b>Natalité et mortalité faibles. Croissance faible ou nulle, vieillissement.</div>
+</div>
+<div class="add"><b>Ajout hors cours<span class="tag">à confirmer</span></b>Les ordres de grandeur pour la France viennent de mes connaissances, pas de tes notes. Si ton prof donne d'autres chiffres, garde les siens.</div>
+</section>
+
+<section id="ch2">
+<h2>2. Malthusianisme et néo-malthusianisme</h2>
+<div class="tw"><table class="cmp">
+<tr><th></th><th>Malthusianisme</th><th>Néo-malthusianisme</th></tr>
+<tr><th>Auteur, date</th><td>Thomas Malthus, <i>Essai sur le principe de population</i> (1798)</td><td>XIXe et XXe siècles : <b>Francis Place</b> (1822, Angleterre), <b>Paul Robin</b> et les ligues néo-malthusiennes françaises (1896-1939), <b>Paul Ehrlich</b>, <i>The Population Bomb</i> (1968)</td></tr>
+<tr><th>Idée</th><td>Population en progression <b>géométrique</b> (1, 2, 4, 8…), subsistances en progression <b>arithmétique</b> (1, 2, 3, 4…) : crise de subsistance</td><td>Même objectif : limiter la population</td></tr>
+<tr><th>Moyen</th><td>Freins <b>positifs</b> (famines, épidémies, guerres : la mortalité) et <b>préventifs</b> (contrainte morale : mariage tardif, chasteté). <b>Refuse la contraception</b> (contraire aux lois de Dieu, selon lui).</td><td><b>Contraception</b>, planning familial, contrôle des naissances</td></tr>
+</table></div>
+<div class="key"><b>À retenir</b>Malthus veut <b>moins de naissances</b>, mais refuse la contraception. Les néo-malthusiens gardent le but (limiter la population) et changent le moyen : la <b>contraception</b>. Objectif : réduire la pauvreté et la faim. Au XXe siècle, c'est une politique d'État pour les pays pauvres (Ehrlich, gouvernement chinois).<br><b>Bucarest (1974)</b> : un texte d'inspiration néo-malthusienne est amendé : le développement est « le meilleur contraceptif ». <b>Mexico (1984)</b> : tournant dans les débats sur les politiques de fécondité.<br>Critiques : Boserup (la pression démographique stimule l'innovation agricole) et Sauvy (optimum de population).</div>
+<div class="add"><b>Ajout hors cours<span class="tag">vérifié sur sources</span></b>Contenu recoupé avec Larousse, l'Office québécois de la langue française et les Cahiers québécois de démographie. Pas vérifiés : Boserup et Sauvy. Si les auteurs de ton prof diffèrent, garde les siens.</div>
+</section>
+
+<section id="ch3">
+<h2>3. Politiques natalistes et antinatalistes</h2>
+<div class="tw"><table class="cmp">
+<tr><th></th><th>Natalistes (augmenter les naissances)</th><th>Antinatalistes (les réduire)</th></tr>
+<tr><th>Incitatives</th><td><b>France</b> : allocations, baisses d'impôts, primes de naissance. <b>Hongrie</b> : aides au logement, exonérations d'impôts, prêts.</td><td>Inde, Singapour : campagnes d'information et incitations</td></tr>
+<tr><th>Coercitives</th><td><b>Roumanie</b> : décret 770 de Ceaușescu (1966), interdiction de l'avortement</td><td><b>Chine</b> : enfant unique (1979-2015). <b>Inde</b> : stérilisations (1975-77)</td></tr>
+<tr><th>Conséquences</th><td>Incitatives : <b>effets limités</b>, l'économie régule les naissances. Roumanie : avortements clandestins, mortalité maternelle.</td><td>Chine : vieillissement, sex-ratio déséquilibré, schéma « 4-2-1 », enfants non déclarés</td></tr>
+</table></div>
+<h3>Contexte et enjeux</h3>
+<ul>
+<li><b>Contexte</b> : baby-boom après 1945 ; explosion démographique des pays du Sud ; volonté d'affirmer un pouvoir politique.</li>
+<li><b>Enjeux contemporains</b> : puissance économique, équilibre des retraites, coût de l'éducation et de la santé, égalité de genre, puissance nationale, enjeux divergents selon les pays.</li>
+</ul>
+<div class="add"><b>Ajout hors cours<span class="tag">à confirmer</span></b>Dates françaises : loi de 1920 (répression de la contraception et de l'avortement), allocations familiales généralisées en 1932, Code de la famille en 1939. Tes notes disent « 1924 » : garde la date de ton prof.</div>
+</section>
+
+<section id="ch4">
+<h2>4. Le vieillissement</h2>
+<dl class="terms">
+<div class="t"><dt>Définition</dt><dd class="def">Augmentation de la part des personnes âgées dans la population totale.</dd></div>
+<div class="t"><dt>Causes</dt><dd class="def"><b>Par le bas</b> : baisse de la fécondité. <b>Par le haut</b> : hausse de l'espérance de vie.</dd></div>
+<div class="t"><dt>Enjeux</dt><dd class="def"><b>Retraites</b> (moins d'actifs par retraité), <b>santé et dépendance</b> (coûts en hausse), <b>économie</b> (main-d'œuvre, croissance, silver économie).</dd></div>
+<div class="t"><dt>Silver économie</dt><dd class="def">Produits et services destinés aux seniors.</dd></div>
+<div class="t"><dt>Japon</dt><dd class="def">Pays très vieilli, qui mise sur la technologie : robots d'assistance et de soins.</dd></div>
+<div class="t"><dt>Gilles Pison</dt><dd class="def">Part des plus de 60 ans <b>multipliée par 2</b>, part des plus de 80 ans <b>multipliée par 3</b>. Le vieillissement est plus rapide qu'avant. Tes notes disent « surtout dans les pays du Nord » : c'est là que la part des âgés est la plus élevée.</dd></div>
+</dl>
+<div class="add"><b>À vérifier dans ton cours<span class="tag">notes</span></b>La période exacte de ces multiplications. J'ai supposé que « Puzon » désigne Gilles Pison, démographe à l'INED.</div>
+</section>
+
+<section id="ch5">
+<h2>5. L'immigration</h2>
+<dl class="terms">
+<div class="t"><dt>Migrant</dt><dd class="def">Personne qui quitte son lieu de résidence habituel pour s'installer ailleurs. Pour l'ONU, un migrant international vit depuis plus d'un an hors de son pays.</dd></div>
+<div class="t"><dt>Immigré</dt><dd class="def">Né étranger à l'étranger, vivant dans le pays d'accueil. Peut avoir acquis la nationalité.</dd></div>
+<div class="t"><dt>Étranger</dt><dd class="def">N'a pas la nationalité du pays où il vit. Peut être né dans ce pays.</dd></div>
+<div class="t"><dt>Diaspora</dt><dd class="def">Communauté dispersée hors de son territoire d'origine, qui garde des liens (identité, culture, réseaux). Ex. : diasporas arménienne, juive, chinoise.</dd></div>
+<div class="t"><dt>Flux migratoire</dt><dd class="def">Nombre de personnes qui entrent ou sortent sur une période. À distinguer du <b>stock</b> : migrants présents à un moment donné.</dd></div>
+<div class="t"><dt>Réfugié</dt><dd class="def">Personne qui a fui son pays par crainte fondée de persécution (race, religion, nationalité, groupe social, opinions politiques) : Convention de Genève de 1951. Le demandeur d'asile attend la décision.</dd></div>
+<div class="t"><dt>Clandestin</dt><dd class="def">Migrant sans titre de séjour valide. Terme connoté : on préfère « migrant en situation irrégulière » ou « sans-papiers ».</dd></div>
+</dl>
+<h3>Chiffres</h3>
+<ul>
+<li><b>304 millions</b> de migrants dans le monde en 2024, contre <b>154 millions</b> en 1990. La mondialisation participe à la hausse des flux.</li>
+<li>Soit environ 3,7 % de la population mondiale : une part faible et à peu près stable.</li>
+<li><b>43 millions</b> de réfugiés en 2024.</li>
+<li><b>48 %</b> des migrants sont des femmes.</li>
+<li>En 2023-2024, l'immigration économique augmente et le motif familial diminue légèrement.</li>
+<li>Il y a des coûts sociaux (à détailler selon ton cours).</li>
+</ul>
+<div class="add"><b>À compléter<span class="tag">ta feuille</span></b>Les chiffres français : ta feuille n'était pas sous la main. En ordre de grandeur, environ 7 millions d'immigrés en France, soit environ 10 % de la population.</div>
+</section>
+
+<section id="ch6">
+<h2>6. Les politiques urbaines</h2>
+<dl class="terms">
+<div class="t"><dt>Causes de l'urbanisation</dt><dd class="def"><b>Exode rural</b>, <b>accroissement naturel</b> des villes, reclassement de zones rurales en zones urbaines.</dd></div>
+<div class="t"><dt>Métropolisation</dt><dd class="def">Concentration des pouvoirs, des activités et des populations dans quelques grandes villes.</dd></div>
+<div class="t"><dt>Défis</dt><dd class="def"><b>Étalement</b> : environ +1,2 million de km² de surfaces urbaines d'ici 2030. Pression sur les ressources. Habitat pavillonnaire et zones commerciales en périphérie. Protection des terres agricoles.</dd></div>
+<div class="t"><dt>Ville fragmentée</dt><dd class="def">Les plus riches investissent des résidences fermées (<i>gated communities</i>) : ségrégation sociale dans l'espace.</dd></div>
+<div class="t"><dt>La ville dans la politique mondiale</dt><dd class="def">Les grandes villes pèsent face aux États. Exemple (d'après ton cours) : Los Angeles contre la politique fédérale de Trump.</dd></div>
+<div class="t"><dt>PLU</dt><dd class="def">Plan local d'urbanisme. Fixe les règles d'urbanisme, porte un <b>projet de territoire</b> et sert de <b>référence légale</b>.</dd></div>
+</dl>
+<h3>Zones du PLU</h3>
+<div class="phases">
+<div class="ph"><b>Zone U</b>Urbaine</div>
+<div class="ph"><b>Zone AU</b>À urbaniser</div>
+<div class="ph"><b>Zone A</b>Agricole</div>
+<div class="ph"><b>Zone N</b>Naturelle et forestière</div>
+</div>
+<div class="add"><b>Ajout hors cours<span class="tag">à confirmer</span></b>Zone AU (absente de tes notes). Repères français : grands ensembles et ZUP, loi SRU (2000, 25 % de logements sociaux), ANRU (2003), quartiers prioritaires (2014).</div>
+</section>
+
+<section id="methode">
+<h2>Méthode pour l'étude de document</h2>
+<ul>
+<li><b>Présenter</b> : nature, auteur, date, source, sujet.</li>
+<li><b>Problématique</b> : une question qui relie le document au thème.</li>
+<li><b>Plan</b> : 2 ou 3 parties annoncées.</li>
+<li><b>Analyse</b> : chaque idée appuyée sur le document (citation, chiffre) <b>et</b> sur un exemple extérieur.</li>
+<li><b>Conclusion</b> : réponse à la problématique et une limite.</li>
+</ul>
+<div class="key"><b>Graphique ou pyramide</b>Commence toujours par le titre, les axes, les unités et les dates.</div>
+</section>
+
+<p class="foot">Les encadrés jaunes signalent ce qui vient de moi et non de tes notes : à confirmer avec ton cours.</p>
+</main>
+<script>
+(function(){
+  var rec=document.getElementById('rec');
+  function setRecall(on){
+    document.body.classList.toggle('recall',on);
+    rec.setAttribute('aria-pressed',on?'true':'false');
+    document.querySelectorAll('.def').forEach(function(d){d.classList.remove('shown');if(on)d.setAttribute('tabindex','0');else d.removeAttribute('tabindex');});
+  }
+  rec.addEventListener('click',function(){setRecall(!document.body.classList.contains('recall'));});
+  document.addEventListener('click',function(e){
+    var d=e.target.closest&&e.target.closest('.def');
+    if(d&&document.body.classList.contains('recall'))d.classList.toggle('shown');
+  });
+  document.addEventListener('keydown',function(e){
+    if((e.key==='Enter'||e.key===' ')&&e.target.classList&&e.target.classList.contains('def')&&document.body.classList.contains('recall')){e.preventDefault();e.target.classList.toggle('shown');}
+  });
+})();
+</script>
+</body>
+</html>

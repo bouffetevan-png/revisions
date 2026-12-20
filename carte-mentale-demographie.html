@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Carte mentale Politique et démographie</title>
+<meta name="claude:search" content="Carte mentale en français de révision pour un cours de politique et démographie : au centre le thème, six branches colorées (notions, malthusianisme, natalisme, vieillissement, immigration, politiques urbaines) avec leurs idées clés. Schéma radial en SVG, clair et sombre.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&family=Newsreader:opsz,wght@6..72,500&display=swap">
+<style>
+:root{--bg:#f3f5f8;--surface:#fff;--fg:#17202e;--muted:#5b6678;--line:#d9dee7;--accent:#a61b3a;--onc:#fff;
+--c1:#b4232f;--c2:#1f6f8b;--c3:#6a4c93;--c4:#2f7d4f;--c5:#a8650f;--c6:#3b5bb5;
+--serif:'Newsreader',Georgia,serif;--sans:'Instrument Sans',system-ui,sans-serif;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10151d;--surface:#18202b;--fg:#e8ecf2;--muted:#9aa5b6;--line:#2b3544;--accent:#ff6b86;--onc:#10151d;
+--c1:#ff7b87;--c2:#5fc3e0;--c3:#b79ae0;--c4:#6fd49a;--c5:#e8b04a;--c6:#8aa5ff;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#10151d;--surface:#18202b;--fg:#e8ecf2;--muted:#9aa5b6;--line:#2b3544;--accent:#ff6b86;--onc:#10151d;
+--c1:#ff7b87;--c2:#5fc3e0;--c3:#b79ae0;--c4:#6fd49a;--c5:#e8b04a;--c6:#8aa5ff;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 var(--sans);padding-block:16px 40px;padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px))}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+main{max-width:1280px;margin:0 auto}
+h1{font:500 1.7rem/1.2 var(--serif);margin:6px 0 4px;text-wrap:balance}
+p{margin:0 0 12px;color:var(--muted);max-width:70ch}
+.wrap{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:8px}
+svg{display:block;width:100%;min-width:1000px;height:auto;font-family:var(--sans)}
+svg .lt{font-weight:600;font-size:13.5px;fill:var(--fg)}
+svg .ld{font-size:13px;fill:var(--muted)}
+svg .bt{font-weight:600;font-size:15px;fill:var(--onc)}
+svg .ct{font-family:var(--serif);font-weight:500;font-size:20px;fill:var(--fg)}
+</style>
+</head>
+<body>
+<main>
+<p style="margin:12px 0 0"><a href="index.html#mentales" style="color:var(--accent);font-weight:600">← Accueil des révisions</a></p>
+<h1>Carte mentale : politique et démographie</h1>
+<p>Six branches, une par chapitre. Sur téléphone, fais glisser la carte vers la droite ou la gauche. Les ajouts qui ne viennent pas de tes notes sont dans la fiche, pas ici.</p>
+<div class="wrap"><svg id="m" viewBox="-640 -470 1280 940" role="img" aria-label="Carte mentale des six chapitres de politique et démographie"></svg></div>
+</main>
+<script>
+(function(){
+var NS='http://www.w3.org/2000/svg';
+function el(n,a,p){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e;}
+var B=[
+{n:'1',t:'Notions',c:1,side:1,y:-300,L:[
+ 'Taux bruts|natalité et mortalité, en ‰',
+ 'ICF|nombre d’enfants par femme, seuil 2,1',
+ 'Soldes|naturel, migratoire, accroissement',
+ 'Espérance de vie|et espérance de vie sans incapacité',
+ 'Pyramide des âges|transition démographique, 4 phases']},
+{n:'2',t:'Malthus',c:2,side:1,y:0,L:[
+ 'Malthus (1798)|population géométrique, vivres arithmétique',
+ 'Freins positifs|famine, épidémie, guerre',
+ 'Frein préventif|chasteté, mariage tardif, sans contraception',
+ 'Néo-malthusiens|contraception : Place, Robin, Ehrlich',
+ 'Bucarest 1974, Mexico 1984|le développement, meilleur contraceptif']},
+{n:'3',t:'Natalisme',c:3,side:1,y:300,L:[
+ 'Natalistes incitatives|France, Hongrie : effets limités',
+ 'Natalistes coercitives|Roumanie, décret 770 (1966)',
+ 'Antinatalistes|Chine (enfant unique), Inde',
+ 'Conséquences|vieillissement, sex-ratio, « 4-2-1 »',
+ 'Enjeux|retraites, économie, genre, puissance']},
+{n:'4',t:'Vieillissement',c:4,side:-1,y:300,L:[
+ 'Définition|part des âgés qui augmente',
+ 'Causes|moins d’enfants, vie plus longue',
+ 'Enjeux|retraites, santé, dépendance',
+ 'Japon|robots de soins, silver économie',
+ 'Gilles Pison|60 ans et plus ×2, 80 ans et plus ×3']},
+{n:'5',t:'Immigration',c:5,side:-1,y:0,L:[
+ 'Notions|migrant, immigré, étranger, diaspora',
+ 'Flux et stock|réfugié (Genève 1951), clandestin',
+ 'Monde|304 M en 2024, 154 M en 1990',
+ 'Réfugiés et genre|43 M de réfugiés, 48 % de femmes',
+ 'Tendance|économique en hausse, familial en baisse']},
+{n:'6',t:'Politiques urbaines',c:6,side:-1,y:-300,L:[
+ 'Causes|exode rural, accroissement naturel',
+ 'Métropolisation|concentration des pouvoirs',
+ 'Défis|étalement : +1,2 M de km² d’ici 2030',
+ 'Ville fragmentée|résidences fermées, LA contre Trump',
+ 'PLU|zones U, AU, A, N']}
+];
+var svg=document.getElementById('m');
+var links=el('g',{},svg), nodes=el('g',{},svg);
+function pill(g,cx,cy,lines,cls,fill,minw){
+  var t=el('text',{'class':cls,'text-anchor':'middle'},g);
+  lines.forEach(function(s,i){var ts=el('tspan',{x:cx,y:cy+(i-(lines.length-1)/2)*18+5},t);ts.textContent=s;});
+  var b=t.getBBox(),w=Math.max(minw||0,b.width+28),h=b.height+16;
+  var r=el('rect',{x:cx-w/2,y:cy-h/2,width:w,height:h,rx:h/2.4,fill:fill},g);
+  g.insertBefore(r,t);return {w:w,h:h};
+}
+// centre
+var cg=el('g',{},nodes);
+var ce=el('ellipse',{cx:0,cy:0,rx:128,ry:50,fill:'var(--surface)',stroke:'var(--accent)','stroke-width':3},cg);
+var ct=el('text',{'class':'ct','text-anchor':'middle'},cg);
+['Politique et','démographie'].forEach(function(s,i){var ts=el('tspan',{x:0,y:i*24-2},ts0=ct);ts.textContent=s;});
+B.forEach(function(b){
+  var s=b.side,bx=s*230,col='var(--c'+b.c+')';
+  el('path',{d:'M0,0 C'+(s*120)+',0 '+(s*110)+','+b.y+' '+bx+','+b.y,fill:'none',stroke:col,'stroke-width':4,'stroke-linecap':'round'},links);
+  var g=el('g',{},nodes);
+  var m=pill(g,bx,b.y,[b.n+'. '+b.t],'bt',col,150);
+  var edge=bx+s*m.w/2, lx=s*330, n=b.L.length;
+  b.L.forEach(function(L,i){
+    var ly=b.y+(i-(n-1)/2)*52, parts=L.split('|');
+    el('path',{d:'M'+edge+','+b.y+' C'+(edge+s*28)+','+b.y+' '+(lx-s*28)+','+ly+' '+lx+','+ly,fill:'none',stroke:col,'stroke-width':2,opacity:.75},links);
+    var lg=el('g',{},nodes);
+    var t=el('text',{},lg), t1=el('tspan',{'class':'lt',x:0,y:ly-7},t), t2=el('tspan',{'class':'ld',x:0,y:ly+11},t);
+    t1.textContent=parts[0];t2.textContent=parts[1]||'';
+    if(!parts[1]){t1.setAttribute('y',ly+5);}
+    var bb=t.getBBox(),w=bb.width+22,h=bb.height+12,rx=s>0?lx:lx-w;
+    var r=el('rect',{x:rx,y:ly-h/2,width:w,height:h,rx:8,fill:'var(--surface)',stroke:col,'stroke-width':2},lg);
+    lg.insertBefore(r,t);
+    t1.setAttribute('x',rx+11);t2.setAttribute('x',rx+11);
+  });
+});
+})();
+</script>
+</body>
+</html>
