@@ -1,0 +1,254 @@
+<title>Cartes Institutions de la Ve République</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap">
+<style>
+/* Mise en page : une colonne de lecture, carte centrale, barre de progression Leitner en haut. */
+:root{
+  --bg:#f3f5f8; --surface:#ffffff; --fg:#17202e; --muted:#5b6678; --line:#d9dee7;
+  --accent:#a61b3a; --accent-fg:#ffffff; --ok:#1f7a4d; --ok-bg:#e3f3ea; --mid:#9a6700; --bad:#b42318; --bad-bg:#fbe9e7; --soft:#eef1f6;
+  --serif:'Newsreader',Georgia,serif; --sans:'Instrument Sans',system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#10151d; --surface:#18202b; --fg:#e8ecf2; --muted:#9aa5b6; --line:#2b3544;
+  --accent:#ff6b86; --accent-fg:#1a0a0f; --ok:#5fd19a; --ok-bg:#12301f; --mid:#e0b04a; --bad:#ff8f84; --bad-bg:#3a1a17; --soft:#202a37; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#10151d; --surface:#18202b; --fg:#e8ecf2; --muted:#9aa5b6; --line:#2b3544;
+  --accent:#ff6b86; --accent-fg:#1a0a0f; --ok:#5fd19a; --ok-bg:#12301f; --mid:#e0b04a; --bad:#ff8f84; --bad-bg:#3a1a17; --soft:#202a37; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:16px;line-height:1.5;
+  padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px));padding-block:20px 48px}
+main{max-width:720px;margin:0 auto;display:flex;flex-direction:column;gap:18px}
+header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px}
+h1{font-family:var(--serif);font-weight:500;font-size:1.6rem;margin:0;text-wrap:balance}
+.sub{color:var(--muted);font-size:.9rem}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.seg{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--surface)}
+.seg button{border:0;background:none;color:var(--fg);font:inherit;font-size:.88rem;padding:7px 12px;cursor:pointer;min-height:40px}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-fg)}
+select{font:inherit;font-size:.88rem;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--fg);min-height:40px;max-width:100%}
+.boxes{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:6px 8px;font-size:.78rem;color:var(--muted);text-align:center}
+.box b{display:block;font-size:1.1rem;color:var(--fg);font-variant-numeric:tabular-nums}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:22px;display:flex;flex-direction:column;gap:16px;min-width:0}
+.theme{font-size:.8rem;color:var(--muted);display:flex;justify-content:space-between;gap:8px}
+.q{font-family:var(--serif);font-size:1.45rem;line-height:1.3;margin:0;text-wrap:balance}
+textarea{width:100%;min-height:140px;resize:vertical;font:inherit;font-size:1rem;padding:12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg)}
+textarea:focus,button:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.btn{font:inherit;font-weight:600;font-size:.95rem;border-radius:8px;padding:10px 16px;min-height:44px;cursor:pointer;border:1px solid var(--line);background:var(--surface);color:var(--fg)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-fg)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.hint{color:var(--muted);font-size:.85rem;margin:0}
+.score{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.score strong{font-size:1.5rem;font-variant-numeric:tabular-nums}
+.pts{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.pt{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--soft);cursor:pointer;text-align:left;font:inherit;color:var(--fg);width:100%}
+.pt[aria-pressed="true"]{background:var(--ok-bg);border-color:var(--ok)}
+.pt .mk{flex:none;width:22px;height:22px;border-radius:50%;border:2px solid var(--muted);display:grid;place-items:center;font-size:.8rem;margin-top:1px}
+.pt[aria-pressed="true"] .mk{border-color:var(--ok);background:var(--ok);color:var(--surface)}
+.pt .star{font-size:.72rem;color:var(--ok);display:block;font-weight:600}
+.pt .bonus{font-size:.72rem;color:var(--muted);display:block}
+.pt .auto{font-size:.75rem;color:var(--muted);display:block}
+.mine{background:var(--soft);border-radius:8px;padding:10px 12px;font-size:.92rem;color:var(--muted);white-space:pre-wrap;overflow-wrap:anywhere}
+.stats{font-size:.88rem;color:var(--muted);display:flex;flex-wrap:wrap;gap:6px 18px}
+details{font-size:.9rem;color:var(--muted)}
+summary{cursor:pointer;min-height:32px}
+code{background:var(--soft);padding:1px 5px;border-radius:4px;font-size:.85em}
+.empty{text-align:center;padding:30px 10px;color:var(--muted)}
+@media (prefers-reduced-motion:no-preference){.card{animation:in .18s ease-out}@keyframes in{from{opacity:.4}to{opacity:1}}}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 14px;padding:0;border-bottom:1px solid var(--line)}
+.tabs a,.tabs span{padding:9px 14px;border:1px solid var(--line);border-bottom:none;border-radius:8px 8px 0 0;text-decoration:none;color:var(--muted);font-size:.9rem;background:var(--soft)}
+.tabs a:hover{color:var(--fg)}
+.tabs a[aria-current="page"]{background:var(--surface);color:var(--fg);font-weight:600;border-color:var(--line);box-shadow:0 1px 0 var(--surface)}
+.tabs span{opacity:.6;cursor:default}
+</style>
+
+<main>
+  <nav class="tabs" aria-label="Navigation"><a href="index.html">Accueil</a><a href="index.html#culture">Culture générale</a><a href="culture-institutions.html" aria-current="page">Institutions de la Ve République</a></nav>
+  <header>
+    <h1>Cartes de rappel actif</h1>
+    <span class="sub" id="chapName">Culture générale : institutions de la Ve République et droit constitutionnel</span>
+  </header>
+
+  <div class="bar">
+    <div class="seg" role="group" aria-label="File de cartes">
+      <button id="m-due" aria-pressed="true">À revoir</button>
+      <button id="m-err" aria-pressed="false">Mes erreurs</button>
+      <button id="m-all" aria-pressed="false">Toutes</button>
+    </div>
+    <select id="partSel" aria-label="Partie"></select>
+    <select id="themeSel" aria-label="Thème"></select>
+    <button class="btn" id="ordBtn" aria-pressed="true" title="Suivre l'ordre du cours ou mélanger">Dans l'ordre : oui</button>
+  </div>
+
+  <div class="boxes" id="boxes" aria-label="Boîtes de Leitner"></div>
+
+  <section class="card" id="card" aria-live="polite"></section>
+
+  <div class="stats" id="stats"></div>
+
+  <details>
+    <summary>Comment ça marche et comment l'héberger</summary>
+    <p>Tu réponds d'abord, la correction s'affiche ensuite sous forme de points clés. Le score compte les idées présentes, pas la formulation ni l'ordre. Les mots-clés cochent automatiquement ce que tu as couvert; tu peux corriger à la main. Une bonne réponse (80 % ou plus) fait monter la carte d'une boîte, une réponse faible la renvoie en boîte 1. Les boîtes hautes reviennent plus rarement: 1 = tout de suite, 2 = 1 jour, 3 = 3 jours, 4 = 7 jours, 5 = 14 jours.</p>
+    <p>Pour GitHub Pages: dépose tous les fichiers du site à la racine du même dépôt (la page d'accueil est <code>index.html</code>, cette page est <code>culture-institutions.html</code>), puis Settings, Pages, branche <code>main</code>. Les questions sont dans le tableau <code>CARDS</code> en bas du fichier; pour un nouveau chapitre, ajoute des objets au même format ou duplique le fichier. Ta progression reste dans le navigateur de l'appareil utilisé.</p>
+  </details>
+</main>
+
+<script>
+const CHAPTER="culture-institutions";
+const CARDS=[
+{"id": "o-crise", "theme": "Origines et principes · La Constitution de 1958", "q": "Pourquoi la Constitution de 1958 remplace-t-elle celle de la IVe République ?", "points": [{"t": "IVe République : régime d'assemblée, forte instabilité ministérielle (24 gouvernements entre 1947 et 1958)", "kw": ["assemblee", "instabilite", "24"]}, {"t": "Crise algérienne : le 13 mai 1958 à Alger, la IVe République s'effondre", "kw": ["algerie", "13 mai"]}, {"t": "De Gaulle revient au pouvoir (gouvernement investi le 1er juin 1958) ; la loi constitutionnelle du 3 juin 1958 l'habilite à préparer de nouvelles institutions", "kw": ["gaulle", "1er juin", "3 juin"]}, {"t": "Objectif : rompre avec l'instabilité ministérielle sans instaurer un régime présidentiel (le Gouvernement reste responsable devant le Parlement)", "kw": ["instabilite", "parlementaire", "presidentiel", "responsable"]}]},
+{"id": "o-elab", "theme": "Origines et principes · La Constitution de 1958", "q": "Comment la Constitution de 1958 est-elle élaborée et adoptée ?", "points": [{"t": "Préparation par le gouvernement de Gaulle avec un Comité consultatif constitutionnel (39 membres, présidé par Paul Reynaud), qui achève ses travaux le 14 août 1958", "kw": ["comite consultatif", "reynaud", "39", "14 aout"]}, {"t": "Inspirations : le discours de Bayeux de de Gaulle (16 juin 1946) et le travail de Michel Debré", "kw": ["bayeux", "1946", "debre"]}, {"t": "Projet adopté en Conseil des ministres le 3 septembre 1958, puis soumis au référendum", "kw": ["3 septembre", "conseil des ministres", "referendum"]}, {"t": "Référendum du 28 septembre 1958 : environ 80 % de oui (79,25 % en métropole ; certaines sources donnent 85,1 % au total)", "kw": ["28 septembre", "80", "79", "oui"]}, {"t": "Promulguée le 4 octobre 1958 : date d'entrée en vigueur", "kw": ["4 octobre", "promulg"]}]},
+{"id": "o-regime", "theme": "Origines et principes · Nature du régime et normes", "q": "Comment qualifier le régime de la Ve République ?", "points": [{"t": "À l'origine : un régime parlementaire à exécutif renforcé", "kw": ["parlementaire", "renforce", "executif"]}, {"t": "Parlementarisme rationalisé : dispositions de la Constitution qui encadrent les pouvoirs du Parlement pour accroître la capacité d'action du Gouvernement", "kw": ["rationalis", "encadr", "parlement", "gouvernement"]}, {"t": "Depuis 1962 (élection du Président au suffrage universel direct) : régime dit semi-présidentiel (notion popularisée par Maurice Duverger)", "kw": ["semi", "1962", "suffrage universel", "duverger"]}, {"t": "Régime à géométrie variable : son fonctionnement change selon que le Président dispose ou non de la majorité à l'Assemblée nationale", "kw": ["geometrie", "variable", "majorite", "cohabitation"]}]},
+{"id": "o-bloc", "theme": "Origines et principes · Nature du régime et normes", "q": "Qu'est-ce que le bloc de constitutionnalité ?", "points": [{"t": "Ensemble des normes de valeur constitutionnelle auxquelles le Conseil constitutionnel confronte les lois", "kw": ["normes", "valeur constitutionnelle", "conseil constitutionnel", "lois"]}, {"t": "Il comprend la Constitution de 1958 (et son préambule), la Déclaration des droits de l'homme et du citoyen de 1789, le Préambule de 1946 (avec les principes fondamentaux reconnus par les lois de la République) et la Charte de l'environnement de 2004", "kw": ["1958", "1789", "1946", "environnement"]}, {"t": "Décision du 16 juillet 1971 (liberté d'association) : le Conseil donne valeur constitutionnelle au Préambule", "kw": ["1971", "association", "preambule"]}, {"t": "La Charte de l'environnement est intégrée par la révision constitutionnelle du 1er mars 2005", "kw": ["2005", "charte", "environnement"]}]},
+{"id": "o-hier", "theme": "Origines et principes · Nature du régime et normes", "q": "Comment se situent traités, lois organiques et lois dans la hiérarchie des normes ?", "points": [{"t": "Au sommet : la Constitution et le bloc de constitutionnalité", "kw": ["sommet", "constitution", "bloc"]}, {"t": "Art. 55 : les traités régulièrement ratifiés ont une autorité supérieure à celle des lois, sous réserve de réciprocité", "kw": ["55", "traite", "superieur", "reciprocite"]}, {"t": "Les lois organiques précisent la Constitution ; le Conseil constitutionnel les contrôle obligatoirement avant leur promulgation (art. 46 et 61)", "kw": ["organique", "controle", "obligatoire", "promulgation"]}, {"t": "Art. 34 : le domaine de la loi (Parlement) est limité ; art. 37 : le reste relève du pouvoir réglementaire", "kw": ["34", "37", "reglement", "domaine"]}]},
+{"id": "p-election", "theme": "Le Président · Élection et mandat", "q": "Comment le Président de la République est-il élu aujourd'hui ?", "points": [{"t": "Élu pour cinq ans au suffrage universel direct (art. 6)", "kw": ["cinq ans", "5 ans", "suffrage universel direct"]}, {"t": "Majorité absolue des suffrages exprimés ; sinon second tour entre les deux candidats arrivés en tête (art. 7)", "kw": ["majorite absolue", "second tour", "deux candidats"]}, {"t": "Pas plus de deux mandats consécutifs (révision du 23 juillet 2008)", "kw": ["deux mandats", "consecutif", "2008"]}, {"t": "500 parrainages d'élus pour être candidat (depuis 1976 ; liste publiée intégralement depuis 2016)", "kw": ["500", "parrainage", "1976", "2016"]}]},
+{"id": "p-1962", "theme": "Le Président · Élection et mandat", "q": "Comment l'élection du Président au suffrage universel direct est-elle instaurée en 1962 ?", "points": [{"t": "Avant 1962 : élection par un collège d'environ 80 000 grands électeurs (de Gaulle, 21 décembre 1958)", "kw": ["80 000", "grands electeurs", "college", "1958"]}, {"t": "De Gaulle propose en septembre 1962 de réviser la Constitution par référendum sur le fondement de l'art. 11 (et non de l'art. 89) : procédure très contestée ; c'est la seule révision adoptée par cette voie", "kw": ["septembre 1962", "article 11", "11", "89", "contest", "seule"]}, {"t": "5 octobre 1962 : motion de censure adoptée (280 voix sur 480) : chute du gouvernement Pompidou", "kw": ["5 octobre", "censure", "pompidou", "280"]}, {"t": "De Gaulle dissout l'Assemblée (9 octobre) puis le référendum du 28 octobre 1962 approuve la réforme (environ 62 % de oui)", "kw": ["dissout", "9 octobre", "28 octobre", "62"]}, {"t": "Le Conseil constitutionnel se déclare incompétent pour contrôler une loi référendaire ; la loi est promulguée le 6 novembre 1962", "kw": ["incompetent", "referendaire", "6 novembre"]}, {"t": "Première élection au suffrage universel direct : 5 et 19 décembre 1965 (de Gaulle l'emporte au second tour face à Mitterrand)", "kw": ["1965", "gaulle", "mitterrand"]}]},
+{"id": "p-quinq", "theme": "Le Président · Élection et mandat", "q": "Comment passe-t-on du septennat au quinquennat ?", "points": [{"t": "Le septennat est réduit à cinq ans par référendum le 24 septembre 2000 (premier référendum de révision par l'art. 89)", "kw": ["septennat", "24 septembre", "2000", "89"]}, {"t": "Résultat : 73,21 % de oui, mais environ 70 % d'abstention", "kw": ["73", "abstention", "70"]}, {"t": "Loi organique du 15 mai 2001 : inversion du calendrier électoral, les législatives suivent la présidentielle", "kw": ["inversion", "calendrier", "2001", "legislatives"]}, {"t": "Première élection d'un Président pour cinq ans : 2002", "kw": ["2002"]}, {"t": "Aucune cohabitation depuis 2002", "kw": ["cohabitation", "2002", "aucune"]}]},
+{"id": "p-art5", "theme": "Le Président · Pouvoirs et responsabilité", "q": "Quel est le rôle du Président selon l'article 5 et que sont ses pouvoirs propres ?", "points": [{"t": "Art. 5 : il veille au respect de la Constitution et assure, par son arbitrage, le fonctionnement régulier des pouvoirs publics et la continuité de l'État", "kw": ["constitution", "arbitrage", "fonctionnement regulier", "continuite"]}, {"t": "Il est garant de l'indépendance nationale, de l'intégrité du territoire et du respect des traités", "kw": ["independance", "integrite", "traites"]}, {"t": "Pouvoirs propres (sans contreseing, art. 19) : nomination du Premier ministre, référendum (art. 11), dissolution (art. 12), art. 16, messages au Parlement (art. 18), saisine du Conseil constitutionnel (art. 54 et 61), nomination de trois de ses membres (art. 56)", "kw": ["contreseing", "dissolution", "referendum", "16", "conseil constitutionnel"]}, {"t": "Les autres actes du Président sont contresignés par le Premier ministre (et les ministres responsables)", "kw": ["contresign", "premier ministre"]}]},
+{"id": "p-nom", "theme": "Le Président · Pouvoirs et responsabilité", "q": "Quels autres pouvoirs le Président détient-il (nominations, lois, armées) ?", "points": [{"t": "Art. 8 : nomme le Premier ministre et met fin à ses fonctions quand il présente la démission du Gouvernement ; nomme et révoque les autres ministres sur proposition du Premier ministre", "kw": ["premier ministre", "demission", "ministres", "proposition"]}, {"t": "Art. 10 : promulgue les lois dans les 15 jours ; peut demander au Parlement une nouvelle délibération, qui ne peut être refusée", "kw": ["promulgue", "15 jours", "nouvelle deliberation"]}, {"t": "Art. 13 : signe les ordonnances et décrets délibérés en Conseil des ministres ; nomme aux emplois civils et militaires", "kw": ["ordonnances", "decrets", "emplois", "13"]}, {"t": "Art. 15 : chef des armées, il préside les conseils et comités supérieurs de la défense nationale", "kw": ["chef des armees", "defense"]}]},
+{"id": "p-dissol", "theme": "Le Président · Pouvoirs et responsabilité", "q": "Comment fonctionne la dissolution (art. 12) et combien de fois a-t-elle été utilisée ?", "points": [{"t": "Le Président peut dissoudre l'Assemblée nationale après avoir consulté le Premier ministre et les présidents des deux assemblées ; pouvoir propre (sans contreseing)", "kw": ["dissoudre", "consulte", "premier ministre", "presidents"]}, {"t": "Élections 20 à 40 jours après la dissolution ; pas de nouvelle dissolution dans l'année qui suit ces élections", "kw": ["20", "40", "un an", "annee"]}, {"t": "Six dissolutions : 1962 et 1968 (de Gaulle), 1981 et 1988 (Mitterrand), 1997 (Chirac), 2024 (Macron, 9 juin)", "kw": ["1962", "1968", "1981", "1988", "1997", "2024"]}, {"t": "1968, 1981 et 1988 : le camp présidentiel retrouve une majorité (absolue en 1981, relative en 1988 avec 275 sièges sur 577)", "kw": ["1968", "1981", "1988", "275", "relative"]}, {"t": "1997 : échec, la gauche l'emporte et c'est la cohabitation Chirac-Jospin ; 2024 : dissolution du 9 juin par Macron, la sixième", "kw": ["1997", "cohabitation", "jospin", "2024", "9 juin"]}]},
+{"id": "p-art16", "theme": "Le Président · Pouvoirs et responsabilité", "q": "Qu'est-ce que l'article 16 et quand a-t-il été utilisé ?", "points": [{"t": "Pleins pouvoirs : le Président exerce les pouvoirs exécutif et législatif", "kw": ["pleins pouvoirs", "executif", "legislatif"]}, {"t": "Conditions : menace grave et immédiate sur les institutions, l'indépendance de la nation, l'intégrité du territoire ou l'exécution des engagements internationaux, et interruption du fonctionnement régulier des pouvoirs publics", "kw": ["menace", "grave", "immediate", "institutions", "interruption"]}, {"t": "Procédure : consultation du Premier ministre, des présidents des deux assemblées et du Conseil constitutionnel, puis message à la nation", "kw": ["consultation", "premier ministre", "conseil constitutionnel", "message"]}, {"t": "Limites : le Parlement se réunit de plein droit, l'Assemblée ne peut être dissoute, le Président ne peut pas réviser la Constitution", "kw": ["parlement", "dissoute", "reviser", "revision"]}, {"t": "Contrôle : après 30 jours, saisine possible du Conseil constitutionnel (présidents des assemblées, 60 députés ou sénateurs) ; examen de plein droit au bout de 60 jours", "kw": ["30 jours", "60 jours", "saisine"]}, {"t": "Utilisé une seule fois, par de Gaulle, du 23 avril au 29 septembre 1961 (putsch des généraux d'Alger)", "kw": ["1961", "gaulle", "putsch", "23 avril", "29 septembre"]}]},
+{"id": "p-resp", "theme": "Le Président · Pouvoirs et responsabilité", "q": "Le Président est-il responsable de ses actes (art. 67 et 68) ?", "points": [{"t": "Irresponsabilité pour les actes accomplis en cette qualité (sauf exceptions prévues par la Constitution : Cour pénale internationale, destitution)", "kw": ["irresponsab", "actes", "qualite"]}, {"t": "Inviolabilité pendant le mandat : il ne peut être poursuivi devant une juridiction française ; prescriptions suspendues, poursuites possibles un mois après la fin des fonctions", "kw": ["inviolab", "poursuit", "un mois", "prescription"]}, {"t": "Destitution : uniquement pour un manquement à ses devoirs manifestement incompatible avec l'exercice de son mandat (art. 68)", "kw": ["destitution", "manquement", "incompatible"]}, {"t": "Elle est prononcée par le Parlement constitué en Haute Cour (présidée par le président de l'Assemblée nationale), à la majorité des deux tiers, au scrutin secret", "kw": ["haute cour", "deux tiers", "2/3", "secret"]}, {"t": "Ce statut pénal et la procédure de destitution datent de la révision du 23 février 2007", "kw": ["2007", "statut penal"]}]},
+{"id": "g-gouv", "theme": "Gouvernement et Parlement · Le Gouvernement et sa responsabilité", "q": "Quel est le rôle du Gouvernement et du Premier ministre (art. 20 et 21) ?", "points": [{"t": "Art. 20 : le Gouvernement détermine et conduit la politique de la nation ; il dispose de l'administration et de la force armée", "kw": ["determine", "conduit", "politique de la nation", "administration"]}, {"t": "Il est responsable devant le Parlement (art. 49 et 50)", "kw": ["responsable", "parlement", "49", "50"]}, {"t": "Art. 21 : le Premier ministre dirige l'action du Gouvernement, est responsable de la défense nationale, assure l'exécution des lois et exerce le pouvoir réglementaire", "kw": ["dirige", "defense", "execution des lois", "reglementaire"]}, {"t": "Il est nommé par le Président (art. 8), mais en pratique doit pouvoir compter sur une majorité à l'Assemblée nationale, qui peut le renverser", "kw": ["nomme", "majorite", "assemblee"]}]},
+{"id": "g-resp", "theme": "Gouvernement et Parlement · Le Gouvernement et sa responsabilité", "q": "Comment le Gouvernement engage-t-il sa responsabilité et comment l'Assemblée peut-elle le renverser (art. 49 et 50) ?", "points": [{"t": "Art. 49 al. 1 : le Premier ministre peut engager la responsabilité du Gouvernement sur son programme ou sur une déclaration de politique générale, après délibération du Conseil des ministres", "kw": ["49", "programme", "declaration de politique generale", "conseil des ministres"]}, {"t": "Art. 49 al. 2 : motion de censure signée par au moins un dixième des députés ; vote au plus tôt 48 heures après le dépôt", "kw": ["motion de censure", "dixieme", "10", "48"]}, {"t": "Elle n'est adoptée qu'à la majorité absolue des membres de l'Assemblée (289 si les 577 sièges sont pourvus) ; seuls les votes favorables à la motion sont comptés", "kw": ["majorite absolue", "membres", "289", "votes"]}, {"t": "Chaque député ne peut signer que trois motions par session ordinaire et une par session extraordinaire", "kw": ["trois", "session ordinaire", "extraordinaire"]}, {"t": "Art. 50 : si une motion est adoptée (ou le programme rejeté), le Premier ministre remet la démission du Gouvernement au Président", "kw": ["50", "demission", "president"]}]},
+{"id": "g-493", "theme": "Gouvernement et Parlement · Le Gouvernement et sa responsabilité", "q": "Qu'est-ce que l'article 49 alinéa 3 et comment a-t-il été encadré ?", "points": [{"t": "Le Premier ministre engage la responsabilité du Gouvernement sur un texte : il est considéré comme adopté sans vote, sauf si une motion de censure déposée dans les 24 heures est adoptée", "kw": ["texte", "sans vote", "24 heures", "motion de censure", "adopte"]}, {"t": "Depuis la révision du 23 juillet 2008 : limité aux lois de finances et de financement de la sécurité sociale, plus un autre texte par session", "kw": ["2008", "finances", "securite sociale", "une fois", "par session"]}, {"t": "Élisabeth Borne, Première ministre, l'a utilisé 23 fois", "kw": ["borne", "23"]}, {"t": "Fin 2024 : Michel Barnier l'utilise sur le projet de loi de financement de la sécurité sociale (PLFSS) pour 2025 ; la motion de censure est adoptée le 4 décembre 2024 par 331 voix (288 requises)", "kw": ["barnier", "2024", "4 decembre", "331", "financement"]}, {"t": "Première fois qu'une motion de censure est adoptée après un 49.3", "kw": ["premiere fois", "apres"]}]},
+{"id": "g-chutes", "theme": "Gouvernement et Parlement · Le Gouvernement et sa responsabilité", "q": "Quand l'Assemblée nationale a-t-elle fait tomber un gouvernement sous la Ve République ?", "points": [{"t": "5 octobre 1962 : seule motion de censure « spontanée » adoptée (280 voix sur 480) : chute du gouvernement Pompidou", "kw": ["1962", "pompidou", "280", "spontanee"]}, {"t": "4 décembre 2024 : gouvernement Barnier censuré (331 voix) : deuxième gouvernement renversé par une motion de censure, et premier après un 49.3", "kw": ["2024", "barnier", "331", "deuxieme"]}, {"t": "8 septembre 2025 : François Bayrou échoue à obtenir la confiance (art. 49 al. 1), par 364 voix contre 194 et 15 abstentions ; ce n'est pas une motion de censure, mais la première fois qu'un Premier ministre perd un vote de confiance", "kw": ["bayrou", "2025", "confiance", "364", "194", "premiere fois"]}]},
+{"id": "g-parl", "theme": "Gouvernement et Parlement · Le Parlement et la loi", "q": "Comment le Parlement est-il composé ?", "points": [{"t": "Bicamérisme : Assemblée nationale et Sénat (art. 24 : le Parlement vote la loi, contrôle le Gouvernement et évalue les politiques publiques)", "kw": ["assemblee nationale", "senat", "vote la loi", "controle"]}, {"t": "Assemblée nationale : 577 députés au maximum, élus au suffrage universel direct pour cinq ans, au scrutin uninominal majoritaire à deux tours", "kw": ["577", "suffrage universel direct", "cinq ans", "uninominal", "deux tours"]}, {"t": "Sénat : 348 sénateurs, élus pour six ans au suffrage universel indirect, renouvelés par moitié tous les trois ans (avant la réforme de 2003 : neuf ans, renouvellement par tiers)", "kw": ["348", "six ans", "indirect", "moitie", "trois ans"]}, {"t": "Environ 162 000 grands électeurs, à 95 % des délégués des conseils municipaux : le Sénat représente les collectivités territoriales", "kw": ["grands electeurs", "95", "municipaux", "collectivites"]}, {"t": "Seule l'Assemblée peut renverser le Gouvernement ; en retour, elle peut être dissoute, pas le Sénat", "kw": ["renverser", "dissoute", "gouvernement", "assemblee"]}]},
+{"id": "g-loi", "theme": "Gouvernement et Parlement · Le Parlement et la loi", "q": "Comment une loi est-elle adoptée (initiative, navette, CMP, dernier mot) ?", "points": [{"t": "Initiative : le Premier ministre (projets de loi) et les parlementaires (propositions de loi), art. 39 ; les projets passent par le Conseil d'État puis le Conseil des ministres", "kw": ["initiative", "premier ministre", "parlementaires", "conseil d etat"]}, {"t": "Les lois de finances et de financement de la sécurité sociale sont d'abord soumises à l'Assemblée ; les textes sur les collectivités d'abord au Sénat", "kw": ["finances", "assemblee", "collectivites", "senat"]}, {"t": "Navette : le texte passe d'une assemblée à l'autre jusqu'à adoption d'un texte identique", "kw": ["navette", "identique"]}, {"t": "Désaccord après deux lectures (une seule en procédure accélérée) : commission mixte paritaire (CMP) ; si l'accord échoue, l'Assemblée nationale a le dernier mot (art. 45)", "kw": ["desaccord", "commission mixte paritaire", "cmp", "dernier mot", "45"]}, {"t": "Exceptions : lois constitutionnelles et lois organiques relatives au Sénat exigent un texte voté dans les mêmes termes par les deux assemblées ; le Président promulgue ensuite la loi dans les 15 jours", "kw": ["exception", "constitutionnelles", "organiques", "15 jours", "promulgue"]}]},
+{"id": "g-ratio", "theme": "Gouvernement et Parlement · Le Parlement et la loi", "q": "Qu'est-ce que le parlementarisme rationalisé ? Donne des exemples d'outils.", "points": [{"t": "Ensemble des dispositions de la Constitution de 1958 qui encadrent les pouvoirs du Parlement pour accroître la capacité d'action du Gouvernement", "kw": ["dispositions", "encadrent", "pouvoirs du parlement", "gouvernement"]}, {"t": "Art. 34 et 37 : le domaine de la loi est limité, le reste relève du règlement du Gouvernement", "kw": ["34", "37", "reglement", "domaine de la loi"]}, {"t": "Art. 40 : irrecevabilité des propositions et amendements parlementaires qui diminuent les recettes ou créent ou aggravent une charge publique", "kw": ["40", "irrecevab", "recettes", "charge"]}, {"t": "Art. 44 al. 3 (vote bloqué) : sur demande du Gouvernement, un seul vote sur tout ou partie du texte, avec uniquement les amendements proposés ou acceptés par lui", "kw": ["44", "vote bloque", "un seul vote", "amendements"]}, {"t": "Art. 49 al. 3 (texte adopté sans vote), art. 45 (dernier mot à l'Assemblée) et art. 38 (ordonnances)", "kw": ["49", "45", "38", "ordonnances"]}]},
+{"id": "g-ord", "theme": "Gouvernement et Parlement · Le Parlement et la loi", "q": "Qu'est-ce qu'une ordonnance (art. 38) ?", "points": [{"t": "Le Parlement autorise le Gouvernement, pour une durée limitée, à prendre par ordonnances des mesures qui relèvent normalement du domaine de la loi", "kw": ["autorise", "duree limitee", "ordonnances", "domaine de la loi"]}, {"t": "Les ordonnances entrent en vigueur dès leur publication mais deviennent caduques si le projet de loi de ratification n'est pas déposé avant la date fixée par la loi d'habilitation", "kw": ["publication", "caduques", "ratification", "date"]}, {"t": "La ratification doit être expresse ; après l'expiration du délai, les ordonnances ne peuvent plus être modifiées que par la loi (dans le domaine législatif)", "kw": ["expresse", "delai", "loi"]}]},
+{"id": "g-2008", "theme": "Gouvernement et Parlement · Le Parlement et la loi", "q": "Quelles sont les principales nouveautés de la révision du 23 juillet 2008 ?", "points": [{"t": "Révision de « modernisation des institutions de la Ve République » : une trentaine d'articles modifiés et neuf nouveaux articles", "kw": ["23 juillet 2008", "modernisation", "trentaine", "neuf"]}, {"t": "Exécutif : limite de deux mandats présidentiels consécutifs ; le Président peut s'exprimer devant le Congrès (art. 18)", "kw": ["deux mandats", "congres", "18"]}, {"t": "Parlement : usage du 49.3 limité, nombre maximum de députés (577) et de sénateurs (348) inscrit à l'art. 24, droits de l'opposition (art. 51-1), évaluation des politiques publiques", "kw": ["49", "577", "348", "opposition", "evaluation"]}, {"t": "Droits : question prioritaire de constitutionnalité (art. 61-1, en vigueur le 1er mars 2010) et Défenseur des droits (art. 71-1)", "kw": ["qpc", "question prioritaire", "defenseur des droits", "2010"]}]},
+{"id": "c-compo", "theme": "Contrôle de constitutionnalité · Conseil constitutionnel et justice", "q": "Comment le Conseil constitutionnel est-il composé (art. 56) ?", "points": [{"t": "Neuf membres, nommés pour neuf ans, mandat non renouvelable ; renouvellement par tiers tous les trois ans", "kw": ["neuf", "non renouvelable", "tiers", "trois ans"]}, {"t": "Trois membres nommés par le Président de la République, trois par le président de l'Assemblée nationale, trois par le président du Sénat", "kw": ["trois", "president de la republique", "assemblee nationale", "senat"]}, {"t": "Le Président de la République nomme le président du Conseil, qui a voix prépondérante en cas de partage", "kw": ["nomme", "president du conseil", "voix preponderante", "partage"]}, {"t": "Les anciens présidents de la République en sont membres de droit à vie", "kw": ["anciens presidents", "membres de droit", "vie"]}]},
+{"id": "c-controle", "theme": "Contrôle de constitutionnalité · Conseil constitutionnel et justice", "q": "Quels sont les deux types de contrôle de constitutionnalité des lois ?", "points": [{"t": "Contrôle a priori (art. 61) : avant la promulgation ; obligatoire pour les lois organiques et les règlements des assemblées, facultatif pour les lois ordinaires", "kw": ["a priori", "avant", "promulgation", "obligatoire", "organiques", "facultatif"]}, {"t": "Saisine : le Président, le Premier ministre, les présidents des deux assemblées, ou 60 députés ou 60 sénateurs ; décision dans le délai d'un mois (huit jours en cas d'urgence)", "kw": ["saisine", "60 deputes", "60", "un mois", "8 jours", "huit jours"]}, {"t": "Contrôle a posteriori : la question prioritaire de constitutionnalité (QPC, art. 61-1) : un justiciable soutient, lors d'un procès, qu'une loi porte atteinte aux droits et libertés garantis par la Constitution", "kw": ["a posteriori", "qpc", "justiciable", "proces", "droits et libertes"]}, {"t": "Filtre : le Conseil d'État ou la Cour de cassation décident de renvoyer la question au Conseil constitutionnel", "kw": ["filtre", "conseil d etat", "cour de cassation", "renvoi", "renvoie"]}, {"t": "Effets (art. 62) : une loi censurée avant promulgation ne peut être promulguée ; après QPC elle est abrogée à compter de la publication de la décision ou d'une date ultérieure ; décisions sans recours, qui s'imposent à toutes les autorités", "kw": ["art 62", "abrogee", "publication", "sans recours", "s imposent", "autorites"]}]},
+{"id": "c-histoire", "theme": "Contrôle de constitutionnalité · Conseil constitutionnel et justice", "q": "Comment le Conseil constitutionnel est-il devenu un gardien des libertés (1971, 1974, 2010) ?", "points": [{"t": "Décision du 16 juillet 1971 (liberté d'association) : première censure d'une loi pour violation d'un principe fondamental reconnu par les lois de la République ; valeur constitutionnelle donnée au Préambule", "kw": ["1971", "association", "censure", "preambule"]}, {"t": "Loi constitutionnelle du 29 octobre 1974 (Giscard d'Estaing) : saisine ouverte à 60 députés ou 60 sénateurs, donc à l'opposition", "kw": ["1974", "giscard", "60", "opposition"]}, {"t": "2008-2010 : la QPC, entrée en vigueur le 1er mars 2010, ouvre le contrôle aux justiciables", "kw": ["2008", "2010", "qpc", "justiciables"]}]},
+{"id": "c-judic", "theme": "Contrôle de constitutionnalité · Conseil constitutionnel et justice", "q": "Que dit la Constitution de l'autorité judiciaire (art. 64) ?", "points": [{"t": "Le titre VIII parle d'« autorité judiciaire » (et non de « pouvoir judiciaire »)", "kw": ["autorite judiciaire", "titre"]}, {"t": "Le Président de la République est garant de l'indépendance de l'autorité judiciaire", "kw": ["garant", "independance"]}, {"t": "Il est assisté par le Conseil supérieur de la magistrature ; les magistrats du siège sont inamovibles ; leur statut est fixé par une loi organique", "kw": ["conseil superieur de la magistrature", "csm", "inamovible", "loi organique"]}]},
+{"id": "v-coha", "theme": "Pratique et évolution · Cohabitation et régime", "q": "Qu'est-ce que la cohabitation et quand a-t-elle eu lieu ?", "points": [{"t": "Le Président et la majorité de l'Assemblée sont de bords opposés : le Président nomme un Premier ministre issu de cette majorité", "kw": ["president", "majorite", "opposes", "premier ministre"]}, {"t": "Trois cohabitations : 1986-1988 (Mitterrand - Chirac), 1993-1995 (Mitterrand - Balladur), 1997-2002 (Chirac - Jospin)", "kw": ["1986", "1993", "1997", "chirac", "balladur", "jospin"]}, {"t": "Durée totale de neuf ans : les deux premières ont duré deux ans, la troisième cinq ans, la plus longue", "kw": ["neuf ans", "deux ans", "cinq ans", "longue"]}, {"t": "1997 : la dissolution du 21 avril 1997 est un échec, la gauche l'emporte et Chirac nomme Jospin le 2 juin 1997", "kw": ["dissolution", "21 avril", "gauche", "2 juin"]}, {"t": "En 1986-1988, Mitterrand refuse de signer certaines ordonnances : le Président garde un pouvoir de blocage", "kw": ["refuse", "signer", "ordonnances", "blocage"]}, {"t": "Cause : le choix des électeurs aux législatives (1986, 1993, 1997) ; aucune cohabitation depuis le quinquennat et l'inversion du calendrier", "kw": ["electeurs", "legislatives", "quinquennat", "inversion"]}]},
+{"id": "v-geom", "theme": "Pratique et évolution · Cohabitation et régime", "q": "Pourquoi dit-on que le pouvoir se déplace entre l'Élysée et Matignon selon les majorités ?", "points": [{"t": "Avec une majorité qui le soutient, le Président est de fait le chef de la majorité et l'impulsion vient de lui", "kw": ["majorite", "soutient", "chef", "president"]}, {"t": "En cohabitation, le Gouvernement détermine et conduit la politique de la nation (art. 20), appuyé sur l'Assemblée", "kw": ["cohabitation", "gouvernement", "art 20", "politique de la nation"]}, {"t": "Ce fonctionnement à géométrie variable fait parler d'un régime semi-présidentiel", "kw": ["geometrie variable", "semi presidentiel", "semi"]}, {"t": "Depuis la dissolution de 2024, aucune majorité absolue à l'Assemblée : Barnier (4 décembre 2024) puis Bayrou (8 septembre 2025) sont renversés", "kw": ["2024", "majorite", "barnier", "bayrou", "2025"]}]},
+{"id": "v-ref", "theme": "Pratique et évolution · Référendums, révisions, Europe", "q": "Que prévoient les articles 11 et 89 (référendum et révision) ?", "points": [{"t": "Art. 11 : le Président peut soumettre au référendum un projet de loi sur l'organisation des pouvoirs publics, des réformes économiques, sociales ou environnementales et les services publics, ou la ratification d'un traité qui affecte les institutions", "kw": ["article 11", "pouvoirs publics", "reformes", "traite"]}, {"t": "Le référendum est organisé sur proposition du Gouvernement (qui fait une déclaration suivie d'un débat devant chaque assemblée) ou sur proposition conjointe des deux assemblées", "kw": ["proposition du gouvernement", "declaration", "debat", "deux assemblees"]}, {"t": "Référendum d'initiative partagée (art. 11) : un cinquième des membres du Parlement, soutenu par un dixième des électeurs inscrits", "kw": ["initiative partagee", "cinquieme", "dixieme", "electeurs inscrits"]}, {"t": "Art. 89 : révision à l'initiative du Président (sur proposition du Premier ministre) ou des parlementaires ; vote identique des deux assemblées puis référendum", "kw": ["89", "initiative", "vote identique", "referendum"]}, {"t": "Variante : le Président peut soumettre le projet au Congrès, qui l'adopte à la majorité des trois cinquièmes des suffrages exprimés", "kw": ["congres", "trois cinquiemes", "3/5"]}, {"t": "Limites : pas de révision si l'intégrité du territoire est menacée ; la forme républicaine du gouvernement ne peut pas être révisée", "kw": ["integrite du territoire", "forme republicaine", "ne peut pas"]}]},
+{"id": "v-refs", "theme": "Pratique et évolution · Référendums, révisions, Europe", "q": "Quels référendums ont marqué la Ve République ?", "points": [{"t": "Neuf référendums nationaux depuis 1958 (hors celui de 1958), tous à l'initiative du Président : 1961, 1962 (avril et octobre), 1969, 1972, 1988, 1992, 2000, 2005", "kw": ["neuf", "initiative du president", "1961", "1969", "1992", "2005"]}, {"t": "27 avril 1969 : régionalisation et réforme du Sénat, « non » à 52,41 % ; de Gaulle démissionne et Alain Poher, président du Sénat, assure l'intérim", "kw": ["1969", "52", "gaulle", "demission", "poher"]}, {"t": "20 septembre 1992 : ratification du traité de Maastricht, « oui » à 51,05 %", "kw": ["1992", "maastricht", "51"]}, {"t": "24 septembre 2000 : quinquennat, 73,21 % de oui, forte abstention (environ 70 %)", "kw": ["2000", "quinquennat", "73", "abstention"]}, {"t": "29 mai 2005 : traité établissant une Constitution pour l'Europe, « non » à 54,67 % : deuxième référendum perdu sous la Ve République", "kw": ["2005", "54", "non", "traite", "deuxieme"]}]},
+{"id": "v-rev", "theme": "Pratique et évolution · Référendums, révisions, Europe", "q": "Quelles sont les révisions marquantes de la Constitution ?", "points": [{"t": "1962 : élection du Président au suffrage universel direct (référendum, art. 11) ; 1974 : saisine du Conseil constitutionnel à 60 parlementaires", "kw": ["1962", "suffrage universel", "1974", "60"]}, {"t": "1992 : révision nécessaire pour ratifier le traité de Maastricht", "kw": ["1992", "maastricht", "revision"]}, {"t": "2000 : quinquennat ; 2005 : Charte de l'environnement ; 2007 : statut pénal du Président et destitution", "kw": ["2000", "quinquennat", "2005", "charte", "2007", "destitution"]}, {"t": "2008 : modernisation des institutions (QPC, deux mandats, droits du Parlement)", "kw": ["2008", "modernisation", "qpc", "deux mandats"]}, {"t": "2024 : l'IVG est inscrite à l'art. 34 (« liberté garantie à la femme d'avoir recours à une IVG »), adoptée par le Congrès le 4 mars 2024 par 780 voix contre 72, loi du 8 mars 2024", "kw": ["2024", "ivg", "article 34", "780", "72", "congres"]}, {"t": "Plus de vingt révisions depuis 1958 ; la plupart par le Congrès à la majorité des 3/5, seules 1962 (art. 11) et 2000 ont suivi la voie du référendum", "kw": ["vingt", "congres", "3/5", "1962", "2000"]}]},
+{"id": "v-europe", "theme": "Pratique et évolution · Référendums, révisions, Europe", "q": "Quelle place la Constitution donne-t-elle à l'Union européenne et au droit international ?", "points": [{"t": "Art. 88-1 : la France participe à l'Union européenne, constituée d'États qui ont choisi librement d'exercer en commun certaines de leurs compétences", "kw": ["88 1", "union europeenne", "librement", "competences"]}, {"t": "Art. 55 : les traités régulièrement ratifiés ont une autorité supérieure à celle des lois, sous réserve de réciprocité", "kw": ["55", "traites", "autorite superieure", "reciprocite"]}, {"t": "Art. 54 : si le Conseil constitutionnel juge qu'un engagement international contient une clause contraire à la Constitution, la ratification n'est possible qu'après révision", "kw": ["54", "clause contraire", "revision", "ratification"]}, {"t": "Exemple : le 9 avril 1992, le Conseil juge que la ratification de Maastricht ne peut intervenir qu'après révision (trois dispositions contraires) ; loi constitutionnelle du 25 juin 1992", "kw": ["maastricht", "9 avril", "1992", "25 juin"]}]},
+{"id": "v-congres", "theme": "Pratique et évolution · Référendums, révisions, Europe", "q": "Qu'est-ce que le Congrès du Parlement ?", "points": [{"t": "Les députés et les sénateurs réunis ensemble (à Versailles)", "kw": ["deputes", "senateurs", "versailles"]}, {"t": "Il adopte les révisions constitutionnelles à la majorité des trois cinquièmes des suffrages exprimés (art. 89)", "kw": ["revisions", "trois cinquiemes", "3/5", "89"]}, {"t": "Le Président peut s'y exprimer (art. 18, depuis la révision de 2008)", "kw": ["president", "18", "2008"]}, {"t": "Exemples : IVG dans la Constitution (4 mars 2024, 780 voix contre 72, 50 abstentions)", "kw": ["ivg", "2024", "780", "72"]}]}
+];
+const STARS={};
+CARDS.forEach(c=>{const st=STARS[c.id];c.points.forEach((p,i)=>{p.s=!st||st.includes(i)})});
+const essentials=c=>c.points.filter(p=>p.s).length;
+
+/* ---------- état ---------- */
+const KEY="cartes:"+CHAPTER;
+const BOX_DAYS=[0,1,3,7,14], DAY=86400000;
+let S={cards:{},log:[]};
+try{const r=localStorage.getItem(KEY); if(r) S=JSON.parse(r)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const st=id=>S.cards[id]||(S.cards[id]={box:1,due:0,last:null,tries:0});
+
+let mode="due", theme="", part="", ordered=true, queue=[], cur=null, revealed=false, ticks=[], auto=[];
+
+const $=id=>document.getElementById(id);
+const norm=s=>s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[’']/g," ").replace(/\s+/g," ");
+
+function partOf(c){return c.theme.split(" · ")[0];}
+function pool(){
+  const now=Date.now();
+  return CARDS.filter(c=>(!part||partOf(c)===part)).filter(c=>(!theme||c.theme===theme)).filter(c=>{
+    const s=st(c.id);
+    if(mode==="all") return true;
+    if(mode==="err") return s.last!==null && s.last<0.8;
+    return s.due<=now;
+  });
+}
+function nextCard(){
+  queue=pool();
+  cur=queue.length?queue[Math.floor(Math.random()*queue.length)]:null;
+  if(ordered&&queue.length){const li=CARDS.findIndex(c=>c.id===lastId);cur=queue.find(c=>CARDS.indexOf(c)>li)||queue[0];}
+  if(cur&&queue.length>1&&cur.id===lastId){ cur=queue.find(c=>c.id!==lastId)||cur }
+  revealed=false; render();
+}
+let lastId=null;
+
+function check(card,text){
+  const t=norm(text);
+  return card.points.map(p=>p.kw.filter(k=>t.includes(norm(k))).length>=Math.min(2,p.kw.length));
+}
+
+function render(){
+  renderBoxes(); renderStats();
+  const el=$("card");
+  if(!cur){
+    el.innerHTML='<div class="empty"><p><strong>'+(mode==="err"?"Aucune erreur à retravailler.":mode==="all"?"Aucune carte.":"Rien à revoir pour le moment.")+'</strong></p><p>'+(mode==="due"?"Passe en « Toutes » pour continuer à t'entraîner.":"")+'</p></div>';
+    return;
+  }
+  const s=st(cur.id);
+  let h='<div class="theme"><span>'+cur.theme+'</span><span>Boîte '+s.box+' sur 5</span></div><h2 class="q">'+cur.q+'</h2>';
+  if(!revealed){
+    h+='<textarea id="ans" placeholder="Écris ta réponse ici, ou dicte-la. Les idées comptent, pas la formulation." aria-label="Ta réponse"></textarea>'
+     +'<div class="row"><button class="btn primary" id="go" disabled>Valider ma réponse</button><button class="btn" id="mic">Dicter</button><button class="btn" id="skip">Passer</button></div>'
+     +'<p class="hint" id="micMsg">La correction reste cachée tant que tu n\'as pas répondu.</p>';
+  }else{
+    const n=ticks.filter((x,i)=>x&&cur.points[i].s).length,tot=essentials(cur),pct=Math.round(100*n/tot);
+    h+='<div class="mine"><b>Ta réponse :</b>\n'+esc($("ans")?$("ans").value:window._lastAns||"")+'</div>'
+     +'<div class="score"><strong style="color:'+(pct>=80?'var(--ok)':pct>=50?'var(--mid)':'var(--bad)')+'">'+n+' / '+tot+'</strong><span>points essentiels (★) couverts ('+pct+' %). Les autres sont du bonus. Corrige les cases si besoin.</span></div>'
+     +'<ul class="pts">'+cur.points.map((p,i)=>'<li><button class="pt" data-i="'+i+'" aria-pressed="'+ticks[i]+'"><span class="mk">'+(ticks[i]?'✓':'')+'</span><span>'+(p.s?'<span class="star">★ essentiel</span>':'<span class="bonus">bonus</span>')+p.t+(auto[i]?'<span class="auto">détecté dans ta réponse</span>':'')+'</span></button></li>').join('')+'</ul>'
+     +'<div class="row"><button class="btn primary" id="next">Carte suivante</button></div>';
+  }
+  el.innerHTML=h;
+  if(!revealed){
+    const ta=$("ans"),go=$("go");
+    ta.addEventListener("input",()=>{go.disabled=ta.value.trim().length<8});
+    go.onclick=()=>{window._lastAns=ta.value;auto=check(cur,ta.value);ticks=auto.slice();revealed=true;render()};
+    $("skip").onclick=()=>{lastId=cur.id;nextCard()};
+    $("mic").onclick=dictate;
+    ta.focus({preventScroll:true});
+  }else{
+    document.querySelectorAll(".pt").forEach(b=>b.onclick=()=>{const i=+b.dataset.i;ticks[i]=!ticks[i];auto[i]=false;render()});
+    $("next").onclick=finish;
+  }
+}
+function esc(s){return s.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]))}
+
+function finish(){
+  const s=st(cur.id),r=ticks.filter((x,i)=>x&&cur.points[i].s).length/essentials(cur);
+  s.last=r; s.tries++;
+  s.box = r>=0.8 ? Math.min(5,s.box+1) : r<0.5 ? 1 : s.box;
+  s.due = Date.now()+BOX_DAYS[s.box-1]*DAY;
+  if(r<0.8 && s.box===1) s.due=Date.now();
+  S.log.push({id:cur.id,r,t:Date.now()}); if(S.log.length>500) S.log.shift();
+  save(); lastId=cur.id; nextCard();
+}
+
+function dictate(){
+  const msg=$("micMsg"),SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR){msg.textContent="La dictée n'est pas disponible dans ce navigateur. Utilise le micro du clavier de ton téléphone.";return}
+  try{
+    const r=new SR();r.lang="fr-FR";r.interimResults=false;r.continuous=false;
+    r.onresult=e=>{const ta=$("ans");ta.value=(ta.value+" "+e.results[0][0].transcript).trim();ta.dispatchEvent(new Event("input"));msg.textContent="Dictée ajoutée."};
+    r.onerror=()=>{msg.textContent="Micro indisponible ici. Il fonctionne sur ta page GitHub, ou avec le micro du clavier."};
+    r.start();msg.textContent="J'écoute…";
+  }catch(e){msg.textContent="Micro indisponible ici."}
+}
+
+function renderBoxes(){
+  const c=[0,0,0,0,0];CARDS.forEach(x=>c[st(x.id).box-1]++);
+  $("boxes").innerHTML=c.map((n,i)=>'<div class="box">Boîte '+(i+1)+'<b>'+n+'</b></div>').join("");
+}
+function renderStats(){
+  const seen=CARDS.filter(c=>st(c.id).tries>0).length;
+  const last=S.log.slice(-20);const avg=last.length?Math.round(100*last.reduce((a,b)=>a+b.r,0)/last.length):null;
+  $("stats").innerHTML='<span>'+seen+' / '+CARDS.length+' cartes vues</span><span>'+pool().length+' dans cette file</span>'+(avg===null?'':'<span>Moyenne des 20 dernières : '+avg+' %</span>');
+}
+
+/* ---------- commandes ---------- */
+function setMode(m){mode=m;["due","err","all"].forEach(k=>$("m-"+k).setAttribute("aria-pressed",String(k===m)));nextCard()}
+$("m-due").onclick=()=>setMode("due");$("m-err").onclick=()=>setMode("err");$("m-all").onclick=()=>setMode("all");
+const themes=[...new Set(CARDS.map(c=>c.theme))];
+const parts=[...new Set(CARDS.map(partOf))];
+$("partSel").innerHTML='<option value="">Toutes les parties</option>'+parts.map(t=>'<option>'+t+'</option>').join("");
+function fillThemes(){const ts=[...new Set(CARDS.filter(c=>!part||partOf(c)===part).map(c=>c.theme))];
+  $("themeSel").innerHTML='<option value="">Tous les thèmes</option>'+ts.map(t=>'<option>'+t+'</option>').join("");}
+fillThemes();
+$("partSel").onchange=e=>{part=e.target.value;theme="";fillThemes();lastId=null;nextCard()};
+$("themeSel").onchange=e=>{theme=e.target.value;lastId=null;nextCard()};
+$("ordBtn").onclick=()=>{ordered=!ordered;$("ordBtn").setAttribute("aria-pressed",ordered);$("ordBtn").textContent="Dans l'ordre : "+(ordered?"oui":"non");nextCard()};
+nextCard();
+</script>

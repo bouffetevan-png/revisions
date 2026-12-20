@@ -64,6 +64,7 @@ var COURS=[
  {t:'Allemand',d:'À venir.',soon:1,c:1}
 ];
 var CULTURE=[
+ {t:'Institutions de la Ve République',d:'Constitution de 1958, Président, Gouvernement, Parlement, Conseil constitutionnel, cohabitations et révisions.',n:33,href:'culture-institutions.html',c:6},
  {t:'Philosophie morale',d:'Concepts et auteurs à travers l\u2019histoire.',soon:1,c:1},
  {t:'Philosophie de l\u2019action',d:'À venir.',soon:1,c:2},
  {t:'Histoire de France',d:'À venir.',soon:1,c:3},
@@ -78,14 +79,14 @@ var FICHES=[
 ];
 var HOME=[
  {id:'cours',t:'Cartes de révision',d:'Les cartes de chaque cours, matière par matière.',c:1,meta:COURS.filter(function(x){return !x.soon}).length+' matières disponibles'},
- {id:'culture',t:'Culture générale',d:'Des cartes par grands thèmes, au-delà des cours.',c:2,meta:'Bientôt'},
+ {id:'culture',t:'Culture générale',d:'Des cartes par grands thèmes, au-delà des cours.',c:2,meta:CULTURE.filter(function(x){return !x.soon}).length+' thème disponible'},
  {id:'mentales',t:'Cartes mentales',d:'Voir un chapitre en un coup d\u2019œil.',c:3,meta:MENTALES.length+' carte'},
  {id:'fiches',t:'Fiches de synthèse',d:'L\u2019essentiel d\u2019une matière sur une page.',c:4,meta:FICHES.length+' fiche'}
 ];
 var VIEWS={
  accueil:{t:'Mes révisions',lead:'Choisis un espace.',items:HOME},
  cours:{t:'Cartes de révision',lead:'Les cartes de tes cours. Ta progression reste dans le navigateur de l\u2019appareil que tu utilises.',items:COURS},
- culture:{t:'Cartes de culture générale',lead:'Des thèmes vus à travers l\u2019histoire, pas seulement ceux d\u2019un cours.',items:CULTURE,note:'Ces thèmes sont encore vides. Ils se construisent matière par matière : dis ce que tu veux y mettre en premier.'},
+ culture:{t:'Cartes de culture générale',lead:'Des thèmes vus à travers l\u2019histoire, pas seulement ceux d\u2019un cours.',items:CULTURE,note:'Les autres thèmes se construisent matière par matière : dis ce que tu veux y mettre ensuite.'},
  mentales:{t:'Cartes mentales',lead:'Un chapitre ou une matière sur une seule image.',items:MENTALES,note:'Une carte mentale par cours sera ajoutée au fur et à mesure.'},
  fiches:{t:'Fiches de synthèse',lead:'L\u2019essentiel d\u2019une matière, avec un mode rappel pour t\u2019interroger.',items:FICHES}
 };
