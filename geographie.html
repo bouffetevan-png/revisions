@@ -8,13 +8,13 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap">
 <style>
 :root{--bg:#f3f5f8;--surface:#fff;--fg:#17202e;--muted:#5b6678;--line:#d9dee7;--soft:#eef1f6;--accent:#a61b3a;--accent-fg:#fff;
---sea:#d3e4f0;--play:#f6f1e3;--other:#dcd8cc;--border:#a8a291;--ok:#3f9d63;--bad:#d0533f;--hover:#e9dfc2;
+--sea:#d3e4f0;--play:#f6f1e3;--other:#dcd8cc;--border:#a8a291;--ok:#3f9d63;--bad:#d0533f;--hover:#e9dfc2;--memo:#efb257;
 --b0:#f6f1e3;--b1:#e8918a;--b2:#efb77f;--b3:#ead77d;--b4:#a6d295;--b5:#4aa36a;
 --serif:'Newsreader',Georgia,serif;--sans:'Instrument Sans',system-ui,sans-serif;color-scheme:light}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10151d;--surface:#18202b;--fg:#e8ecf2;--muted:#9aa5b6;--line:#2b3544;--soft:#202a37;--accent:#ff6b86;--accent-fg:#1a0a0f;
---sea:#13222f;--play:#364254;--other:#232c38;--border:#5b6779;--ok:#58c07f;--bad:#f0735f;--hover:#4a5870;--b0:#2b3441;color-scheme:dark}}
+--sea:#13222f;--play:#364254;--other:#232c38;--border:#5b6779;--ok:#58c07f;--bad:#f0735f;--hover:#4a5870;--memo:#c98a2a;--b0:#2b3441;color-scheme:dark}}
 :root[data-theme="dark"]{--bg:#10151d;--surface:#18202b;--fg:#e8ecf2;--muted:#9aa5b6;--line:#2b3544;--soft:#202a37;--accent:#ff6b86;--accent-fg:#1a0a0f;
---sea:#13222f;--play:#364254;--other:#232c38;--border:#5b6779;--ok:#58c07f;--bad:#f0735f;--hover:#4a5870;--b0:#2b3441;color-scheme:dark}
+--sea:#13222f;--play:#364254;--other:#232c38;--border:#5b6779;--ok:#58c07f;--bad:#f0735f;--hover:#4a5870;--memo:#c98a2a;--b0:#2b3441;color-scheme:dark}
 *{box-sizing:border-box}
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 var(--sans);padding-inline:max(14px,env(safe-area-inset-left,0px)) max(14px,env(safe-area-inset-right,0px));padding-block:12px max(12px,env(safe-area-inset-bottom,0px))}
@@ -59,6 +59,8 @@ svg#map path{vector-effect:non-scaling-stroke}
 .land{fill:var(--other);stroke:var(--border);stroke-width:.6}
 .land.play{fill:var(--play)}
 .land.play:hover{fill:var(--hover)}
+.land.memo{fill:var(--memo)!important}
+.halo.memo{fill:var(--memo);fill-opacity:.9}
 .land.ok{fill:var(--ok)!important}
 .land.bad{fill:var(--bad)!important}
 .land.target{fill:var(--ok)!important;stroke:var(--fg);stroke-width:1.4}
@@ -224,6 +226,7 @@ function record(k,ok,promote){
 
 /* ---------- état ---------- */
 const M={kind:'country',set:'monde',level:1,mode:'loc',n:10};
+let memo={c:{},s:{},t:{}};
 let Q=[],qi=0,res=[],cur=null,locked=false,hint=false,mcq=false,lastSession=null;
 
 /* ---------- utilitaires texte ---------- */
@@ -355,7 +358,7 @@ function updScale(){
  const k=T.k;
  tiny.forEach(t=>{const h=haloEls[t.id];if(!h)return;const px=t.ext*k;const show=px<14;h.style.display=show?'':'none';if(show)h.setAttribute('r',Math.min(8,Math.max(5,px/2+4))/k);});
  gMark.querySelectorAll('[data-px]').forEach(e=>{const px=+e.dataset.px;if(e.tagName==='circle')e.setAttribute('r',px/k);});
- gMark.querySelectorAll('text').forEach(e=>{e.style.fontSize=(13/k)+'px';e.style.strokeWidth=(4/k)+'px';if(e.dataset.y0!==undefined)e.setAttribute('y',+e.dataset.y0+(+e.dataset.dy)/k);});
+ gMark.querySelectorAll('text').forEach(e=>{e.style.fontSize=((+e.dataset.fs||13)/k)+'px';e.style.strokeWidth=(4/k)+'px';if(e.dataset.y0!==undefined)e.setAttribute('y',+e.dataset.y0+(+e.dataset.dy)/k);if(e.dataset.ext!==undefined)e.style.display=(+e.dataset.ext*k>=e.textContent.length*4.4)?'':'none';});
  gMark.querySelectorAll('.line').forEach(e=>{e.style.strokeWidth='';});
 }
 /* ---------- zoom / déplacement ---------- */
@@ -429,11 +432,11 @@ function buildQueue(){
  return sh(q);
 }
 function startGame(items){
- Q=items;qi=0;res=[];$('menu').hidden=true;$('end').hidden=true;$('game').hidden=false;
+ Q=items;qi=0;res=[];memo={c:{},s:{},t:{}};$('menu').hidden=true;$('end').hidden=true;$('game').hidden=false;
  lastSession=items.slice();
  requestAnimationFrame(()=>{buildMap();nextQ();});
 }
-function legendFor(){const lg=$('legend');if(M.mode==='progress'){lg.hidden=false;lg.innerHTML='<span><i style="background:var(--b0)"></i>Pas vu</span><span><i style="background:var(--b1)"></i>Boîte 1</span><span><i style="background:var(--b2)"></i>2</span><span><i style="background:var(--b3)"></i>3</span><span><i style="background:var(--b4)"></i>4</span><span><i style="background:var(--b5)"></i>5</span>';}else lg.hidden=true;}
+function legendFor(){const lg=$('legend');if(M.mode==='progress'){lg.hidden=false;lg.innerHTML='<span><i style="background:var(--b0)"></i>Pas vu</span><span><i style="background:var(--b1)"></i>Boîte 1</span><span><i style="background:var(--b2)"></i>2</span><span><i style="background:var(--b3)"></i>3</span><span><i style="background:var(--b4)"></i>4</span><span><i style="background:var(--b5)"></i>5</span>';}else if(memoCount()){lg.hidden=false;lg.innerHTML='<span><i style="background:var(--memo)"></i>Tes erreurs, à retenir</span>';}else lg.hidden=true;}
 function nameOf(it){return it.kind==='country'?byId[it.id].name:seaById[it.id].name;}
 function nextQ(){
  clearCls();locked=false;hint=false;mcq=false;$('fb').innerHTML='';$('answerBox').innerHTML='';
@@ -441,6 +444,7 @@ function nextQ(){
  if(M.mode==='progress'){Object.keys(landEls).forEach(id=>{if(!byId[id])return;const s=stat('loc:'+id);setCls(id,'b'+(s?s.b:0),true);});$('qtext').textContent='Ta progression : ce que tu sais placer';$('prog').textContent='';$('answerBox').innerHTML='<div class="small" style="padding-top:8px">Les pays gris n\'ont pas encore été vus. Plus la couleur est verte, mieux tu les maîtrises.</div>';resetView(0);return;}
  if(qi>=Q.length){return endGame();}
  cur=Q[qi];$('prog').textContent=(Math.min(qi+1,Q.length))+' / '+Q.length;
+ drawMemo();
  const it=cur,nm=nameOf(it);
  let q='';
  if(it.kind==='country'){
@@ -473,8 +477,40 @@ function nextQ(){
  else $('answerBox').innerHTML='<div class="answer"><button class="btn" id="hintBtn">Un indice</button><button class="btn" id="skipBtn">Je ne sais pas</button></div>',$('hintBtn').onclick=giveHint,$('skipBtn').onclick=()=>finish(false,null,true);
 }
 function mainCap(s){return s.caps.find(c=>c.main)||s.caps[0];}
+function addMemo(it){
+ if(it.kind==='country')memo.c[it.id]={cap:/^cap/.test(it.mode)};
+ else if(it.kind==='sea')memo.s[it.id]=1;
+ else memo.t[it.id]=1;
+}
+function memoCount(){return Object.keys(memo.c).length+Object.keys(memo.s).length+Object.keys(memo.t).length;}
+function drawMemo(){
+ if(M.mode==='progress')return;
+ const curId=cur&&cur.id;
+ Object.keys(memo.c).forEach(id=>{
+  if(id===curId||!landEls[id]||!byId[id])return;
+  const st=byId[id],m=memo.c[id];setCls(id,'memo');
+  const t=tiny.find(x=>x.id===id);
+  if(t)addLabel(t.c,st.name+(m.cap?' · '+mainCap(st).name:''),0,11,t.ext);
+  if(m.cap){const c=mainCap(st);addPin(proj([c.lon,c.lat]),'ok',4);}
+ });
+ Object.keys(memo.s).forEach(id=>{
+  if(id===curId||!waterById[id]||!seaById[id])return;
+  const w=gWater.querySelector('[data-id="'+id+'"]');if(w)w.setAttribute('class','water show');
+  const st=seaById[id];const b=path.bounds(waterById[id]);
+  const wide=!isFinite(b[0][0])||(b[1][0]-b[0][0])>W*.6;
+  const c=wide?proj([st.lon,st.lat]):path.centroid(waterById[id]);
+  if(isFinite(c[0]))addLabel(c,st.name,0,11);
+ });
+ Object.keys(memo.t).forEach(id=>{
+  if(id===curId||!seaById[id])return;
+  const st=seaById[id];const p=proj([st.lon,st.lat]);
+  const pw=gWater.querySelector('[data-id="p-'+id+'"]');if(pw)pw.setAttribute('class','water show');
+  addPin(p,'ok',5);addLabel(p,st.name,-10,11);
+ });
+ updScale();
+}
 function addPin(p,cls,px){const c=el('circle',{cx:p[0],cy:p[1],r:(px||7)/T.k,class:'pin '+(cls||''),'data-px':px||7},gMark);return c;}
-function addLabel(p,txt,dy){const t=el('text',{x:p[0],y:p[1]+(dy||-12)/T.k,'text-anchor':'middle',class:'lbl','data-y0':p[1],'data-dy':(dy||-12)},gMark);t.style.fontSize=(13/T.k)+'px';t.style.strokeWidth=(4/T.k)+'px';t.textContent=txt;return t;}
+function addLabel(p,txt,dy,fs,ext){const a={x:p[0],y:p[1]+(dy==null?-12:dy)/T.k,'text-anchor':'middle',class:'lbl','data-y0':p[1],'data-dy':(dy==null?-12:dy),'data-fs':fs||13};if(ext!=null)a['data-ext']=ext;const t=el('text',a,gMark);t.style.fontSize=((fs||13)/T.k)+'px';t.style.strokeWidth=(4/T.k)+'px';t.textContent=txt;return t;}
 
 /* ---------- saisie ---------- */
 function renderAnswer(){
@@ -570,6 +606,7 @@ function finish(ok,given,skipped,btn){
  const retry=!!it.retry;
  if(!retry)record(it.k,ok,!hint);
  res.push({it,ok:!!ok,retry});
+ if(!ok)addMemo(it);
  let msg='',note='';
  const nm=nameOf(it);
  // mise en scène
@@ -666,7 +703,7 @@ $('go').onclick=()=>{
  const q=buildQueue();if(!q.length){alert('Aucun élément dans cette sélection.');return;}startGame(q);
 };
 function startProgress(){$('menu').hidden=true;$('end').hidden=true;$('game').hidden=false;Q=[];requestAnimationFrame(()=>{buildMap();nextQ();});}
-let rs=0;window.addEventListener('resize',()=>{clearTimeout(rs);rs=setTimeout(()=>{if(!$('game').hidden){const keep=Object.assign({},T);buildMap();if(cur&&M.mode!=='progress'&&!locked)reapply();T=keep;applyT();}},200);});
+let rs=0;window.addEventListener('resize',()=>{clearTimeout(rs);rs=setTimeout(()=>{if(!$('game').hidden){const keep=Object.assign({},T);buildMap();drawMemo();if(cur&&M.mode!=='progress'&&!locked)reapply();T=keep;applyT();}},200);});
 function reapply(){const it=cur;if(it.kind==='country'&&(it.mode==='name'||it.mode==='capName'||it.mode==='capLoc'))setCls(it.id,'target');if(it.kind==='sea'&&it.mode==='name'){const w=gWater.querySelector('[data-id="'+it.id+'"]');if(w)w.setAttribute('class','water show');}if(it.kind==='strait'&&it.mode==='name'){const st=seaById[it.id];addPin(proj([st.lon,st.lat]),'');}}
 window.__geo={M,LAND,WATER,MAPS,STATES,SEAS,STRAITS,get cur(){return cur},get Q(){return Q},finish,startGame,buildMap,proj:()=>proj,T:()=>T,check,renderMenu,nextQ,advance};
 renderMenu();
