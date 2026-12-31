@@ -8,13 +8,13 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap">
 <style>
 :root{--bg:#f3f5f8;--surface:#fff;--fg:#17202e;--muted:#5b6678;--line:#d9dee7;--soft:#eef1f6;--accent:#a61b3a;--accent-fg:#fff;
---sea:#d3e4f0;--play:#f6f1e3;--other:#dcd8cc;--border:#a8a291;--ok:#3f9d63;--bad:#d0533f;--hover:#e9dfc2;--memo:#efb257;
+--sea:#d3e4f0;--play:#f6f1e3;--other:#dcd8cc;--border:#a8a291;--ok:#3f9d63;--bad:#d0533f;--hover:#e9dfc2;--memo:#efb257;--w1:#f2cf8d;--w2:#ea9a54;--w3:#d0533f;--done:#a3d2ad;
 --b0:#f6f1e3;--b1:#e8918a;--b2:#efb77f;--b3:#ead77d;--b4:#a6d295;--b5:#4aa36a;
 --serif:'Newsreader',Georgia,serif;--sans:'Instrument Sans',system-ui,sans-serif;color-scheme:light}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10151d;--surface:#18202b;--fg:#e8ecf2;--muted:#9aa5b6;--line:#2b3544;--soft:#202a37;--accent:#ff6b86;--accent-fg:#1a0a0f;
---sea:#13222f;--play:#364254;--other:#232c38;--border:#5b6779;--ok:#58c07f;--bad:#f0735f;--hover:#4a5870;--memo:#c98a2a;--b0:#2b3441;color-scheme:dark}}
+--sea:#13222f;--play:#364254;--other:#232c38;--border:#5b6779;--ok:#58c07f;--bad:#f0735f;--hover:#4a5870;--memo:#c98a2a;--w1:#8d7033;--w2:#c9792a;--w3:#d9503d;--done:#2f7a50;--b0:#2b3441;color-scheme:dark}}
 :root[data-theme="dark"]{--bg:#10151d;--surface:#18202b;--fg:#e8ecf2;--muted:#9aa5b6;--line:#2b3544;--soft:#202a37;--accent:#ff6b86;--accent-fg:#1a0a0f;
---sea:#13222f;--play:#364254;--other:#232c38;--border:#5b6779;--ok:#58c07f;--bad:#f0735f;--hover:#4a5870;--memo:#c98a2a;--b0:#2b3441;color-scheme:dark}
+--sea:#13222f;--play:#364254;--other:#232c38;--border:#5b6779;--ok:#58c07f;--bad:#f0735f;--hover:#4a5870;--memo:#c98a2a;--w1:#8d7033;--w2:#c9792a;--w3:#d9503d;--done:#2f7a50;--b0:#2b3441;color-scheme:dark}
 *{box-sizing:border-box}
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 var(--sans);padding-inline:max(14px,env(safe-area-inset-left,0px)) max(14px,env(safe-area-inset-right,0px));padding-block:12px max(12px,env(safe-area-inset-bottom,0px))}
@@ -55,25 +55,32 @@ h1{font:500 1.7rem/1.2 var(--serif);margin:4px 0 2px}
 .prog{color:var(--muted);font-size:.88rem;white-space:nowrap}
 .mapbox{position:relative;flex:1;min-height:260px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--sea);touch-action:none}
 svg#map{display:block;width:100%;height:100%;cursor:crosshair;user-select:none;-webkit-user-select:none}
-svg#map path{vector-effect:non-scaling-stroke}
+svg#map path,svg#map circle,svg#map line{vector-effect:non-scaling-stroke}
 .land{fill:var(--other);stroke:var(--border);stroke-width:.6}
 .land.play{fill:var(--play)}
 .land.play:hover{fill:var(--hover)}
 .land.memo{fill:var(--memo)!important}
 .halo.memo{fill:var(--memo);fill-opacity:.9}
+.land.done{fill:var(--done)!important}
+.land.done,.land.memo{stroke:var(--bg);stroke-width:1.2}
+.halo.done{fill:var(--done);fill-opacity:.9}
 .land.ok{fill:var(--ok)!important}
 .land.bad{fill:var(--bad)!important}
 .land.target{fill:var(--ok)!important;stroke:var(--fg);stroke-width:1.4}
 .land.b0{fill:var(--b0)}.land.b1{fill:var(--b1)}.land.b2{fill:var(--b2)}.land.b3{fill:var(--b3)}.land.b4{fill:var(--b4)}.land.b5{fill:var(--b5)}
 .water{fill:none;stroke:none;pointer-events:none}
 .water.show{fill:var(--ok);fill-opacity:.45;stroke:var(--ok);stroke-width:1.6}
+.water.memo{fill:var(--memo);fill-opacity:.45;stroke:var(--memo);stroke-width:1.2}
+.water.done{fill:var(--done);fill-opacity:.45;stroke:var(--done);stroke-width:1.2}
 .water.badshow{fill:var(--bad);fill-opacity:.4;stroke:var(--bad);stroke-width:1.6}
 .halo{fill:var(--play);fill-opacity:.35;stroke:var(--border);stroke-width:1;stroke-dasharray:3 2;cursor:pointer}
 .halo:hover{fill:var(--hover);fill-opacity:.8}
 .halo.ok{fill:var(--ok);fill-opacity:.8}.halo.bad{fill:var(--bad);fill-opacity:.8}.halo.target{fill:var(--ok);fill-opacity:.8;stroke:var(--fg);stroke-dasharray:none}
 .halo.b1{fill:var(--b1);fill-opacity:.9}.halo.b2{fill:var(--b2);fill-opacity:.9}.halo.b3{fill:var(--b3);fill-opacity:.9}.halo.b4{fill:var(--b4);fill-opacity:.9}.halo.b5{fill:var(--b5);fill-opacity:.9}
+.land.w1{fill:var(--w1)}.land.w2{fill:var(--w2)}.land.w3{fill:var(--w3)}
+.halo.w1{fill:var(--w1);fill-opacity:.9}.halo.w2{fill:var(--w2);fill-opacity:.9}.halo.w3{fill:var(--w3);fill-opacity:.9}
 .pin{fill:var(--accent);stroke:#fff;stroke-width:1.5}
-.pin.ok{fill:var(--ok)}.pin.bad{fill:var(--bad)}
+.pin.ok{fill:var(--ok)}.pin.memo{fill:var(--memo)}.pin.done{fill:var(--done)}.pin.bad{fill:var(--bad)}
 .ring{fill:none;stroke:var(--ok);stroke-width:2.5}
 .guess{fill:var(--bad);stroke:#fff;stroke-width:1.5}
 .line{stroke:var(--fg);stroke-width:1.2;stroke-dasharray:4 3;fill:none}
@@ -110,12 +117,13 @@ svg#map path{vector-effect:non-scaling-stroke}
 
  <section id="menu">
   <h1>Géographie</h1>
-  <p class="lead">Replace les pays, les capitales, les mers et les détroits sur la carte. Ce que tu rates revient plus souvent, comme dans tes cartes de révision. Ta progression reste dans le navigateur de l'appareil que tu utilises.</p>
+  <p class="lead">Replace les pays, les capitales, les mers et les détroits sur la carte. Ce que tu rates revient jusqu'à ce que tu le trouves. Ta progression reste dans le navigateur de l'appareil que tu utilises.</p>
   <div class="panel">
    <h2>1. Que veux-tu réviser ?</h2>
    <div class="seg" id="kindSeg"></div>
    <div class="label" id="setLabel">Carte</div>
    <div class="seg" id="setSeg"></div>
+   <div id="chapBox"><div class="label">Avec ton cours d'histoire de l'Afrique</div><div class="seg" id="chapSeg"></div></div>
    <div id="levelBox" hidden><div class="label">Niveau</div><div class="seg" id="levelSeg"></div></div>
   </div>
   <div class="panel">
@@ -134,6 +142,7 @@ svg#map path{vector-effect:non-scaling-stroke}
    <button class="btn" id="quit" title="Retour au menu">← Menu</button>
    <div class="qtext" id="qtext"></div>
    <div class="prog" id="prog"></div>
+   <button class="btn" id="stop" title="Arrêter ici et voir le bilan">Terminer</button>
   </div>
   <div class="mapbox" id="mapbox">
    <svg id="map" role="img" aria-label="Carte"></svg>
@@ -190,7 +199,74 @@ const MAPS={
  ase:{name:'Asie de l\'Est et du Sud-Est',proj:()=>G.geoAzimuthalEqualArea().rotate([-118,-20]),pts:box(70,-11,148,52),box:[70,-11,148,52],f:s=>A('CHN','MNG','JPN','PRK','KOR','TWN','VNM','LAO','KHM','THA','MMR','MYS','SGP','BRN','IDN','PHL','TLS').has(s.id)},
  asud:{name:'Asie du Sud',proj:()=>G.geoConicConformal().parallels([10,30]).rotate([-78,0]),pts:box(60,-2,100,38),box:[60,-2,100,38],f:s=>A('IND','PAK','BGD','LKA','NPL','BTN','MDV','AFG').has(s.id)}
 };
-const MAP_ORDER=['monde','europe','afrique','asie','amn','ams','oceanie','mo','ca','ase','asud'];
+const AFR={
+ afn:['Afrique du Nord',['DZA','EGY','LBY','MAR','SDN','TUN'],[-18,2,40,39]],
+ afo:["Afrique de l'Ouest",['BEN','BFA','CPV','CIV','GMB','GHA','GIN','GNB','LBR','MLI','MRT','NER','NGA','SEN','SLE','TGO'],[-26,2,17,28]],
+ afc:['Afrique centrale',['AGO','CMR','CAF','TCD','COG','COD','GNQ','GAB','STP'],[4,-19,33,25]],
+ afe:["Afrique de l'Est",['BDI','DJI','ERI','ETH','KEN','RWA','SOM','SDS','SYC','TZA','UGA'],[22,-13,58,20]],
+ afs:['Afrique australe et océan Indien',['ZAF','BWA','LSO','SWZ','NAM','MWI','MOZ','ZMB','ZWE','MDG','COM','MUS'],[10,-36,59,-7]]};
+Object.keys(AFR).forEach(k=>{const [name,ids,b]=AFR[k],set=new Set(ids);MAPS[k]={name,proj:()=>G.geoAzimuthalEqualArea().rotate([-(b[0]+b[2])/2,-(b[1]+b[3])/2]),pts:box(...b),box:b,f:s=>set.has(s.id)};});
+/* cartes du cours d'histoire : toute l'Afrique reste cliquable, seuls les pays du chapitre sont demandés.
+   Pour ajouter un chapitre : une ligne de plus ici. */
+const CHAPITRES={
+ ch1:['Chapitre 1 : les origines',['TCD','ETH','KEN','MAR','ZAF','DZA','MLI','SDN','NGA','CMR']],
+ ch2:['Chapitre 2 : l\'Afrique antique',['EGY','SDN','TUN','DZA','LBY','MAR','ETH','ERI']]};
+Object.keys(CHAPITRES).forEach(k=>{const set=new Set(CHAPITRES[k][1]);MAPS[k]=Object.assign({},MAPS.afrique,{name:CHAPITRES[k][0],ask:s=>set.has(s.id)});});
+const HIST={"DZA": "Massinissa y a unifié la Numidie autour de Cirta, l'actuelle Constantine. Indépendante de la France en 1962.",
+ "AGO": "Au XVIIe siècle, la reine Njinga y a tenu tête aux Portugais. Indépendant en 1975.",
+ "BEN": "C'était le cœur du royaume du Dahomey, dont la capitale était Abomey.",
+ "BWA": "Ancien protectorat britannique du Bechuanaland, indépendant en 1966.",
+ "BFA": "L'ancienne Haute-Volta a pris ce nom en 1984, sous Thomas Sankara.",
+ "BDI": "Ancien royaume, passé sous domination allemande puis belge. Indépendant en 1962.",
+ "CMR": "Ancienne colonie allemande, partagée entre la France et le Royaume-Uni après 1918. L'expansion bantoue part de ses confins avec le Nigeria.",
+ "CPV": "Archipel inhabité avant l'arrivée des Portugais au XVe siècle. Indépendant en 1975.",
+ "CAF": "L'ancien Oubangui-Chari français, indépendant en 1960.",
+ "TCD": "C'est là qu'on a trouvé Toumaï, vieux d'environ 7 millions d'années.",
+ "COM": "Trois des quatre îles de l'archipel deviennent indépendantes en 1975 ; Mayotte reste française.",
+ "COG": "Brazzaville a été la capitale de la France libre à partir de 1940.",
+ "COD": "De 1885 à 1908, ce territoire était la propriété personnelle du roi des Belges Léopold II.",
+ "CIV": "Indépendante en 1960, avec Félix Houphouët-Boigny comme premier président.",
+ "DJI": "Indépendant en 1977, c'est la dernière colonie française du continent à le devenir.",
+ "EGY": "Unifiée vers 3100 av. J.-C., sans doute autour du roi Narmer.",
+ "GNQ": "Ancienne colonie espagnole, indépendante en 1968.",
+ "ERI": "Son port d'Adoulis a fait la richesse d'Aksoum. Indépendante de l'Éthiopie en 1993, après trente ans de guerre.",
+ "SWZ": "Le Swaziland a pris le nom d'Eswatini en 2018. C'est toujours une monarchie.",
+ "ETH": "Terre de Lucy et du royaume d'Aksoum. En 1896, elle bat l'Italie à Adoua.",
+ "GAB": "Sa capitale, Libreville, doit son nom à d'anciens captifs libérés qui s'y sont installés en 1849.",
+ "GMB": "Le pays suit les rives du fleuve Gambie. Ancienne colonie britannique, indépendante en 1965.",
+ "GHA": "Indépendant dès 1957 avec Kwame Nkrumah. Son nom vient d'un empire médiéval situé bien plus au nord.",
+ "GIN": "En 1958, elle dit non à de Gaulle et devient aussitôt indépendante, avec Sékou Touré.",
+ "GNB": "Elle proclame son indépendance en 1973, après la guerre menée contre le Portugal par le parti d'Amílcar Cabral.",
+ "KEN": "On y a trouvé les plus anciens outils connus, 3,3 millions d'années. Révolte des Mau Mau dans les années 1950.",
+ "LSO": "Royaume fondé au XIXe siècle par Moshoeshoe Ier, entièrement entouré par l'Afrique du Sud.",
+ "LBR": "Fondé par des Noirs américains libres ou affranchis, indépendant dès 1847.",
+ "LBY": "L'empereur romain Septime Sévère est né à Leptis Magna. Ancienne colonie italienne, indépendante en 1951.",
+ "MDG": "Une partie de ses premiers habitants venait d'Asie du Sud-Est, par la mer.",
+ "MWI": "L'ancien Nyassaland britannique, indépendant en 1964.",
+ "MLI": "Cœur de l'empire du Mali. En 1324, son souverain Mansa Moussa part en pèlerinage à La Mecque avec une fortune en or.",
+ "MRT": "Koumbi Saleh, au sud-est du pays, serait la capitale de l'ancien empire du Ghana.",
+ "MUS": "L'île a été néerlandaise, française, puis britannique. Indépendante en 1968.",
+ "MAR": "Djebel Irhoud a livré les plus anciens Homo sapiens connus, environ 300 000 ans.",
+ "MOZ": "Ancienne colonie portugaise, indépendante en 1975 après une longue guerre.",
+ "NAM": "De 1904 à 1908, l'Allemagne y commet un génocide contre les Herero et les Nama. Indépendante en 1990.",
+ "NER": "Agadez y a longtemps été un grand carrefour des caravanes du Sahara.",
+ "NGA": "Berceau de la culture Nok, célèbre pour ses terres cuites et son travail du fer.",
+ "RWA": "En 1994, le génocide des Tutsi y fait de 800 000 à un million de morts en une centaine de jours.",
+ "STP": "Archipel inhabité avant l'arrivée des Portugais au XVe siècle. Indépendant en 1975.",
+ "SEN": "Au large de Dakar, Gorée est un lieu de mémoire de la traite. Léopold Sédar Senghor est son premier président, en 1960.",
+ "SYC": "L'archipel a été français, puis britannique. Indépendant en 1976.",
+ "SLE": "Sa capitale, Freetown, a été fondée en 1792 pour d'anciens esclaves libérés.",
+ "SOM": "Née en 1960 de l'union de la Somalie britannique et de la Somalie italienne.",
+ "ZAF": "Blombos y garde des ocres gravées d'environ 75 000 ans. Nelson Mandela devient président en 1994, à la fin de l'apartheid.",
+ "SDS": "Le plus jeune pays d'Afrique : il se sépare du Soudan en 2011.",
+ "SDN": "Terre du royaume de Koush, qui a gouverné l'Égypte vers 730 av. J.-C. On y compte plus de pyramides qu'en Égypte.",
+ "TZA": "Née en 1964 de l'union du Tanganyika et de Zanzibar.",
+ "TGO": "Ancienne colonie allemande, partagée entre la France et le Royaume-Uni après la Première Guerre mondiale.",
+ "TUN": "Carthage s'élevait près de l'actuelle Tunis. Rome la détruit en 146 av. J.-C.",
+ "UGA": "Son nom vient du royaume du Buganda.",
+ "ZMB": "L'ancienne Rhodésie du Nord, indépendante en 1964.",
+ "ZWE": "Il doit son nom à Grand Zimbabwe, une cité de pierre médiévale enrichie par le commerce de l'or."};
+const MAP_ORDER=['monde','europe','afrique','afn','afo','afc','afe','afs','asie','amn','ams','oceanie','mo','ca','ase','asud'];
 const inBox=(lon,lat,b)=>{if(!b)return true;let dl=((lon-b[0]+540)%360)-180;const w=((b[2]-b[0]+360)%360)||360;let rel=((lon-b[0])%360+360)%360;return rel<=w&&lat>=b[1]&&lat<=b[3];};
 
 /* ---------- modes ---------- */
@@ -201,7 +277,8 @@ const KINDS={
   ['capLoc','Placer la capitale','Un pays, tu pointes sa capitale'],
   ['capName','Nommer la capitale','Un pays, tu donnes sa capitale'],
   ['capCountry','Retrouver le pays d\'une capitale','Une capitale, tu cliques sur son pays'],
-  ['progress','Voir ma progression','La carte colorée selon ce que tu maîtrises']]},
+  ['progress','Voir ma progression','La carte colorée selon ce que tu maîtrises'],
+  ['weak','Mes points faibles','Les pays que tu rates le plus, et seulement eux']]},
  sea:{name:'Mers et océans',modes:[
   ['loc','Placer la mer','Un nom, tu cliques dans la mer'],
   ['name','Nommer la mer','Une mer est colorée, tu donnes son nom']]},
@@ -253,9 +330,13 @@ function check(it,txt){
 }
 
 /* ---------- pools ---------- */
-const stateIds=()=>STATES.filter(MAPS[M.set].f).map(s=>s.id);
+const stateIds=()=>STATES.filter(MAPS[M.set].f).map(s=>s.id); // pays cliquables
+const askIds=()=>STATES.filter(MAPS[M.set].ask||MAPS[M.set].f).map(s=>s.id); // pays demandés
+const isView=()=>M.mode==='progress'||M.mode==='weak';
+const missesOf=id=>{const s=stat('loc:'+id);return s&&s.b<4?s.t-s.o:0;}; // points faibles : ratés du premier coup, pas encore maîtrisés
+const weakIds=()=>askIds().filter(id=>missesOf(id)>0).sort((a,b)=>missesOf(b)-missesOf(a));
 function pool(){
- if(M.kind==='country'){let ids=stateIds();return ids.map(id=>({kind:'country',id,mode:M.mode,k:M.mode+':'+id}));}
+ if(M.kind==='country'){let ids=askIds();return ids.map(id=>({kind:'country',id,mode:M.mode,k:M.mode+':'+id}));}
  const list=(M.kind==='sea'?SEAS:STRAITS).filter(s=>s.level<=M.level&&inBox(s.lon,s.lat,MAPS[M.set].box));
  return list.map(s=>({kind:M.kind,id:s.id,mode:M.mode,k:M.kind[0]+M.mode+':'+s.id}));
 }
@@ -265,10 +346,12 @@ function mastered(items){return items.filter(i=>{const s=stat(i.k);return s&&s.b
 function chip(txt,pressed,fn,extra){const b=document.createElement('button');b.className='chip';b.setAttribute('aria-pressed',pressed);b.innerHTML=txt+(extra?'<small>'+extra+'</small>':'');b.onclick=fn;return b;}
 function renderMenu(){
  const ks=$('kindSeg');ks.innerHTML='';
- Object.keys(KINDS).forEach(k=>ks.append(chip(KINDS[k].name,M.kind===k,()=>{M.kind=k;M.mode=KINDS[k].modes[0][0];if(k!=='country'&&!MAPS[M.set])M.set='monde';renderMenu();})));
+ Object.keys(KINDS).forEach(k=>ks.append(chip(KINDS[k].name,M.kind===k,()=>{M.kind=k;M.mode=KINDS[k].modes[0][0];if(k!=='country'&&MAPS[M.set].ask)M.set='afrique';renderMenu();})));
  $('setLabel').textContent=M.kind==='country'?'Carte':'Vue de départ (tu peux zoomer et déplacer la carte)';
  const ss=$('setSeg');ss.innerHTML='';
  MAP_ORDER.forEach(id=>{let n='';if(M.kind==='country')n=STATES.filter(MAPS[id].f).length+' pays';ss.append(chip(MAPS[id].name,M.set===id,()=>{M.set=id;renderMenu();},n));});
+ const cs=$('chapSeg');cs.innerHTML='';$('chapBox').hidden=M.kind!=='country';
+ Object.keys(CHAPITRES).forEach(id=>cs.append(chip(CHAPITRES[id][0],M.set===id,()=>{M.set=id;renderMenu();},CHAPITRES[id][1].length+' pays')));
  $('levelBox').hidden=M.kind==='country';
  const ls=$('levelSeg');ls.innerHTML='';
  LEVELS.forEach(([v,t])=>ls.append(chip(t,M.level===v,()=>{M.level=v;renderMenu();})));
@@ -276,19 +359,19 @@ function renderMenu(){
  const base=pool();
  KINDS[M.kind].modes.forEach(([id,t,d])=>{
   const b=document.createElement('button');b.className='mode';b.setAttribute('aria-pressed',M.mode===id);
-  let items=M.kind==='country'?stateIds().map(x=>({k:id+':'+x})):base.map(x=>({k:M.kind[0]+id+':'+x.id}));
-  const m=id==='progress'?null:mastered(items),tot=items.length;
+  let items=M.kind==='country'?askIds().map(x=>({k:id+':'+x})):base.map(x=>({k:M.kind[0]+id+':'+x.id}));
+  const m=id==='progress'||id==='weak'?null:mastered(items),tot=items.length;
   b.innerHTML='<b>'+t+'</b><span>'+d+'</span>'+(m===null?'':'<div class="bar"><i style="width:'+(tot?Math.round(100*m/tot):0)+'%"></i></div><span>'+m+' / '+tot+' maîtrisés</span>');
   if(M.mode===id)b.style.borderColor='var(--accent)',b.style.boxShadow='0 0 0 2px var(--accent) inset';
   b.onclick=()=>{M.mode=id;renderMenu();};
   ms.append(b);
  });
  const ns=$('nSeg');ns.innerHTML='';
- const isProg=M.mode==='progress';
+ const isProg=isView(),isWeak=M.mode==='weak';
  $('nSeg').parentElement.parentElement.hidden=isProg&&false;
  NS_OPT.forEach(v=>ns.append(chip(v?v+' questions':'Toutes',M.n===v,()=>{M.n=v;renderMenu();})));
  const total=base.length;
- $('menuInfo').textContent=isProg?'Tu verras la carte colorée selon ta maîtrise de « Placer le pays ».':total+' éléments dans cette carte. Les éléments à revoir passent en premier, puis les nouveaux.';
+ $('menuInfo').textContent=isWeak?'Pays ratés du premier coup dans « Placer le pays » et pas encore maîtrisés : '+weakIds().length+' sur cette carte.':isProg?'Tu verras la carte colorée selon ta maîtrise de « Placer le pays ».':total+' éléments dans cette carte. Les éléments à revoir passent en premier, puis les nouveaux.';
  $('go').textContent=isProg?'Voir la carte':'Commencer';
 }
 
@@ -436,14 +519,32 @@ function startGame(items){
  lastSession=items.slice();
  requestAnimationFrame(()=>{buildMap();nextQ();});
 }
-function legendFor(){const lg=$('legend');if(M.mode==='progress'){lg.hidden=false;lg.innerHTML='<span><i style="background:var(--b0)"></i>Pas vu</span><span><i style="background:var(--b1)"></i>Boîte 1</span><span><i style="background:var(--b2)"></i>2</span><span><i style="background:var(--b3)"></i>3</span><span><i style="background:var(--b4)"></i>4</span><span><i style="background:var(--b5)"></i>5</span>';}else if(memoCount()){lg.hidden=false;lg.innerHTML='<span><i style="background:var(--memo)"></i>Tes erreurs, à retenir</span>';}else lg.hidden=true;}
+function legendFor(){const lg=$('legend');if(M.mode==='progress'){lg.hidden=false;lg.innerHTML='<span><i style="background:var(--b0)"></i>Pas vu</span><span><i style="background:var(--b1)"></i>Boîte 1</span><span><i style="background:var(--b2)"></i>2</span><span><i style="background:var(--b3)"></i>3</span><span><i style="background:var(--b4)"></i>4</span><span><i style="background:var(--b5)"></i>5</span>';}else if(memoCount(true)+memoCount(false)){lg.hidden=false;lg.innerHTML='<span><i style="background:var(--done)"></i>Trouvés : '+memoCount(true)+'</span><span><i style="background:var(--memo)"></i>À retrouver : '+memoCount(false)+'</span>';}else lg.hidden=true;}
+const WEAK_CLS=n=>n>=3?'w3':n===2?'w2':'w1';
+function showWeak(){
+ const ids=weakIds();$('prog').textContent='';resetView(0);
+ $('qtext').textContent=ids.length?'Tes points faibles : '+ids.length+' pays':'Aucun point faible sur cette carte';
+ ids.forEach(id=>{setCls(id,WEAK_CLS(missesOf(id)));const t=tiny.find(x=>x.id===id);if(t)addLabel(t.c,byId[id].name,0,11,t.ext);});
+ const lg=$('legend');lg.hidden=!ids.length;
+ lg.innerHTML='<span><i style="background:var(--w1)"></i>Raté 1 fois</span><span><i style="background:var(--w2)"></i>2 fois</span><span><i style="background:var(--w3)"></i>3 fois ou plus</span>';
+ updScale();
+ const ab=$('answerBox');ab.innerHTML='<div class="answer"></div>';const w=ab.firstChild;
+ if(!ids.length){w.innerHTML='<div class="small">Soit tu maîtrises tout, soit tu n\'as pas encore joué à « Placer le pays » ici.</div>';return;}
+ const b=el_('button','btn primary');b.textContent='Réviser ces '+ids.length+' pays';if(ids.length===1)b.textContent='Réviser ce pays';
+ b.onclick=()=>{M.mode='loc';startGame(ids.map(id=>({kind:'country',id,mode:'loc',k:'loc:'+id})).sort(()=>Math.random()-.5));};
+ const top=el_('div','small');top.textContent='Les plus ratés : '+ids.slice(0,5).map(id=>byId[id].name+' ('+missesOf(id)+')').join(', ');
+ w.append(b,top);
+}
 function nameOf(it){return it.kind==='country'?byId[it.id].name:seaById[it.id].name;}
+const it0=it=>!!it.retry;
 function nextQ(){
+ $('stop').hidden=isView();
  clearCls();locked=false;hint=false;mcq=false;$('fb').innerHTML='';$('answerBox').innerHTML='';
  legendFor();
  if(M.mode==='progress'){Object.keys(landEls).forEach(id=>{if(!byId[id])return;const s=stat('loc:'+id);setCls(id,'b'+(s?s.b:0),true);});$('qtext').textContent='Ta progression : ce que tu sais placer';$('prog').textContent='';$('answerBox').innerHTML='<div class="small" style="padding-top:8px">Les pays gris n\'ont pas encore été vus. Plus la couleur est verte, mieux tu les maîtrises.</div>';resetView(0);return;}
+ if(M.mode==='weak')return showWeak();
  if(qi>=Q.length){return endGame();}
- cur=Q[qi];$('prog').textContent=(Math.min(qi+1,Q.length))+' / '+Q.length;
+ cur=Q[qi];$('prog').textContent=memoCount(true)+' / '+lastSession.length+' trouvés'+(it0(cur)?' · on y revient':'');
  drawMemo();
  const it=cur,nm=nameOf(it);
  let q='';
@@ -477,25 +578,26 @@ function nextQ(){
  else $('answerBox').innerHTML='<div class="answer"><button class="btn" id="hintBtn">Un indice</button><button class="btn" id="skipBtn">Je ne sais pas</button></div>',$('hintBtn').onclick=giveHint,$('skipBtn').onclick=()=>finish(false,null,true);
 }
 function mainCap(s){return s.caps.find(c=>c.main)||s.caps[0];}
-function addMemo(it){
- if(it.kind==='country')memo.c[it.id]={cap:/^cap/.test(it.mode)};
- else if(it.kind==='sea')memo.s[it.id]=1;
- else memo.t[it.id]=1;
+// état de chaque élément de la série : ok=true (trouvé, vert) ou false (raté, orange), gardé jusqu'à la fin
+function addMemo(it,ok){
+ const g=it.kind==='country'?memo.c:it.kind==='sea'?memo.s:memo.t;
+ g[it.id]={ok:!!ok,cap:/^cap/.test(it.mode)};
 }
-function memoCount(){return Object.keys(memo.c).length+Object.keys(memo.s).length+Object.keys(memo.t).length;}
+const memoCls=m=>m.ok?'done':'memo';
+function memoCount(ok){return [memo.c,memo.s,memo.t].reduce((n,g)=>n+Object.values(g).filter(m=>m.ok===ok).length,0);}
 function drawMemo(){
- if(M.mode==='progress')return;
+ if(isView())return;
  const curId=cur&&cur.id;
  Object.keys(memo.c).forEach(id=>{
   if(id===curId||!landEls[id]||!byId[id])return;
-  const st=byId[id],m=memo.c[id];setCls(id,'memo');
+  const st=byId[id],m=memo.c[id];setCls(id,memoCls(m));
   const t=tiny.find(x=>x.id===id);
   if(t)addLabel(t.c,st.name+(m.cap?' · '+mainCap(st).name:''),0,11,t.ext);
-  if(m.cap){const c=mainCap(st);addPin(proj([c.lon,c.lat]),'ok',4);}
+  if(m.cap){const c=mainCap(st);addPin(proj([c.lon,c.lat]),memoCls(m),4);}
  });
  Object.keys(memo.s).forEach(id=>{
   if(id===curId||!waterById[id]||!seaById[id])return;
-  const w=gWater.querySelector('[data-id="'+id+'"]');if(w)w.setAttribute('class','water show');
+  const w=gWater.querySelector('[data-id="'+id+'"]');if(w)w.setAttribute('class','water '+memoCls(memo.s[id]));
   const st=seaById[id];const b=path.bounds(waterById[id]);
   const wide=!isFinite(b[0][0])||(b[1][0]-b[0][0])>W*.6;
   const c=wide?proj([st.lon,st.lat]):path.centroid(waterById[id]);
@@ -504,8 +606,8 @@ function drawMemo(){
  Object.keys(memo.t).forEach(id=>{
   if(id===curId||!seaById[id])return;
   const st=seaById[id];const p=proj([st.lon,st.lat]);
-  const pw=gWater.querySelector('[data-id="p-'+id+'"]');if(pw)pw.setAttribute('class','water show');
-  addPin(p,'ok',5);addLabel(p,st.name,-10,11);
+  const cl=memoCls(memo.t[id]);const pw=gWater.querySelector('[data-id="p-'+id+'"]');if(pw)pw.setAttribute('class','water '+cl);
+  addPin(p,cl,5);addLabel(p,st.name,-10,11);
  });
  updScale();
 }
@@ -573,7 +675,7 @@ function toast(t){const f=$('fb');f.innerHTML='<div class="fb"><div class="txt">
 function inSea(id,ll){if(id==='oc-aus')return ll[1]<=-60;return G.geoContains(waterById[id],ll);}
 svg.addEventListener('click',e=>{
  if(moved){moved=false;return;}
- if(locked||!cur||M.mode==='progress')return;
+ if(locked||!cur||isView())return;
  const it=cur;const c=clickLL(e);
  if(it.kind==='country'){
   if(it.mode==='loc'||it.mode==='capCountry'){
@@ -600,13 +702,27 @@ svg.addEventListener('click',e=>{
  }
 });
 
+/* ---------- situer l'erreur ---------- */
+const NEIGH={};(()=>{const own={};const walk=(a,id)=>{if(Array.isArray(a))a.forEach(x=>walk(x,id));else{const k=a<0?~a:a;(own[k]=own[k]||new Set()).add(id);}};
+ DATA.land.objects.o.geometries.forEach(g=>g.arcs&&walk(g.arcs,g.properties.id));
+ Object.values(own).forEach(st=>{const l=[...st];l.forEach(a=>l.forEach(b=>{if(a!==b)(NEIGH[a]=NEIGH[a]||new Set()).add(b);}));});})();
+function mainLL(id){let best=null,ba=-1;partsOf(id).forEach(p=>{let a=0;const c=p.coordinates[0];for(let i=1;i<c.length;i++)a+=(c[i][0]-c[i-1][0])*(Math.sin(c[i][1]*Math.PI/180)+Math.sin(c[i-1][1]*Math.PI/180));a=Math.abs(a);if(a>ba){ba=a;best=p;}});return best&&G.geoCentroid(best);}
+function whereFrom(a,b){ // position de b quand on a cliqué sur a
+ const p=mainLL(a),q=mainLL(b);if(!p||!q)return '';
+ const near=NEIGH[a]&&NEIGH[a].has(b),km=G.geoDistance(p,q)*R;
+ const dx=(((q[0]-p[0]+540)%360)-180)*Math.cos((p[1]+q[1])/2*Math.PI/180),dy=q[1]-p[1];
+ const dir=['vers l\'est','vers le nord-est','vers le nord','vers le nord-ouest','vers l\'ouest','vers le sud-ouest','vers le sud','vers le sud-est'][(Math.round(Math.atan2(dy,dx)/(Math.PI/4))+8)%8];
+ if(near)return ', le pays voisin, '+dir;
+ return ', à environ '+(Math.round(km/100)*100||100).toLocaleString('fr-FR')+' km'+(km<7000?' '+dir:'');
+}
+
 /* ---------- résultat ---------- */
 function finish(ok,given,skipped,btn){
  if(locked)return;locked=true;const it=cur;
  const retry=!!it.retry;
  if(!retry)record(it.k,ok,!hint);
  res.push({it,ok:!!ok,retry});
- if(!ok)addMemo(it);
+ addMemo(it,ok);
  let msg='',note='';
  const nm=nameOf(it);
  // mise en scène
@@ -615,7 +731,7 @@ function finish(ok,given,skipped,btn){
   const showCountry=()=>{setCls(it.id,'target');const b=countryBounds(it.id);if(b)focusBox(b,.45,12);};
   const capNote=s.caps.map(c=>c.name+(c.note?' ('+c.note+')':'')).join(' · ');
   if(it.mode==='loc'||it.mode==='capCountry'){
-   if(!ok&&given&&given!==it.id){const nm2=byId[given]?byId[given].name:(OTHERS[given]||given);setCls(given,'bad');msg='<b>Raté.</b> Tu as cliqué : '+nm2+'. C\'était <b>'+nm+'</b>.';}
+   if(!ok&&given&&given!==it.id){const nm2=byId[given]?byId[given].name:(OTHERS[given]||given);setCls(given,'bad');msg='<b>Raté.</b> Tu as cliqué : '+nm2+'. C\'était <b>'+nm+'</b>'+whereFrom(given,it.id)+'.';}
    else if(!ok)msg='<b>Raté.</b> C\'était <b>'+nm+'</b>.';
    else msg='<b>Juste.</b> '+nm+'.';
    if(!ok||it.mode==='capCountry')setTimeout(showCountry,50);else setCls(it.id,'ok');
@@ -671,10 +787,11 @@ function finish(ok,given,skipped,btn){
  }
  if(btn){document.querySelectorAll('.choices .btn').forEach(b=>{if(b.dataset.ok==='1')b.classList.add('ok');});if(!ok)btn.classList.add('bad');}
  // retour d'erreur : remettre en file
- if(!ok&&!retry){const ins=Math.min(Q.length,qi+4);Q.splice(ins,0,Object.assign({},it,{retry:true}));}
+ if(!ok){const ins=Math.min(Q.length,qi+8+Math.floor(Math.random()*4));Q.splice(ins,0,Object.assign({},it,{retry:true}));}
  updScale();
+ const hist=it.kind==='country'&&HIST[it.id];
  const fb=$('fb');
- fb.innerHTML='<div class="fb '+(ok?'ok':'bad')+'"><div class="txt">'+msg+(note?'<span class="note">'+note+'</span>':'')+'</div><button class="btn primary" id="nxt">Suivant</button></div>';
+ fb.innerHTML='<div class="fb '+(ok?'ok':'bad')+'"><div class="txt">'+msg+(note?'<span class="note">'+note+'</span>':'')+(hist?'<span class="note hist"><b>Histoire :</b> '+hist+'</span>':'')+'</div><button class="btn primary" id="nxt">Suivant</button></div>';
  $('nxt').onclick=advance;$('nxt').focus();
  if(ok&&!note&&!retry&&false)setTimeout(()=>{if(locked)advance();},1200);
  $('answerBox').querySelectorAll('input').forEach(i=>i.disabled=true);
@@ -689,23 +806,26 @@ function endGame(){
  $('score').textContent=okN+' / '+first.length;
  $('scoreSub').textContent=first.length?(okN===first.length?'Aucune erreur. Les éléments reviendront selon leur boîte.':'Les erreurs reviendront plus souvent, les réussites de plus en plus espacées.'):'';
  const miss=first.filter(r=>!r.ok);
+ const later=new Map();res.filter(r=>r.retry&&r.ok).forEach(r=>later.set(r.it.k,res.filter(x=>x.it.k===r.it.k).length));
+ if(later.size)$('scoreSub').textContent=okN+' du premier coup, '+later.size+' après une erreur. '+$('scoreSub').textContent;
  $('missBox').hidden=!miss.length;
- $('miss').innerHTML=miss.map(r=>{const it=r.it;let right='';if(it.kind==='country'){const s=byId[it.id];right=it.mode.startsWith('cap')?mainCap(s).name:'';}return '<div class="miss"><b>'+nameOf(it)+'</b><span>'+right+'</span></div>';}).join('');
+ $('miss').innerHTML=miss.map(r=>{const it=r.it;let right='';if(it.kind==='country'){const s=byId[it.id];right=it.mode.startsWith('cap')?mainCap(s).name:'';}if(later.has(it.k))right+=(right?' · ':'')+'retrouvé au '+later.get(it.k)+'e essai';else right+=(right?' · ':'')+'pas encore retrouvé';return '<div class="miss"><b>'+nameOf(it)+'</b><span>'+right+'</span></div>';}).join('');
  $('redo').hidden=!miss.length;
  window.__missed=miss.map(r=>({kind:r.it.kind,id:r.it.id,mode:r.it.mode,k:r.it.k}));
 }
 $('again').onclick=()=>startGame(lastSession.map(i=>({kind:i.kind,id:i.id,mode:i.mode,k:i.k})));
 $('redo').onclick=()=>startGame(window.__missed.slice());
+$('stop').onclick=()=>{if(res.length)endGame();else toMenu();};
 $('toMenu').onclick=toMenu;$('quit').onclick=toMenu;
 function toMenu(){$('game').hidden=true;$('end').hidden=true;$('menu').hidden=false;renderMenu();window.scrollTo(0,0);}
 $('go').onclick=()=>{
- if(M.mode==='progress'){startProgress();return;}
+ if(isView()){startProgress();return;}
  const q=buildQueue();if(!q.length){alert('Aucun élément dans cette sélection.');return;}startGame(q);
 };
-function startProgress(){$('menu').hidden=true;$('end').hidden=true;$('game').hidden=false;Q=[];requestAnimationFrame(()=>{buildMap();nextQ();});}
-let rs=0;window.addEventListener('resize',()=>{clearTimeout(rs);rs=setTimeout(()=>{if(!$('game').hidden){const keep=Object.assign({},T);buildMap();drawMemo();if(cur&&M.mode!=='progress'&&!locked)reapply();T=keep;applyT();}},200);});
+function startProgress(){$('menu').hidden=true;$('end').hidden=true;$('game').hidden=false;Q=[];cur=null;requestAnimationFrame(()=>{buildMap();nextQ();});}
+let rs=0;window.addEventListener('resize',()=>{clearTimeout(rs);rs=setTimeout(()=>{if(!$('game').hidden){const keep=Object.assign({},T);buildMap();if(isView()){nextQ();return;}drawMemo();if(cur&&!locked)reapply();T=keep;applyT();}},200);});
 function reapply(){const it=cur;if(it.kind==='country'&&(it.mode==='name'||it.mode==='capName'||it.mode==='capLoc'))setCls(it.id,'target');if(it.kind==='sea'&&it.mode==='name'){const w=gWater.querySelector('[data-id="'+it.id+'"]');if(w)w.setAttribute('class','water show');}if(it.kind==='strait'&&it.mode==='name'){const st=seaById[it.id];addPin(proj([st.lon,st.lat]),'');}}
-window.__geo={M,LAND,WATER,MAPS,STATES,SEAS,STRAITS,get cur(){return cur},get Q(){return Q},finish,startGame,buildMap,proj:()=>proj,T:()=>T,check,renderMenu,nextQ,advance};
+window.__geo={M,LAND,WATER,MAPS,STATES,SEAS,STRAITS,weakIds,whereFrom,HIST,get cur(){return cur},get Q(){return Q},finish,startGame,buildMap,proj:()=>proj,T:()=>T,check,renderMenu,nextQ,advance};
 renderMenu();
 })();
 </script>
