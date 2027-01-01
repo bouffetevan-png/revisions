@@ -66,6 +66,17 @@ ol.meth{padding-left:22px}ol.meth li{margin-bottom:10px;max-width:66ch}
 const VERIF="1er janvier 2027";
 const L="https://www.legifrance.gouv.fr/codes/",SP="https://www.service-public.gouv.fr/particuliers/vosdroits/";
 const SRC={
+ a288:["Article 288 TFUE, EUR-Lex","https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:12016E288"],
+ primaute:["Primauté du droit de l'Union, EUR-Lex","https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=LEGISSUM:primacy_of_eu_law"],
+ effet:["L'effet direct du droit de l'Union, EUR-Lex","https://eur-lex.europa.eu/FR/legal-content/summary/the-direct-effect-of-european-union-law.html"],
+ dirce:["Le juge administratif et le droit de l'Union, Conseil d'État","https://www.conseil-etat.fr/decisions-de-justice/jurisprudence/analyses-de-jurisprudence/dossiers-thematiques/le-juge-administratif-et-le-droit-de-l-union-europeenne"],
+ francov:["Arrêt Francovich, 19 novembre 1991, EUR-Lex","https://eur-lex.europa.eu/resource.html?uri=cellar:7a76ea3f-a919-475c-8cbe-29e0b260ebc4.0001.03/DOC_1&format=PDF"],
+ compet:["Répartition des compétences, EUR-Lex","https://eur-lex.europa.eu/FR/legal-content/glossary/division-of-competences.html"],
+ a5tue:["Article 5 du traité sur l'Union européenne, EUR-Lex","https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=celex:12016M005"],
+ a267:["Obligation de renvoi (article 267 TFUE), conclusions C-144/23, EUR-Lex","https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:62023CC0144"],
+ a258:["Procédure d'infraction (article 258 TFUE), EUR-Lex","https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:52021XC0323(03)"],
+ nicolo:["Nicolo, 20 octobre 1989, Conseil d'État","https://www.conseil-etat.fr/decisions-de-justice/jurisprudence/les-grandes-decisions-depuis-1873/conseil-d-etat-assemblee-20-octobre-1989-nicolo"],
+ cjue:["Présentation de la Cour de justice, Curia","https://curia.europa.eu/site/jcms/d2_5088/fr/que-fait-la-cjue"],
  legis:["Guide de légistique, Légifrance","https://www.legifrance.gouv.fr/contenu/Media/files/autour-de-la-loi/guide-de-legistique/2024_02_07_fiche_1.3.1_differentes_normes.pdf"],
  sources:["Les sources du droit, ministère de la Justice","https://www.justice.gouv.fr/justice-france/fondements-principes/sources-du-droit"],
  a55:["Article 55 de la Constitution, cité par le Conseil constitutionnel","https://www.conseil-constitutionnel.fr/nouveaux-cahiers-du-conseil-constitutionnel/rapport-francais"],
@@ -133,6 +144,46 @@ cas:[
 ["Article 55 de la Constitution : autorité du traité supérieure à celle des lois","Conditions : ratification ou approbation régulière, et publication"],
 ["Le traité remplit les conditions de l'énoncé","Le rang compte, pas l'ordre des dates"],
 ["Le traité doit l'emporter sur la loi contraire"]],s:["a55"]}]},
+
+{id:"ue",t:"Droit de l'Union européenne",d:"Règlements, directives, primauté : quand Bruxelles s'impose, et quand elle ne le peut pas.",c:3,
+intro:"L'Union n'est pas un État, mais ce n'est pas non plus une simple alliance. Les États lui ont confié certains pouvoirs, et seulement ceux-là. En échange, les règles prises dans ce cadre doivent valoir partout de la même façon : si chaque pays pouvait les écarter par une loi, il n'y aurait plus de règle commune. Toute la matière tourne autour de ces deux idées, qui se limitent l'une l'autre.",
+regles:[
+{t:"L'Union n'a que les pouvoirs qu'on lui a donnés",x:"C'est le principe d'attribution (article 5 du traité sur l'Union européenne). Tout ce que les traités ne lui confient pas reste aux États. Première question à se poser : l'Union a-t-elle compétence ?",s:"a5tue"},
+{t:"Subsidiarité et proportionnalité",x:"Hors de ses compétences exclusives, l'Union n'agit que si les États ne peuvent pas atteindre l'objectif de façon suffisante et si elle peut mieux faire. Et elle ne va pas au-delà de ce qui est nécessaire.",s:"compet"},
+{t:"Le règlement s'applique directement",x:"Il a une portée générale, il est obligatoire dans tous ses éléments et directement applicable dans tout État membre (article 288 TFUE).",s:"a288"},
+{t:"La directive fixe un but",x:"Elle lie l'État quant au résultat à atteindre, et lui laisse la forme et les moyens. Il doit donc la transposer, c'est-à-dire adopter des règles nationales pour l'appliquer.",s:"a288"},
+{t:"Décisions, recommandations et avis",x:"La décision est obligatoire, mais seulement pour ses destinataires quand elle en désigne. Les recommandations et les avis ne lient pas.",s:"a288"},
+{t:"L'effet direct : un particulier peut s'en servir",x:"Depuis l'arrêt Van Gend en Loos (1963), une personne peut invoquer le droit de l'Union devant son juge national, si la règle est claire, précise et inconditionnelle.",s:"effet"},
+{t:"La primauté",x:"Depuis l'arrêt Costa contre ENEL (1964), le droit de l'Union l'emporte sur la règle nationale contraire. Le principe n'est pas écrit dans les traités eux-mêmes : c'est le juge qui l'a dégagé. Une déclaration annexée au traité de Lisbonne le rappelle.",s:"primaute"},
+{t:"La France l'a admis en 1989",x:"Avec l'arrêt Nicolo, le Conseil d'État accepte de contrôler la compatibilité d'une loi avec un traité, même si la loi est plus récente. Il se fonde sur l'article 55 de la Constitution.",s:"nicolo"},
+{t:"Une directive non transposée n'est pas sans effet",x:"Une fois le délai de transposition passé, un particulier peut l'invoquer contre l'État si elle est claire, précise et inconditionnelle (arrêt Van Duyn, 1974). L'État, lui, ne peut pas l'opposer à un particulier (arrêt Ratti, 1979).",s:"effet"},
+{t:"L'État peut devoir réparer",x:"Avec l'arrêt Francovich (1991), un État peut être obligé de réparer le dommage causé aux particuliers parce qu'il n'a pas transposé une directive.",s:"francov"},
+{t:"Le renvoi préjudiciel : un juge interroge un juge",x:"Un juge national qui doute du sens du droit de l'Union peut questionner la Cour de justice (article 267 TFUE). Si sa décision est sans recours, il y est en principe obligé, avec quelques exceptions.",s:"a267"},
+{t:"Le recours en manquement",x:"Quand un État ne respecte pas ses obligations, la Commission lui envoie une mise en demeure, puis un avis motivé, et peut ensuite saisir la Cour de justice (article 258 TFUE).",s:"a258"}],
+piege:"Deux confusions classiques. D'abord les deux Cours : la Cour de justice de l'Union est à Luxembourg, la Cour européenne des droits de l'homme est à Strasbourg et relève du Conseil de l'Europe, qui n'est pas l'Union. Ensuite le mot « règlement » : en droit français, il est inférieur à la loi ; en droit de l'Union, il s'impose même à elle.",
+chasse:[
+{q:"Quel article définit le règlement, la directive et la décision ?",c:"Traité sur le fonctionnement de l'Union européenne (TFUE), sur EUR-Lex",a:"288",u:"a288"},
+{q:"Quel article permet au juge national d'interroger la Cour de justice ?",c:"TFUE, sur EUR-Lex",a:"267",u:"a267"},
+{q:"Quel article pose les principes d'attribution, de subsidiarité et de proportionnalité ?",c:"Traité sur l'Union européenne (TUE), sur EUR-Lex",a:"5",u:"a5tue"},
+{q:"Quel article permet à la Commission de poursuivre un État qui manque à ses obligations ?",c:"TFUE, sur EUR-Lex",a:"258",u:"a258"}],
+qualif:[
+{f:"Un texte européen fixe un objectif de réduction des déchets et laisse chaque pays choisir comment y arriver.",o:["Un règlement","Une directive","Un avis"],a:1,e:"Un résultat imposé, des moyens laissés aux États : c'est la définition de la directive."},
+{f:"Un texte européen s'applique mot pour mot dans tous les États dès son entrée en vigueur, sans loi nationale.",o:["Un règlement","Une directive","Une recommandation"],a:0,e:"Obligatoire dans tous ses éléments et directement applicable : c'est un règlement."},
+{f:"Une femme estime que la France a violé la Convention européenne des droits de l'homme.",o:["Cour de justice de l'Union, à Luxembourg","Cour européenne des droits de l'homme, à Strasbourg"],a:1,e:"Cette convention relève du Conseil de l'Europe, et c'est la Cour de Strasbourg qui juge les requêtes qui l'invoquent.",s:"cjue"},
+{f:"La Cour de cassation, dont la décision est sans recours, hésite vraiment sur le sens d'un règlement européen.",o:["Elle tranche seule, sans rien demander","Elle doit en principe interroger la Cour de justice","Elle applique la loi française à la place"],a:1,e:"C'est le renvoi préjudiciel. Il est en principe obligatoire pour une juridiction dont la décision est sans recours."}],
+cas:[
+{t:"La loi qui contredit le règlement",f:"Un règlement européen fixe une règle précise d'étiquetage et s'applique déjà. Deux ans plus tard, le Parlement français vote une loi qui impose l'inverse. Une entreprise, sanctionnée par l'administration pour n'avoir pas suivi la loi française, conteste la sanction devant le juge administratif.",e:[
+["Un règlement de l'Union déjà applicable","Une loi française contraire et plus récente","Un litige entre une entreprise et l'administration, devant un juge français"],
+["Le juge français doit-il écarter une loi plus récente, contraire à un règlement de l'Union ?"],
+["Article 288 TFUE : le règlement est obligatoire et directement applicable","Arrêt Costa contre ENEL, 1964 : primauté du droit de l'Union","Article 55 de la Constitution et arrêt Nicolo, 1989 : le contrôle vaut même pour une loi postérieure"],
+["Le règlement n'avait besoin d'aucune loi pour s'appliquer","La règle est précise, l'entreprise peut l'invoquer","La date plus récente de la loi ne la sauve pas"],
+["Le juge doit écarter la loi contraire","La sanction, fondée sur cette loi, perd sa base","La loi n'est pas annulée pour autant : elle est écartée dans ce litige"]],s:["a288","primaute","nicolo","dirce"]},
+{t:"La directive oubliée",f:"Une directive accorde un droit clair, précis et sans condition aux usagers d'un service public. Les États avaient jusqu'au 30 juin 2026 pour la transposer. En octobre 2026, la France n'a rien fait. Lina demande ce droit à l'administration, qui refuse : « Aucune loi française ne le prévoit. »",e:[
+["Le texte est une directive, non transposée","Le délai est dépassé depuis le 30 juin 2026","Lina agit contre l'administration, donc contre l'État"],
+["Un particulier peut-il invoquer contre l'État une directive non transposée à temps ?"],
+["Principe : une directive doit être transposée (article 288 TFUE)","Arrêt Van Duyn, 1974 : effet direct si elle est claire, précise, inconditionnelle, et si le délai est passé","Arrêt Francovich, 1991 : l'État peut devoir réparer"],
+["L'énoncé dit que le droit est clair, précis et sans condition","Le délai a expiré","L'État ne peut pas profiter de son propre retard"],
+["Lina peut invoquer la directive contre l'administration","Si elle a subi un dommage, elle peut aussi demander réparation","En mai 2026, avant la fin du délai, la réponse aurait été différente"]],s:["a288","effet","dirce","francov"]}]},
 
 {id:"contrats",t:"Droit civil : les contrats",d:"Former un contrat, être trompé, changer d'avis, obtenir une réparation.",c:1,
 intro:"Un contrat n'est pas forcément un papier signé : tu en conclus un quand tu achètes du pain. L'idée de fond est simple : on est tenu parce qu'on l'a voulu. Toute la matière découle de là. Si la volonté a été faussée par un mensonge, le contrat perd sa base. Et quand une des parties est beaucoup plus faible que l'autre, comme un consommateur face à un vendeur, la loi lui donne des droits en plus.",
@@ -333,10 +384,10 @@ function home(){
  const d=due();
  $("#view").innerHTML='<h1>Apprendre le droit</h1><p class="lead">Le droit ne s\'apprend pas par cœur, il se pratique. Chaque matière te fait comprendre la règle, la retrouver dans son code, puis l\'utiliser sur une histoire concrète.</p>'
  +(d.length?'<div class="card due"><h3>À refaire aujourd\'hui</h3>'+d.map(x=>'<p><a href="#'+x[0].id+'/cas/'+x[2]+'">'+esc(x[1].t)+'</a> <span class="small">('+esc(x[0].t)+')</span></p>').join("")+'</div>':'')
- +'<div class="grid">'+MATIERES.map(m=>{const n=m.cas.filter((c,i)=>S.done[caseId(m,i)]).length;return '<a class="tile" style="--col:var(--c'+m.c+')" href="#'+m.id+'"><b>'+esc(m.t)+'</b><span>'+esc(m.d)+'</span><i>'+n+' cas sur '+m.cas.length+' travaillés</i></a>'}).join("")
+ +'<div class="grid">'+MATIERES.map(m=>{const n=m.cas.filter((c,i)=>S.done[caseId(m,i)]).length;return '<a class="tile" style="--col:var(--c'+m.c+')" href="#'+m.id+'"><b>'+esc(m.t)+'</b><span>'+esc(m.d)+'</span><i>'+n+' cas sur '+m.cas.length+(m.cas.length>1?' travaillés':' travaillé')+'</i></a>'}).join("")
  +'<a class="tile" style="--col:var(--c6)" href="culture-institutions.html"><b>Droit constitutionnel</b><span>Tes cartes sur les institutions de la Ve République.</span><i>Ouvrir les cartes</i></a></div>'
  +'<h2>La méthode</h2><ol class="meth"><li><b>Comprendre.</b> À quoi sert la règle, avant son numéro. Une règle dont tu connais la raison se retient bien mieux.</li><li><b>Trouver l\'article.</b> Tu le cherches toi-même sur Légifrance. Un juriste ne sait pas tout, il sait où chercher.</li><li><b>Qualifier.</b> Passer du langage courant au mot juridique. « Il m\'a caché un accident » devient « dol ».</li><li><b>Le cas pratique.</b> Le syllogisme : la règle, les faits, la conclusion. C\'est l\'exercice central des études de droit.</li></ol><p class="small">Un cas réussi revient au bout de 7 jours, puis 21. Un cas difficile revient dès le lendemain.</p>'
- +'<h2>Ce qui est vérifié</h2><p class="small">Règles et sources contrôlées le '+VERIF+'. Chaque règle a son lien vers la source. Les histoires des cas pratiques sont inventées, et leurs corrigés sont une application des règles citées. Le droit change : vérifie la version en vigueur sur <a href="https://www.legifrance.gouv.fr" target="_blank" rel="noopener">Légifrance</a>. Cet espace sert à apprendre, il ne remplace pas un avocat pour un vrai litige.</p>';
+ +'<h2>Ce qui est vérifié</h2><p class="small">Règles et sources contrôlées le '+VERIF+'. Chaque règle a son lien vers la source. Les histoires des cas pratiques sont inventées, et leurs corrigés sont une application des règles citées. Le droit change : vérifie la version en vigueur sur <a href="https://www.legifrance.gouv.fr" target="_blank" rel="noopener">Légifrance</a> ou <a href="https://eur-lex.europa.eu/homepage.html?locale=fr" target="_blank" rel="noopener">EUR-Lex</a> pour l\'Union. Cet espace sert à apprendre, il ne remplace pas un avocat pour un vrai litige.</p>';
 }
 function matiere(m,tab,n){
  document.title=m.t+" · Droit";crumbs([["Accueil","index.html"],["Droit","#"],[m.t]]);
@@ -345,7 +396,7 @@ function matiere(m,tab,n){
   h+='<h2>L\'idée de départ</h2><p>'+esc(m.intro)+'</p><h2>Les règles</h2>'+m.regles.map(r=>'<section class="card"><h3>'+esc(r.t)+'</h3><p>'+esc(r.x)+'</p>'+src(r.s)+'</section>').join("")
   +'<div class="piege"><h3>Le piège</h3><p>'+esc(m.piege)+'</p></div><a class="btn primary" href="#'+m.id+'/chasse">Étape suivante : trouver l\'article</a>';
  }else if(tab==="chasse"){
-  h+='<h2>Trouve l\'article toi-même</h2><p class="lead">Ouvre <a href="https://www.legifrance.gouv.fr/liste/code" target="_blank" rel="noopener">la liste des codes sur Légifrance</a>, cherche, puis tape le numéro.</p>'
+  h+='<h2>Trouve l\'article toi-même</h2><p class="lead">Ouvre <a href="https://www.legifrance.gouv.fr/liste/code" target="_blank" rel="noopener">la liste des codes sur Légifrance</a>'+(m.id==="ue"?', ou <a href="https://eur-lex.europa.eu/homepage.html?locale=fr" target="_blank" rel="noopener">EUR-Lex</a> pour les traités européens':'')+', cherche, puis tape le numéro.</p>'
   +m.chasse.map((c,i)=>'<section class="card" data-i="'+i+'"><h3>'+esc(c.q)+'</h3><p class="small">À chercher dans : '+esc(c.c)+'</p><input type="text" aria-label="Numéro de l\'article" placeholder="Numéro de l\'article"><div class="row"><button class="btn primary ok">Vérifier</button><button class="btn voir">Voir la réponse</button></div><div class="out" aria-live="polite"></div></section>').join("")
   +'<a class="btn primary" href="#'+m.id+'/qualif">Étape suivante : qualifier</a>';
  }else if(tab==="qualif"){
@@ -366,7 +417,7 @@ function matiere(m,tab,n){
  if(tab==="qualif")$$(".card[data-i]").forEach(el=>{
   const q=m.qualif[el.dataset.i];el.querySelectorAll(".ch").forEach(b=>b.onclick=()=>{
    const j=+b.dataset.j,ok=j===q.a;el.querySelectorAll(".ch").forEach((x,k)=>{x.disabled=true;if(k===q.a)x.classList.add("good");else if(k===j)x.classList.add("wrong")});
-   el.querySelector(".out").innerHTML='<div class="fb '+(ok?'good':'wrong')+'"><b>'+(ok?'Exact.':'Pas tout à fait.')+'</b> '+esc(q.e)+'</div>'});
+   el.querySelector(".out").innerHTML='<div class="fb '+(ok?'good':'wrong')+'"><b>'+(ok?'Exact.':'Pas tout à fait.')+'</b> '+esc(q.e)+(q.s?src(q.s):'')+'</div>'});
  });
 }
 function cas(m,i){
