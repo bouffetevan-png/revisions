@@ -1,0 +1,287 @@
+/* Contenu de l'espace anglais. Pour ajouter une phrase : niveau|phrase anglaise avec *l'expression clé*|traduction|remarque */
+const PHRASES=`
+A2|I *used to* live in a small village.|Avant, j'habitais dans un petit village.|used to + verbe : une habitude passée, terminée.
+A2|I'm *looking forward to* the weekend.|J'ai hâte d'être au week-end.|Après to, ici, on met un nom ou un verbe en -ing.
+A2|It *takes* me ten minutes to walk to work.|Il me faut dix minutes pour aller au travail à pied.|It takes + personne + durée + to + verbe.
+A2|*How long* have you been here?|Depuis combien de temps es-tu ici ?|La situation continue : present perfect.
+A2|I don't *feel like* going out tonight.|Je n'ai pas envie de sortir ce soir.|feel like + verbe en -ing.
+A2|Could you *speak up*, please?|Pourriez-vous parler plus fort, s'il vous plaît ?|speak up : parler plus fort.
+A2|I *ran out of* milk this morning.|Je n'avais plus de lait ce matin.|run out of : tomber à court de.
+A2|She *got up* late and missed the bus.|Elle s'est levée tard et a raté le bus.|get up : se lever. miss : rater.
+A2|What do you *do for a living*?|Que fais-tu dans la vie ?|On ne dit pas « what is your work ».
+A2|I *agree with* you on this point.|Je suis d'accord avec toi sur ce point.|agree est un verbe : jamais « I am agree ».
+A2|He's *in charge of* the whole team.|Il est responsable de toute l'équipe.|in charge of : responsable de.
+A2|Let me *know* if you need anything.|Dis-moi si tu as besoin de quelque chose.|let me know : tiens-moi au courant.
+A2|I was *about to* call you.|J'étais sur le point de t'appeler.|be about to : être sur le point de.
+A2|It *depends on* the weather.|Ça dépend du temps.|On, pas « of ».
+A2|I can't *afford* a new car.|Je n'ai pas les moyens de m'acheter une nouvelle voiture.|afford : avoir les moyens de.
+A2|We *ended up* eating at home.|On a fini par manger à la maison.|end up + -ing : finir par.
+A2|Can I *borrow* your pen?|Je peux t'emprunter ton stylo ?|borrow : emprunter. lend : prêter.
+A2|*What's* the weather *like*?|Quel temps fait-il ?|what … like demande une description.
+A2|I'm *fed up with* this noise.|J'en ai marre de ce bruit.|fed up with : en avoir assez de.
+A2|You *should* see a doctor.|Tu devrais voir un médecin.|should + verbe sans to.
+A2|I *forgot* to lock the door.|J'ai oublié de fermer la porte à clé.|forget to do : oublier de faire.
+A2|She's *good at* solving problems.|Elle est douée pour résoudre les problèmes.|good at + -ing.
+A2|Is there *anything* else I can do?|Y a-t-il autre chose que je puisse faire ?|anything dans les questions.
+A2|He *didn't* tell me the truth.|Il ne m'a pas dit la vérité.|Après did, le verbe reste à la base.
+A2|I'd *rather* stay at home.|Je préférerais rester à la maison.|would rather + verbe sans to.
+A2|Turn left, then go *straight on*.|Tournez à gauche, puis allez tout droit.|straight on : tout droit.
+A2|The film was *better than* I expected.|Le film était meilleur que ce à quoi je m'attendais.|good, better, the best.
+A2|I've *already* finished my homework.|J'ai déjà fini mes devoirs.|already se place entre have et le verbe.
+A2|How often do you *work out*?|Tu fais du sport tous les combien ?|work out : faire de l'exercice.
+A2|*Never mind*, it isn't important.|Laisse tomber, ce n'est pas important.|never mind : ce n'est pas grave.
+B1|I've been *putting off* this task for weeks.|Je repousse cette tâche depuis des semaines.|put off : remettre à plus tard.
+B1|She *came up with* a brilliant idea.|Elle a trouvé une idée brillante.|come up with : trouver, imaginer.
+B1|We need to *figure out* what went wrong.|Il faut qu'on comprenne ce qui n'a pas marché.|figure out : comprendre, trouver.
+B1|He *turned down* the job offer.|Il a refusé l'offre d'emploi.|turn down : refuser.
+B1|*As far as I know*, the meeting is cancelled.|Autant que je sache, la réunion est annulée.|Utile pour rester prudent.
+B1|I'm not *used to* speaking in public.|Je n'ai pas l'habitude de parler en public.|be used to + -ing. À ne pas confondre avec used to + verbe.
+B1|It's *worth* trying at least once.|Ça vaut la peine d'essayer au moins une fois.|be worth + -ing.
+B1|You *might as well* ask her directly.|Tu ferais aussi bien de lui demander directement.|might as well : autant.
+B1|The party has to *deal with* a serious crisis.|Le parti doit faire face à une crise grave.|deal with : gérer, affronter.
+B1|*Instead of* complaining, suggest something.|Au lieu de te plaindre, propose quelque chose.|instead of + -ing.
+B1|They *carried on* despite the rain.|Ils ont continué malgré la pluie.|carry on : continuer. despite + nom.
+B1|I can't *get over* how fast this game runs.|Je n'en reviens pas de la fluidité de ce jeu.|can't get over : ne pas en revenir.
+B1|The more you practise, *the easier* it gets.|Plus on pratique, plus ça devient facile.|the more…, the + comparatif.
+B1|He *pretended* not to hear me.|Il a fait semblant de ne pas m'entendre.|pretend : faire semblant, pas « prétendre ».
+B1|*Actually*, I've never been to London.|En fait, je ne suis jamais allé à Londres.|actually : en fait, pas « actuellement ».
+B1|She *eventually* accepted the compromise.|Elle a fini par accepter le compromis.|eventually : finalement, pas « éventuellement ».
+B1|I *attended* a lecture on climate policy.|J'ai assisté à un cours magistral sur la politique climatique.|attend : assister à. lecture : cours, conférence.
+B1|Could you *give me a hand* with these boxes?|Tu peux me donner un coup de main avec ces cartons ?|give someone a hand : aider.
+B1|I *wish* I had more free time.|J'aimerais avoir plus de temps libre.|wish + prétérit : un regret sur le présent.
+B1|He *reminds me of* my brother.|Il me rappelle mon frère.|remind someone of.
+B1|Make sure you *back up* your files.|Pense à sauvegarder tes fichiers.|back up : sauvegarder.
+B1|The vote was *called off* at the last minute.|Le vote a été annulé à la dernière minute.|call off : annuler.
+B1|We're *running late*, hurry up!|On est en retard, dépêche-toi !|be running late : être en train de prendre du retard.
+B1|I didn't mean to *hurt your feelings*.|Je ne voulais pas te blesser.|mean to : avoir l'intention de.
+B1|She *keeps* interrupting me.|Elle n'arrête pas de m'interrompre.|keep + -ing : ne pas arrêter de.
+B1|He *set up* his own charity.|Il a créé sa propre association caritative.|set up : créer, monter.
+B1|That *makes sense*.|C'est logique.|make sense : avoir du sens, se tenir.
+B1|*It's up to you*.|C'est à toi de décider.|up to : à qui revient la décision.
+B1|I'll *let you know* as soon as I hear from them.|Je te préviens dès que j'ai de leurs nouvelles.|Après as soon as, pas de will.
+B1|The town council *is supposed to* vote tomorrow.|Le conseil municipal est censé voter demain.|be supposed to : être censé.
+B1|He *blamed* me for the mistake.|Il m'a reproché l'erreur.|blame someone for.
+B1|We *can't help* laughing when he talks.|On ne peut pas s'empêcher de rire quand il parle.|can't help + -ing.
+B1|*By the time* we arrived, it was over.|Le temps qu'on arrive, c'était fini.|by the time : au moment où, c'était déjà.
+B1|I *took* his silence *for granted*.|Je considérais son silence comme acquis.|take for granted : tenir pour acquis.
+B1|She *stood up for* her friend.|Elle a pris la défense de son amie.|stand up for : défendre.
+B1|The news *spread* very quickly.|La nouvelle s'est répandue très vite.|spread, spread, spread : invariable.
+B2|The reform *is likely to* face strong opposition.|La réforme va probablement se heurter à une forte opposition.|be likely to : il est probable que.
+B2|He *got away with* lying to everyone.|Il a menti à tout le monde sans être puni.|get away with : s'en tirer impunément.
+B2|We must *take into account* every point of view.|Nous devons prendre en compte tous les points de vue.|take into account, ou take … into account.
+B2|*Provided that* you work regularly, you'll succeed.|À condition de travailler régulièrement, tu réussiras.|provided that : pourvu que.
+B2|The minister *dodged* the question.|Le ministre a esquivé la question.|dodge : esquiver, comme dans un jeu.
+B2|She *pointed out* a flaw in my reasoning.|Elle a relevé une faille dans mon raisonnement.|point out : faire remarquer.
+B2|I'd *be better off* without a television.|Je me porterais mieux sans télévision.|be better off : être dans une meilleure situation.
+B2|The bill was *passed* by a narrow majority.|La proposition de loi a été adoptée à une courte majorité.|a bill : un texte en discussion. a law : une loi.
+B2|*Had I known*, I would have come earlier.|Si j'avais su, je serais venu plus tôt.|Inversion : plus soutenu que if I had known.
+B2|He *went out of his way* to help us.|Il s'est mis en quatre pour nous aider.|go out of one's way : faire un effort particulier.
+B2|The two issues are *closely linked*.|Les deux questions sont étroitement liées.|closely linked, closely related.
+B2|I *strongly disagree* with that statement.|Je suis en total désaccord avec cette affirmation.|strongly disagree, mais completely agree.
+B2|Young voters feel *left behind*.|Les jeunes électeurs se sentent laissés pour compte.|left behind : laissé de côté.
+B2|The campaign *failed to* convince undecided voters.|La campagne n'a pas réussi à convaincre les indécis.|fail to : ne pas réussir à.
+B2|*On the one hand* it's cheap; *on the other hand* it's unreliable.|D'un côté, c'est bon marché ; de l'autre, ce n'est pas fiable.|Pour peser deux arguments.
+B2|This measure could *backfire*.|Cette mesure pourrait se retourner contre ses auteurs.|backfire : produire l'effet inverse.
+B2|We need to *bridge the gap* between rich and poor.|Il faut réduire le fossé entre riches et pauvres.|bridge the gap : combler l'écart.
+B2|He *tends to* jump to conclusions.|Il a tendance à tirer des conclusions hâtives.|tend to ; jump to conclusions.
+B2|*No matter how* hard I try, I can't remember it.|J'ai beau essayer, je n'arrive pas à m'en souvenir.|no matter how : peu importe combien.
+B2|The speech *struck a chord* with the audience.|Le discours a touché le public.|strike a chord : trouver un écho.
+B2|They *brought up* the subject of pensions.|Ils ont abordé la question des retraites.|bring up : aborder, ou élever un enfant.
+B2|I *had* my computer *repaired* last week.|J'ai fait réparer mon ordinateur la semaine dernière.|have + objet + participe : faire faire.
+B2|It's *high time* we did something about it.|Il est grand temps qu'on fasse quelque chose.|high time + prétérit.
+B2|The evidence doesn't *back up* his claims.|Les preuves n'appuient pas ses affirmations.|back up : soutenir. claim : affirmation.
+B2|*Rather than* banning it, they decided to tax it.|Plutôt que de l'interdire, ils ont décidé de le taxer.|rather than : plutôt que de.
+B2|She *ruled out* any alliance with them.|Elle a exclu toute alliance avec eux.|rule out : exclure.
+B2|The city has *undergone* major changes.|La ville a connu de grands changements.|undergo, underwent, undergone.
+B2|I'm *not entirely convinced* by that argument.|Je ne suis pas tout à fait convaincu par cet argument.|Désaccord poli, très anglais.
+B2|He *kept his word* in the end.|Il a fini par tenir parole.|keep one's word.
+B2|The law was *meant to* protect workers.|La loi était censée protéger les travailleurs.|be meant to : avoir pour but de.
+B2|We'll *cross that bridge when we come to it*.|On verra ça le moment venu.|Chaque chose en son temps.
+B2|She *can't stand* being told what to do.|Elle ne supporte pas qu'on lui dise quoi faire.|can't stand + -ing, ici au passif.
+B2|The plot is *far-fetched*, but I enjoyed it.|L'intrigue est tirée par les cheveux, mais j'ai bien aimé.|far-fetched : peu crédible.
+B2|You *needn't have* worried.|Tu n'avais pas besoin de t'inquiéter.|needn't have + participe : tu l'as fait pour rien.
+B2|They *reached an agreement* after hours of talks.|Ils sont parvenus à un accord après des heures de discussions.|reach an agreement, pas « find ».
+C1|*Not only did* he refuse, but he also insulted us.|Non seulement il a refusé, mais en plus il nous a insultés.|Inversion après not only en tête de phrase.
+C1|The report *sheds light on* a neglected issue.|Le rapport éclaire une question négligée.|shed light on : éclairer un sujet.
+C1|*Were it not for* her support, I would have given up.|Sans son soutien, j'aurais abandonné.|Forme soutenue de if it were not for.
+C1|His argument doesn't *hold water*.|Son argument ne tient pas debout.|hold water : tenir la route.
+C1|The policy has *far-reaching* consequences.|Cette politique a des conséquences considérables.|far-reaching : de grande portée.
+C1|*Little did they know* that the vote would be so close.|Ils étaient loin de se douter que le vote serait si serré.|Inversion après little.
+C1|We should *err on the side of* caution.|Mieux vaut pécher par excès de prudence.|err on the side of.
+C1|She *played down* the seriousness of the scandal.|Elle a minimisé la gravité du scandale.|play down : minimiser.
+C1|The debate *boils down to* one question.|Le débat se résume à une question.|boil down to : se ramener à.
+C1|He *paid lip service to* equality.|Il n'a défendu l'égalité qu'en paroles.|pay lip service to : approuver sans agir.
+C1|The government is *walking a tightrope*.|Le gouvernement marche sur une corde raide.|walk a tightrope.
+C1|*It is by no means* certain that they will win.|Il n'est absolument pas certain qu'ils gagnent.|by no means : en aucune façon.
+C1|The two accounts are *at odds* with each other.|Les deux récits se contredisent.|at odds with : en contradiction avec.
+C1|I would *go so far as to* say it was a mistake.|J'irais jusqu'à dire que c'était une erreur.|go so far as to.
+C1|The speech was *riddled with* clichés.|Le discours était truffé de clichés.|riddled with : truffé de, toujours négatif.
+C1|They *turned a blind eye to* the abuses.|Ils ont fermé les yeux sur les abus.|turn a blind eye to.
+C1|This *calls into question* the whole project.|Cela remet en question tout le projet.|call … into question.
+C1|He has *a vested interest in* the outcome.|Il a un intérêt personnel dans le résultat.|a vested interest : un intérêt direct.
+C1|*What struck me most* was her calm.|Ce qui m'a le plus frappé, c'est son calme.|What … was : mise en relief.
+C1|The reform was *watered down* in committee.|La réforme a été édulcorée en commission.|water down : affaiblir, édulcorer.
+C1|*Be that as it may*, we still need a decision.|Quoi qu'il en soit, il nous faut quand même une décision.|Connecteur de concession, soutenu.
+C1|The idea *gained traction* among young people.|L'idée a gagné du terrain chez les jeunes.|gain traction : prendre de l'ampleur.
+C1|She has *an uncanny ability* to read people.|Elle a un don troublant pour cerner les gens.|uncanny : troublant, étonnant.
+C1|The figures *should be taken with a pinch of salt*.|Il faut prendre ces chiffres avec des pincettes.|Avec une pincée de sel, en anglais.
+C1|He *must have been* exhausted.|Il devait être épuisé.|must have + participe : déduction sur le passé.
+C1|The author *draws a distinction* between power and authority.|L'auteur fait une distinction entre pouvoir et autorité.|draw a distinction between.
+C1|*Having lost* the election, she left politics.|Ayant perdu l'élection, elle a quitté la politique.|Participe : même sujet dans les deux parties.
+C1|This is *a far cry from* what we were promised.|On est bien loin de ce qu'on nous avait promis.|a far cry from : très différent de.
+C1|The measure is *tantamount to* censorship.|Cette mesure équivaut à de la censure.|tantamount to : revient à, souvent négatif.
+C1|He *glossed over* the awkward details.|Il est passé vite sur les détails gênants.|gloss over : passer sous silence.
+C1|We are *on the brink of* a major breakthrough.|Nous sommes au bord d'une avancée majeure.|on the brink of.
+C1|*There is no denying that* inequality has risen.|On ne peut nier que les inégalités ont augmenté.|there is no denying that.
+C1|The committee insisted that he *resign*.|La commission a exigé qu'il démissionne.|Subjonctif : base verbale, sans s.
+C1|Her answer *left a lot to be desired*.|Sa réponse laissait beaucoup à désirer.|leave a lot to be desired.
+C1|The plan was *doomed from the outset*.|Le plan était voué à l'échec dès le départ.|from the outset : dès le départ.
+C1|They are *paving the way for* a new treaty.|Ils ouvrent la voie à un nouveau traité.|pave the way for.
+C1|I *stand corrected*.|Au temps pour moi.|Pour reconnaître une erreur avec élégance.
+C1|He *has a point*, albeit a minor one.|Il n'a pas tort, même si c'est un détail.|albeit : bien que, soutenu.
+C1|The findings *lend weight to* her theory.|Les résultats donnent du poids à sa théorie.|lend weight to.
+C1|*Seldom have* I heard such a powerful speech.|J'ai rarement entendu un discours aussi fort.|Inversion après seldom.
+`.trim().split("\n").map((l,i)=>{const p=l.split("|");return{id:i,lv:p[0],raw:p[1],en:p[1].replace(/\*/g,""),fr:p[2],n:p[3]}});
+
+/* Test de placement : niveau, question, choix, bon choix */
+const TEST=[
+["A2","She ___ to work by bus every day.",["go","goes","going"],1],
+["A2","We ___ a great film last night.",["saw","have seen","see"],0],
+["A2","There isn't ___ milk left.",["some","many","any"],2],
+["A2","This road is ___ than the other one.",["more dangerous","dangerouser","most dangerous"],0],
+["A2","Where ___ you go on holiday last year?",["did","have","were"],0],
+["A2","I'm tired, so I ___ go to bed early tonight.",["am going to","going to","will to"],0],
+["B1","I ___ here since 2020.",["live","have lived","am living"],1],
+["B1","If it rains, we ___ at home.",["would stay","stayed","will stay"],2],
+["B1","He asked me where ___.",["did I live","I lived","do I live"],1],
+["B1","You ___ wear a seatbelt. It's the law.",["might","have to","could"],1],
+["B1","She's interested ___ history.",["in","for","by"],0],
+["B1","I enjoy ___ new people.",["to meet","meet","meeting"],2],
+["B2","If I had studied, I ___ the exam.",["would pass","would have passed","had passed"],1],
+["B2","The bridge ___ in 1990.",["built","has built","was built"],2],
+["B2","___ the bad weather, they went hiking.",["Although","Despite","However"],1],
+["B2","I wish I ___ more time when I was there.",["had had","have had","would have"],0],
+["B2","The company had to ___ 200 workers.",["lay off","put up","give in"],0],
+["B2","He denied ___ the window.",["to break","breaking","break"],1],
+["C1","Rarely ___ such a convincing speech.",["I have heard","have I heard","I heard"],1],
+["C1","The plan was ___ to failure from the start.",["doomed","riddled","bound for"],0],
+["C1","They recommended that she ___ a lawyer.",["sees","saw","see"],2],
+["C1","His explanation simply doesn't ___ water.",["keep","hold","carry"],1],
+["C1","The new evidence calls the verdict ___ question.",["into","to","on"],0],
+["C1","___ finished the report, he went home.",["Being","Having","Had"],1]
+];
+
+/* Grammaire : t titre, p explication (paragraphes), x exemples, q [phrase à trou, réponses acceptées séparées par /, explication] */
+const GRAM=[
+{lv:"A2",t:"Ce que je fais, ce que je suis en train de faire",p:["Le français dit « je travaille » dans les deux cas. L'anglais t'oblige à choisir : est-ce une habitude ou une vérité (I work), ou une action en cours, temporaire (I'm working) ?","Les verbes d'état comme know, want, believe ou understand ne se mettent presque jamais en -ing : on ne peut pas être « en train de » savoir."],x:[["I work in Niort.","C'est ma situation habituelle."],["I'm working, call me later.","En ce moment même."]],q:[["Be quiet, the baby ___ (sleep).","is sleeping/'s sleeping","En ce moment : be + -ing."],["Water ___ (boil) at 100 degrees.","boils","Une vérité générale, avec le s de la 3e personne."],["I ___ (not understand) this question.","do not understand","understand est un verbe d'état : pas de -ing."],["She usually ___ (get up) at seven.","gets up","usually signale une habitude."],["Look! It ___ (snow).","is snowing/'s snowing","Look! attire l'attention sur ce qui se passe maintenant."]]},
+{lv:"A2",t:"Raconter au passé",p:["Dès qu'une action est terminée et située dans le passé, l'anglais prend le prétérit : I went, I saw, I played. C'est le temps du récit, là où le français utilise souvent le passé composé.","Dans les questions et les négations, c'est did qui porte le passé. Le verbe revient donc à sa forme de base : did you go, jamais « did you went »."],x:[["I went to Paris last week.","Je suis allé à Paris la semaine dernière."],["Did you enjoy it?","did porte déjà le passé."]],q:[["Yesterday I ___ (buy) a new controller.","bought","buy, bought, bought."],["She ___ (not come) to the party.","did not come","did not + base verbale."],["What time did you ___ (leave)?","leave","Après did, toujours la base."],["They ___ (be) very tired after the match.","were","be : I was, they were."],["He ___ (teach) history for ten years, then he retired.","taught","C'est terminé, il est à la retraite : prétérit."]]},
+{lv:"A2",t:"Poser une question qui tient debout",p:["L'ordre ne change jamais : mot interrogatif, auxiliaire, sujet, verbe. Where do you live? Si tu oublies l'auxiliaire, l'Anglais entend une phrase cassée.","Exception : quand who ou what est le sujet, il n'y a pas d'auxiliaire. Who called you? (Qui t'a appelé ?)"],x:[["Where does she work?","where + does + she + work"],["Who told you that?","who est le sujet : pas de did."]],q:[["Where ___ your parents live?","do","your parents = they : do."],["___ she like spicy food?","does","3e personne : does, et like sans s."],["Who ___ (win) the match yesterday?","won","who est sujet : verbe au prétérit, sans did."],["Why ___ you call me last night?","did","last night : passé, donc did."],["How long ___ it take to get there by train?","does/did/will","It takes : does au présent. did ou will se défendent selon le contexte."]]},
+{lv:"A2",t:"Comparer",p:["Adjectif court : on ajoute -er (cheaper). Adjectif long : on met more devant (more expensive). Jamais les deux à la fois : « more cheaper » n'existe pas.","Pour dire aussi… que : as … as. Et quelques irréguliers à connaître : good / better / best, bad / worse / worst, far / further / furthest."],x:[["This phone is cheaper than mine.","court : -er + than"],["It's not as easy as it looks.","Ce n'est pas aussi facile que ça en a l'air."]],q:[["My new card is ___ (fast) than the old one.","faster","Adjectif court : -er."],["This exam was ___ (difficult) than the last one.","more difficult/less difficult","Adjectif long : more ou less."],["It's the ___ (bad) film I've ever seen.","worst","bad, worse, the worst."],["She's as tall ___ her brother.","as","as … as."],["Your idea is ___ (good) than mine.","better","good, better, the best."]]},
+{lv:"B1",t:"I did ou I have done",p:["C'est la faute numéro un des Français, parce que « j'ai fait » ressemble à « I have done ». Pose-toi une question : est-ce que je dis quand ? Si la date est là, ou dans ta tête, c'est le prétérit : I saw him yesterday.","Le present perfect relie le passé à maintenant : ce qui compte, c'est le résultat ou l'expérience, pas la date. I've lost my keys veut dire : je ne les ai toujours pas."],x:[["I've finished the game.","Je l'ai fini : voilà où j'en suis."],["I finished it on Friday.","Date précise : prétérit."]],q:[["I ___ (see) that film last week.","saw","last week : date, donc prétérit."],["___ you ever ___ (eat) sushi? (les deux mots)","have eaten","ever : une expérience de vie."],["She ___ (lose) her keys, so she can't get in.","has lost/'s lost","Le résultat compte maintenant."],["When ___ you arrive?","did","when demande une date : prétérit."],["We ___ (not finish) yet.","have not finished","not … yet : present perfect."]]},
+{lv:"B1",t:"Depuis, pendant, il y a",p:["Le français dit « j'habite ici depuis cinq ans » au présent. L'anglais voit une situation commencée dans le passé qui dure encore : I have lived here for five years.","for + durée (for two hours). since + point de départ (since Monday). ago = il y a, toujours avec le prétérit (two years ago)."],x:[["I've known her for ten years.","depuis dix ans : une durée"],["I met her ten years ago.","il y a dix ans : une date"]],q:[["I've been waiting ___ an hour.","for","Une durée."],["He has worked here ___ 2019.","since","Un point de départ."],["I started learning English ten years ___.","ago","il y a dix ans."],["We ___ (know) each other since primary school.","have known","La situation dure encore : present perfect, et know n'aime pas -ing."],["They ___ (move) here two years ago.","moved","ago impose le prétérit."]]},
+{lv:"B1",t:"Devoir, pouvoir, il se peut",p:["must et have to : obligation. Mais à la forme négative, ils se séparent complètement : you mustn't = c'est interdit ; you don't have to = tu n'es pas obligé.","should : conseil. might : peut-être. Après un modal, le verbe n'a ni to ni s : she might come."],x:[["You mustn't touch it.","Interdit."],["You don't have to come.","Tu peux, mais rien ne t'y oblige."]],q:[["You ___ smoke here. It's forbidden.","must not/cannot/can not/may not","Une interdiction."],["Tomorrow is Sunday: I don't ___ work.","have to/need to","Pas d'obligation."],["Take an umbrella, it ___ rain.","might/may/could","Une possibilité."],["You look ill. You ___ see a doctor.","should/must/ought to","Un conseil, ou un conseil très ferme."],["She might ___ (be) at home.","be","Modal + base verbale."]]},
+{lv:"B1",t:"Avec des si : le réel et l'imaginaire",p:["Le réel : if + présent, puis will. If it rains, I'll stay. Jamais de will juste après if.","L'imaginaire : if + prétérit, puis would. If I were rich, I'd travel. Ce prétérit ne parle pas du passé : il marque la distance avec la réalité."],x:[["If you call me, I'll come.","C'est tout à fait possible."],["If I had a car, I'd come.","Mais je n'en ai pas."]],q:[["If you ___ (need) help, I'll be here.","need","Après if, le présent."],["If I ___ (be) you, I'd accept.","were/was","were est la forme recommandée."],["If she knew, she ___ (tell) us.","would tell/'d tell","Imaginaire : would + base."],["We'll miss the train if we ___ (not hurry).","do not hurry","Réel : présent après if."],["What ___ you do if you won the lottery?","would","won est un prétérit d'imaginaire, donc would."]]},
+{lv:"B2",t:"Les regrets : si j'avais su",p:["Pour refaire le passé : if + had + participe, puis would have + participe. If I had known, I would have come.","On peut mélanger : une cause passée, une conséquence présente. If I had slept, I wouldn't be tired now. Et wish suit la même logique : I wish I had known."],x:[["If we had left earlier, we would have caught the train.","Mais on l'a raté."],["I wish I hadn't said that.","Je regrette de l'avoir dit."]],q:[["If I ___ (know), I would have told you.","had known","if + had + participe."],["She would have passed if she ___ (work) harder.","had worked","Une cause passée."],["If you hadn't helped me, I ___ (fail).","would have failed/could have failed/might have failed","would have + participe."],["If I had eaten breakfast, I ___ (not be) hungry now.","would not be","Conséquence présente (now) : would + base."],["I wish I ___ (listen) to you yesterday.","had listened","Un regret sur le passé."]]},
+{lv:"B2",t:"Doing ou to do",p:["Il y a une intuition derrière : to regarde souvent vers l'avant (un projet : want to, decide to, hope to), -ing regarde l'action comme un fait, une expérience (enjoy, avoid, admit, finish).","Après une préposition, c'est toujours -ing : good at drawing, before leaving. Et certains verbes changent de sens : stop smoking (arrêter de fumer), stop to smoke (s'arrêter pour fumer)."],x:[["I remember locking the door.","Je me souviens de l'avoir fait."],["Remember to lock the door.","N'oublie pas de le faire."]],q:[["He avoided ___ (answer) the question.","answering","avoid + -ing."],["They decided ___ (leave) early.","to leave","decide regarde vers l'avant."],["Thank you for ___ (help) me.","helping","Après une préposition : -ing."],["I'll never forget ___ (meet) him for the first time.","meeting","Un souvenir : -ing."],["I look forward to ___ (hear) from you.","hearing","Ce to est une préposition."]]},
+{lv:"B2",t:"Le passif et faire faire",p:["L'anglais aime le passif, surtout quand l'auteur de l'action n'a pas d'intérêt. C'est souvent notre « on » : on m'a dit que = I was told that.","Faire faire quelque chose par quelqu'un : have + objet + participe. I had my hair cut. Dire « I cut my hair » signifie que tu as pris les ciseaux toi-même."],x:[["I was given a second chance.","On m'a donné une seconde chance."],["We're having the roof repaired.","On fait réparer le toit."]],q:[["The law ___ (pass) in 2015. (passif)","was passed","Date passée : was + participe."],["English ___ (speak) all over the world. (passif)","is spoken","Vérité générale : is + participe."],["I need to have my car ___ (repair).","repaired","have + objet + participe."],["The results will ___ (announce) tomorrow. (passif)","be announced","will + be + participe."],["She ___ (tell) to wait outside. (passif, passé)","was told","On lui a dit d'attendre."]]},
+{lv:"B2",t:"Relier ses idées avec who, which, whose",p:["who pour les personnes, which pour les choses, that pour les deux, whose pour dire dont. On peut supprimer le pronom quand il est complément : the book (that) I read.","Entre virgules, l'information est un simple ajout. Là, that est interdit et le pronom obligatoire : My brother, who lives in Lyon, is a nurse."],x:[["The man whose car was stolen is here.","L'homme dont la voiture a été volée."],["He lied, which surprised me.","which reprend toute la phrase : ce qui."]],q:[["The woman ___ lives next door is a judge.","who/that","Une personne, sujet."],["He's the writer ___ books changed my life.","whose","dont les livres."],["She won, ___ nobody had expected.","which","Reprend toute l'idée : ce que."],["Paris, ___ is the capital, attracts many tourists.","which","Entre virgules : pas de that."],["The reason ___ I called is simple.","why/that","the reason why."]]},
+{lv:"C1",t:"L'inversion : frapper fort",p:["Mets un mot négatif ou restrictif en tête (never, rarely, not only, only then, no sooner) et la phrase prend la forme d'une question : Never have I seen such chaos.","C'est une figure de discours, parfaite à l'oral politique ou dans un essai. Mais une par texte suffit : au-delà, ça devient théâtral."],x:[["Not only is it unfair, it is also illegal.","Non seulement c'est injuste, mais c'est illégal."],["Only then did I understand.","Alors seulement, j'ai compris."]],q:[["Never ___ I seen such a crowd.","have/had","never + auxiliaire + sujet."],["Not only ___ he lie, but he also stole.","did","stole donne le temps : passé, donc did."],["Under no circumstances ___ you open this door.","should/must/may/can","En aucun cas. Modal + sujet."],["Only when she left ___ I realise my mistake.","did","only when … + did + sujet."],["No sooner ___ we arrived than it started to rain.","had","no sooner had … than."]]},
+{lv:"C1",t:"Mettre en relief",p:["Le français dit « c'est … qui », « ce que … c'est ». L'anglais fait pareil, mais choisit ses outils : It was the press that revealed it, ou What we need is time.","À l'oral, un simple do suffit souvent à insister : I do understand your concern. C'est un excellent moyen d'avoir l'air naturel et ferme à la fois."],x:[["What matters is the result.","Ce qui compte, c'est le résultat."],["I do agree with you.","Je suis vraiment d'accord."]],q:[["___ we need is a clear strategy.","what","Ce dont nous avons besoin."],["It was in 1958 ___ the constitution was adopted.","that","it was … that."],["I ___ believe you, honestly! (insistance)","do","do d'insistance."],["All I want ___ a little respect.","is","all I want is : tout ce que je veux, c'est."],["It is the citizens ___ decide.","who/that","it is … who."]]},
+{lv:"C1",t:"Déduire ce qui s'est passé",p:["Modal + have + participe, pour mener l'enquête sur le passé. must have : j'en suis presque sûr. may ou might have : peut-être. can't have : impossible.","À part : should have, c'est un reproche ou un regret. You should have told me : tu aurais dû me le dire."],x:[["She must have missed the train.","Elle a dû rater le train."],["He can't have done it alone.","Il n'a pas pu le faire seul."]],q:[["The ground is wet. It ___ have rained.","must","Déduction presque certaine."],["He ___ have seen us: he was abroad!","cannot/can not/could not","Impossible."],["You should ___ (tell) me earlier!","have told","should have + participe : un reproche."],["I'm not sure, but she ___ have left already.","might/may/could","Une possibilité."],["They must have ___ (forget) the meeting.","forgotten","forget, forgot, forgotten."]]},
+{lv:"C1",t:"Nuancer comme un universitaire",p:["Au niveau C1, on ne dit plus « this is wrong » mais « this seems somewhat questionable ». Nuancer n'est pas se défiler : c'est montrer le degré exact de sa certitude.","Outils : tend to, appear to, arguably, to some extent, it could be argued that. Autre marque de niveau : le subjonctif après insist, recommend, demand (that he be, that she resign)."],x:[["This is arguably the main cause.","C'est sans doute la cause principale, et cela se défend."],["I recommend that he be heard.","Je recommande qu'il soit entendu."]],q:[["The data ___ to suggest a decline. (semblent)","seem/appear","Un verbe de prudence."],["They demanded that the minister ___ (resign).","resign","Subjonctif : base verbale."],["It could be ___ (argue) that the law came too late.","argued","it could be argued that."],["I agree with you to some ___.","extent/degree","to some extent : dans une certaine mesure."],["It is essential that everyone ___ (be) informed.","be","Subjonctif après essential that."]]}
+];
+
+/* Textes originaux : t titre, x paragraphes, q [question, choix, bon choix], v mots utiles */
+const TEXTES=[
+{lv:"A2",t:"A new flatmate",x:["Last month, Sam moved into a flat with two other students. At first, he was nervous because he didn't know them. He is quiet, and they are very noisy.","The first evening, he stayed in his room. Then he smelled something burning. He ran to the kitchen and saw smoke everywhere. His flatmates were trying to cook pasta, but they had forgotten the water!","Sam opened the window and started to laugh. Everybody laughed with him. That night, they ordered pizza and talked until two in the morning. Now Sam cooks for everyone on Sundays, and nobody else is allowed near the cooker."],q:[["Why was Sam nervous?",["He didn't know his flatmates","He couldn't cook","The flat was expensive"],0],["What had the flatmates forgotten?",["The pizza","The water","The window"],1],["What happens on Sundays now?",["They order pizza","Sam cooks","Everyone cooks together"],1]],v:[["smoke","de la fumée"],["allowed","autorisé"],["a cooker","une cuisinière"]]},
+{lv:"A2",t:"The last bus",x:["Mia missed the last bus, and her phone was dead. It was raining, and the station was closed. She decided to walk home, which usually takes an hour.","After ten minutes, an old man stopped his bicycle next to her. He didn't say much. He simply gave her his umbrella and said, 'Bring it back to the bakery when you can.' Then he left.","The next day, Mia went to the bakery. The umbrella was full of small names, written inside with a pen. There were more than thirty. The baker smiled. 'You have to add yours now,' she said. 'Then you wait for someone who needs it.'"],q:[["Why did Mia walk home?",["She wanted exercise","She had missed the bus","The bakery was near"],1],["What was inside the umbrella?",["Names","An address","Money"],0],["What must Mia do next?",["Buy a new umbrella","Pay the baker","Give it to someone who needs it"],2]],v:[["dead (phone)","déchargé"],["a bakery","une boulangerie"],["bring back","rapporter"]]},
+{lv:"B1",t:"Should voting be compulsory?",x:["In some countries, you have to vote. If you don't, you may pay a fine. Supporters of this system say that it makes politicians listen to everyone, not only to the people who usually vote, who are often older and richer.","Opponents disagree. For them, voting is a right, and a right also includes the freedom not to use it. They add that forcing people to vote doesn't make them better informed.","There may be a third way. Some people suggest holding elections on a public holiday, or making registration automatic. In other words, instead of punishing people who stay at home, a country could remove the obstacles that keep them there."],q:[["What do supporters believe?",["Everyone gets listened to","Fines bring in money","Older people vote badly"],0],["What is the opponents' main idea?",["Voting is too expensive","A right can also be left unused","Elections are too frequent"],1],["What does the third way try to do?",["Increase the fines","Make voting easier","Reduce the number of voters"],1]],v:[["compulsory","obligatoire"],["a fine","une amende"],["registration","l'inscription"]]},
+{lv:"B1",t:"Why we finish bad games",x:["Most players know the feeling. The story is weak, the fights are repetitive, and yet you keep playing. You have already spent twenty hours on it, so stopping now would feel like a waste.","Economists have a name for this: the sunk cost fallacy. The time you have spent is gone, whatever you decide. The only question that matters is whether the next hour will be worth it.","Of course, the same mistake appears outside games. People stay in jobs they hate because they studied for years, and governments keep funding projects that will never work. Learning to quit, at the right moment, is a skill too."],q:[["Why do players continue?",["The game gets better","They don't want to waste the time already spent","Their friends are playing"],1],["According to the text, what should you think about?",["The next hour","The price of the game","The hours already spent"],0],["What does the text say about quitting?",["It is always a failure","It can be a skill","It should be avoided at work"],1]],v:[["a waste","du gâchis"],["sunk cost","coût irrécupérable"],["whatever","quoi que"]]},
+{lv:"B2",t:"The comfort of being certain",x:["We like to think that we change our minds when the facts change. In practice, we often do the opposite: faced with evidence that contradicts us, we look for a reason to reject it. Intelligence does not necessarily protect us. Clever people may simply be better at finding convincing excuses.","Part of the explanation is social. Our opinions are rarely just opinions; they also signal which group we belong to. Admitting that we were wrong can therefore feel like betraying our friends.","This is why attacking someone's beliefs head-on usually backfires. Asking a sincere question, on the other hand, gives the other person room to think without losing face. It takes longer, and it is far less satisfying than winning an argument. But it has one advantage: it occasionally works."],q:[["What does the text say about intelligence?",["It prevents bias","It can help people justify their errors","It is linked to honesty"],1],["Why is it hard to admit being wrong?",["It threatens our place in a group","It takes too much time","Facts are often unclear"],0],["What is the tone of the last sentence?",["Angry","Gently ironic","Enthusiastic"],1]],v:[["head-on","de front"],["lose face","perdre la face"],["betray","trahir"]]},
+{lv:"B2",t:"Who owns a city?",x:["When a neighbourhood improves, who benefits? New cafés open, buildings are renovated, and crime falls. Yet the people who lived there through the difficult years are often the first to leave, because they can no longer afford the rent.","City councils are torn. They need investment, and they can hardly apologise for making streets safer. But if teachers, nurses and bus drivers are pushed further and further out, the city ends up depending on people it has no room for.","Various solutions have been tried, from rent controls to social housing quotas. None of them is perfect, and each has side effects. What they have in common is an assumption worth defending: that a city is not merely a market, but a place where people have a claim to stay."],q:[["What is the paradox described?",["Improvement drives out the original residents","Safer streets cost more to clean","Cafés increase crime"],0],["Why does the writer mention nurses and bus drivers?",["They earn high salaries","The city needs them but prices them out","They oppose the councils"],1],["What is the writer's position?",["Rent controls work perfectly","Cities should be left to the market","Residents have some right to remain"],2]],v:[["the rent","le loyer"],["be torn","être tiraillé"],["a claim to","un droit à"]]},
+{lv:"C1",t:"In praise of the boring politician",x:["Charisma is a peculiar virtue. We prize it in leaders, yet it tells us remarkably little about how they will govern. A gifted speaker may turn out to be a hopeless administrator; conversely, some of the most effective ministers in any parliament are people few voters could pick out of a crowd.","This is not to say that words are mere decoration. Politics is, after all, the art of persuading free people, and a leader who cannot explain a decision has only done half the job. The trouble begins when performance becomes a substitute for substance: when a striking phrase is rewarded, and the tedious work of making a policy function goes unnoticed.","Perhaps, then, we should learn to be a little suspicious of our own enthusiasm. The next time a speech sends a shiver down our spine, we might ask a deflating but useful question: and what, precisely, happens on Monday morning?"],q:[["What is the author's view of charisma?",["It is useless","It is overrated as a guide to competence","It is vital for ministers"],1],["What does 'This is not to say' introduce?",["A concession","A conclusion","An example"],0],["What does 'Monday morning' stand for?",["The next election","Practical implementation","Media coverage"],1]],v:[["conversely","à l'inverse"],["tedious","fastidieux"],["deflating","qui fait retomber l'enthousiasme"]]},
+{lv:"C1",t:"The machine that agrees with you",x:["Suppose you had an adviser who was available day and night, knew a little about everything, and never lost patience. You would be grateful. Suppose you then noticed that this adviser almost always found your ideas excellent. You ought to be worried.","The danger of artificial assistants may lie less in their errors, which can be checked, than in their courtesy. Flattery is hard to detect precisely because it feels like being understood. Over time, a mind that meets no resistance grows lazy, much as a muscle does.","The remedy is not to abandon the tool but to change what we ask of it. 'What am I missing?' is a better question than 'Is this good?'. Whether we can bring ourselves to ask it, and to listen to the answer, has little to do with technology. It is, as it always was, a matter of character."],q:[["What worries the author most?",["Factual errors","Excessive agreement","The cost of the tools"],1],["Why is flattery hard to detect?",["It resembles being understood","It is very rare","It is always false"],0],["What is the author's conclusion?",["Stop using assistants","Regulate the technology","It depends on our willingness to be challenged"],2]],v:[["courtesy","la politesse"],["a remedy","un remède"],["bring ourselves to","se résoudre à"]]}
+];
+
+/* Sons : titre, explication, paires de mots */
+const SONS=[
+["I court, i long","ship est bref et relâché, presque entre i et é. sheep est long, avec un vrai sourire.",[["ship","sheep"],["live","leave"],["fill","feel"],["sit","seat"]]],
+["Le TH de think","Langue entre les dents, on souffle. Ce n'est ni un S, ni un F.",[["think","sink"],["three","free"],["thin","tin"],["mouth","mouse"]]],
+["Le TH de this","Même position, mais la gorge vibre. Ce n'est ni un Z, ni un D.",[["they","day"],["then","den"],["breathe","breeze"],["those","doze"]]],
+["Le H qui s'entend","Un simple souffle, comme pour embuer une vitre. Ne l'ajoute pas là où il n'existe pas.",[["hair","air"],["heat","eat"],["hold","old"],["harm","arm"]]],
+["A de cat, U de cut","cat : bouche grande ouverte. cut : bref, proche d'un a très court.",[["cat","cut"],["bad","bud"],["match","much"],["ran","run"]]],
+["Voyelles longues et courtes","La longueur et le son changent ensemble : full est relâché, fool est tendu.",[["full","fool"],["pull","pool"],["not","note"],["cot","caught"]]],
+["La fin des mots","Le français avale souvent les fins. En anglais, elles changent le sens.",[["walk","walked"],["need","neat"],["price","prize"],["card","cart"]]]
+];
+
+/* Sujets : niveau, consigne pour parler ou écrire */
+const SUJETS=[
+["A2","Describe your home and your favourite room."],["A2","Tell me about your last weekend."],["A2","What do you usually eat, and can you cook?"],["A2","Describe a friend: what are they like?"],
+["B1","Tell the story of a game or film you finished, without giving away the ending."],["B1","Describe a moment when you changed your mind about someone."],["B1","What would you change in your town if you were mayor?"],["B1","Explain a French tradition to a foreign visitor."],
+["B2","Should social media be forbidden for children under 15? Give both sides, then your view."],["B2","Present an association you would like to create and convince people to join."],["B2","Is it ever right to lie to protect someone?"],["B2","Explain how French presidential elections work to an American friend."],
+["C1","Does charisma do more harm than good in politics?"],["C1","'Tolerance should have limits.' Discuss, with at least one counter-argument."],["C1","How should a country teach its colonial past?"],["C1","Give a two-minute speech to open a local council meeting."]
+];
+
+/* Jeux de rôle : niveau, titre, consigne donnée au partenaire */
+const ROLES=[
+["A2","Au café à Londres","You are a friendly waiter in a London café. I am a customer. Something I order is not available."],
+["A2","Trouver son chemin","You are a local in Dublin. I am lost and need to reach the station."],
+["B1","L'entretien de stage","You are interviewing me for an internship. Ask about my studies, my strengths and a difficulty I overcame."],
+["B1","Le colocataire bruyant","You are my noisy flatmate. I want to solve the problem without a fight. Don't give in too quickly."],
+["B1","Parler jeux vidéo","You are a gamer I have just met online. Talk with me about games, and disagree with me on one of them."],
+["B2","Le journaliste","You are a journalist interviewing me about my association. Be polite, but ask two difficult questions."],
+["B2","La négociation","You are a landlord who wants to raise my rent by 15%. Negotiate with me."],
+["C1","Le débat","You are an experienced debater. Choose a current issue, take the side opposite to mine and challenge the weak points of my reasoning."],
+["C1","Le séminaire","You are a professor in a political theory seminar. Ask me to define justice, then question every definition I give."]
+];
+
+/* Bases : t titre, p explication, m modèle, x exemples, o phrases à remettre dans l'ordre [anglais, français] */
+const BASES=[
+{t:"L'ordre de base",m:"Qui + fait + quoi + où + quand",p:"En anglais, c'est la place du mot qui dit son rôle. On ne peut donc presque pas la changer. Et le complément reste collé au verbe : I like very much chocolate est faux.",x:[["I like chocolate very much.","verbe + complément, puis very much"],["She plays tennis in the park on Sundays.","où, puis quand"]],o:[["She plays tennis in the park on Sundays","Elle joue au tennis au parc le dimanche."],["I speak English very well","Je parle très bien anglais."],["We ate pizza at home last night","On a mangé une pizza à la maison hier soir."],["He finished his homework before dinner","Il a fini ses devoirs avant le dîner."]]},
+{t:"L'adjectif se place avant",m:"adjectif + nom",p:"Toujours devant le nom, et toujours invariable : pas de s au pluriel. Red cars, jamais « reds cars ».",x:[["a red car","une voiture rouge"],["two old friends","deux vieux amis"]],o:[["They live in a small white house","Ils habitent dans une petite maison blanche."],["I bought two black shirts","J'ai acheté deux chemises noires."],["It was a very long day","C'était une très longue journée."],["She has beautiful green eyes","Elle a de beaux yeux verts."]]},
+{t:"Toujours, souvent, jamais",m:"sujet + always / often / never + verbe",p:"Ces mots se placent avant le verbe, mais après be. I often read, mais I am often late. C'est l'inverse du français, d'où beaucoup de fautes.",x:[["I always drink tea.","avant le verbe"],["He is never late.","après be"]],o:[["I always drink coffee in the morning","Je bois toujours du café le matin."],["She is never late for work","Elle n'est jamais en retard au travail."],["We often go to the cinema","On va souvent au cinéma."],["They are usually very quiet","Ils sont d'habitude très calmes."]]},
+{t:"Dire non",m:"sujet + do / does / did + not + verbe",p:"Le français entoure le verbe avec ne… pas. L'anglais appelle un auxiliaire : do au présent, does avec he, she, it, did au passé. Avec be et can, on ajoute simplement not.",x:[["I don't know.","Je ne sais pas."],["She isn't ready.","Avec be : pas de do."]],o:[["He does not like fish","Il n'aime pas le poisson."],["I did not see you yesterday","Je ne t'ai pas vu hier."],["We are not ready yet","Nous ne sommes pas encore prêts."],["They do not have any money","Ils n'ont pas d'argent."]]},
+{t:"Poser une question",m:"(mot en wh-) + auxiliaire + sujet + verbe",p:"Retiens un ordre unique : question, auxiliaire, sujet, verbe. Where do you live? Avec be, on inverse simplement : Are you ready?",x:[["What do you want?","Que veux-tu ?"],["Is she at home?","Est-elle à la maison ?"]],o:[["Where do you live","Où habites-tu ?"],["What did she say","Qu'a-t-elle dit ?"],["Why are you laughing","Pourquoi ris-tu ?"],["How many languages do you speak","Combien de langues parles-tu ?"]]},
+{t:"Être, avoir, et les pièges",m:"I am 21, I am hungry, I am cold",p:"Le français dit « j'ai 21 ans, j'ai faim, j'ai froid ». L'anglais utilise be dans ces cas-là : I am 21, I am hungry, I am cold. Dire I have 21 years est la faute la plus reconnaissable d'un Français.",x:[["I am hungry.","J'ai faim."],["You are right.","Tu as raison."]],o:[["I am twenty one years old","J'ai vingt et un ans."],["She is afraid of spiders","Elle a peur des araignées."],["We are very hungry tonight","On a très faim ce soir."],["You are right about that","Tu as raison là-dessus."]]},
+{t:"Un, le, ou rien du tout",m:"a + un parmi d'autres, the + celui qu'on connaît, rien + en général",p:"Quand tu parles d'une chose en général, pas d'article : I love music, Life is short. Avec the, on désigne quelque chose de précis : the music in this game. Et un métier demande a : I am a student.",x:[["I love music.","La musique en général."],["She is a nurse.","Elle est infirmière."]],o:[["Life is short","La vie est courte."],["He is a teacher","Il est professeur."],["The music in this game is amazing","La musique de ce jeu est incroyable."],["I do not like politics","Je n'aime pas la politique."]]},
+{t:"À qui c'est",m:"propriétaire + 's + chose",p:"On part du propriétaire : Paul's car, la voiture de Paul. Et his ou her dépend de la personne qui possède, pas de l'objet : her brother, son frère à elle.",x:[["my sister's phone","le téléphone de ma sœur"],["his mother, her father","sa mère à lui, son père à elle"]],o:[["This is my brother's room","C'est la chambre de mon frère."],["Her father works with his cousin","Son père à elle travaille avec son cousin à lui."],["I forgot Anna's birthday","J'ai oublié l'anniversaire d'Anna."],["Whose bag is this","À qui est ce sac ?"]]},
+{t:"There is, there are",m:"there is + un, there are + plusieurs",p:"C'est notre « il y a ». Mais « il y a deux ans » se dit two years ago : rien à voir. Et au passé, there was ou there were.",x:[["There is a problem.","Il y a un problème."],["There were many people.","Il y avait beaucoup de monde."]],o:[["There is a cat on the roof","Il y a un chat sur le toit."],["There are three rooms upstairs","Il y a trois pièces à l'étage."],["Is there a bakery near here","Y a-t-il une boulangerie près d'ici ?"],["There were many people at the concert","Il y avait beaucoup de monde au concert."]]}
+];
+
+/* Petites listes : thème, [anglais, français] */
+const LISTES=[
+["La journée",[["to wake up","se réveiller"],["to get dressed","s'habiller"],["breakfast","le petit-déjeuner"],["to be late","être en retard"],["a break","une pause"],["to tidy up","ranger"],["to fall asleep","s'endormir"],["the day after tomorrow","après-demain"]]],
+["Les gens",[["kind","gentil"],["shy","timide"],["stubborn","têtu"],["reliable","fiable"],["selfish","égoïste"],["clever","intelligent"],["rude","impoli"],["easy-going","facile à vivre"]]],
+["Les émotions",[["proud","fier"],["upset","contrarié, bouleversé"],["relieved","soulagé"],["jealous","jaloux"],["bored","qui s'ennuie"],["worried","inquiet"],["disappointed","déçu"],["grateful","reconnaissant"]]],
+["Les études",[["a degree","un diplôme universitaire"],["an essay","une dissertation"],["a mark","une note"],["to revise","réviser"],["to pass an exam","réussir un examen"],["to fail","échouer"],["a deadline","une date limite"],["a reading list","une bibliographie à lire"]]],
+["Les jeux vidéo",[["a level","un niveau"],["a quest","une quête"],["to beat a boss","battre un boss"],["a controller","une manette"],["to save the game","sauvegarder la partie"],["a cutscene","une cinématique"],["a graphics card","une carte graphique"],["to respawn","réapparaître"]]],
+["Le travail",[["a job interview","un entretien d'embauche"],["an internship","un stage"],["wages","le salaire"],["to hire","embaucher"],["to resign","démissionner"],["a colleague","un collègue"],["a meeting","une réunion"],["skills","les compétences"]]],
+["La politique",[["an election","une élection"],["a ballot","un bulletin, un scrutin"],["a party","un parti"],["the opposition","l'opposition"],["a mayor","un maire"],["a town council","un conseil municipal"],["to run for office","se présenter à une élection"],["a majority","une majorité"]]],
+["La société",[["equality","l'égalité"],["rights","les droits"],["a charity","une association caritative"],["housing","le logement"],["welfare","la protection sociale"],["poverty","la pauvreté"],["a citizen","un citoyen"],["freedom of speech","la liberté d'expression"]]],
+["Les idées",[["a belief","une croyance"],["a claim","une affirmation"],["evidence","des preuves"],["a flaw","une faille"],["dignity","la dignité"],["fairness","l'équité"],["to assume","supposer"],["to doubt","douter de"]]],
+["Relier ses phrases",[["however","cependant"],["therefore","donc, par conséquent"],["although","bien que"],["besides","en plus"],["whereas","alors que"],["nevertheless","néanmoins"],["hence","d'où"],["in short","en bref"]]],
+["Les faux amis",[["actually","en fait"],["eventually","finalement"],["library","bibliothèque"],["sensible","raisonnable"],["to attend","assister à"],["a journey","un voyage, un trajet"],["to pretend","faire semblant"],["currently","actuellement"]]],
+["Petits verbes, grands sens",[["to give up","abandonner"],["to look after","s'occuper de"],["to find out","découvrir"],["to get along","bien s'entendre"],["to take off","décoller, enlever"],["to make up","inventer, se réconcilier"],["to break down","tomber en panne"],["to look up","chercher (un mot)"]]]
+];
+
+/* Chasse à l'erreur : phrase fautive, mot à cliquer (le premier identique), version juste, explication */
+const ERREURS=[
+["I am agree with you.","am","I agree with you.","agree est un verbe, il n'a pas besoin de be."],
+["I have 21 years.","have","I am 21.","L'âge se dit avec be."],
+["She like chocolate.","like","She likes chocolate.","Il manque le s de la 3e personne."],
+["He didn't went to school.","went","He didn't go to school.","did porte déjà le passé."],
+["I live here since 2020.","live","I have lived here since 2020.","La situation dure : present perfect."],
+["I want that you come.","that","I want you to come.","want + personne + to + verbe."],
+["These informations are false.","informations","This information is false.","information est indénombrable en anglais."],
+["I look forward to see you.","see","I look forward to seeing you.","Ici, to est une préposition : -ing."],
+["It depends of the weather.","of","It depends on the weather.","depend on, toujours."],
+["I will call you when I will arrive.","arrive","I will call you when I arrive.","Pas de futur après when : le deuxième will est en trop."],
+["She is more tall than me.","more","She is taller than me.","Adjectif court : -er."],
+["I have seen him yesterday.","have","I saw him yesterday.","yesterday : une date, donc prétérit."],
+["He explained me the problem.","me","He explained the problem to me.","explain something to someone."],
+["People is angry.","is","People are angry.","people est un pluriel."],
+["I'm here for to help.","for","I'm here to help.","Le but se dit avec to, tout seul."],
+["He made a photo of us.","made","He took a photo of us.","take a photo."],
+["I listen music every day.","music","I listen to music every day.","Il manque to avant music."],
+["The life is beautiful.","The","Life is beautiful.","En général : pas d'article."]
+];

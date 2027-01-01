@@ -41,6 +41,7 @@ a.tile:hover{transform:translateY(-2px);border-color:var(--col)}
 .note{position:relative;margin:20px 0 0;background:var(--soft);border-radius:10px;padding:12px 14px;color:var(--muted);font-size:.92rem}
 .btn{display:inline-block;margin-top:14px;font:inherit;font-weight:600;font-size:.92rem;border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:8px;padding:9px 14px;min-height:42px;text-decoration:none}
 .btn:hover{border-color:var(--accent);color:var(--accent)}
+.grid>.tile:last-child:nth-child(even){grid-column:1/-1}
 @media (max-width:640px){.grid{grid-template-columns:1fr}.canvas{padding:18px}}
 </style>
 </head>
@@ -60,7 +61,7 @@ var COURS=[
  {t:'Philosophie politique',d:'La justice : vengeance, loi, démocratie, espace social.',n:31,href:'philo.html',c:3},
  {t:'Politique et démographie',d:'Cartes à venir. La fiche et la carte mentale sont déjà prêtes.',soon:1,links:[['Fiche','fiche-demographie.html'],['Carte mentale','carte-mentale-demographie.html']],c:4},
  {t:'Politique et mémoire',d:'À venir.',soon:1,c:5},
- {t:'Anglais',d:'Vocabulaire et traduction : à venir.',soon:1,c:6},
+ {t:'Anglais',d:'Une séance prête chaque jour, du niveau actuel jusqu\u2019au C1.',href:'anglais.html',c:6,meta:'Ouvrir le parcours'},
  {t:'Allemand',d:'À venir.',soon:1,c:1}
 ];
 var CULTURE=[
@@ -83,6 +84,7 @@ var HOME=[
  {id:'mentales',t:'Cartes mentales',d:'Voir un chapitre en un coup d\u2019œil.',c:3,meta:MENTALES.length+' carte'},
  {id:'fiches',t:'Fiches de synthèse',d:'L\u2019essentiel d\u2019une matière sur une page.',c:4,meta:FICHES.length+' fiche'},
  {t:'Droit',d:'Comprendre les règles, trouver l\u2019article, résoudre des cas pratiques.',href:'droit.html',c:6,meta:'8 matières pour commencer'},
+ {t:'Anglais',d:'Parler, écouter, jouer, écrire : une séance prête chaque jour, objectif C1.',href:'anglais.html',c:2,meta:'Ouvrir le parcours'},
  {t:'Géographie',d:'Replace pays, capitales, mers et détroits sur la carte.',href:'geographie.html',c:5,meta:'Ouvrir le jeu'}
 ];
 var VIEWS={
