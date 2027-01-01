@@ -141,6 +141,36 @@ C1|I *stand corrected*.|Au temps pour moi.|Pour reconnaître une erreur avec él
 C1|He *has a point*, albeit a minor one.|Il n'a pas tort, même si c'est un détail.|albeit : bien que, soutenu.
 C1|The findings *lend weight to* her theory.|Les résultats donnent du poids à sa théorie.|lend weight to.
 C1|*Seldom have* I heard such a powerful speech.|J'ai rarement entendu un discours aussi fort.|Inversion après seldom.
+B2|The results *fell short of* expectations.|Les résultats n'ont pas été à la hauteur des attentes.|fall short of : ne pas atteindre.
+B2|He *took* full *responsibility for* the failure.|Il a pleinement assumé la responsabilité de l'échec.|take responsibility for.
+B2|The issue is *far from* settled.|La question est loin d'être réglée.|far from + adjectif ou -ing.
+B2|*As long as* you're honest, I won't be angry.|Tant que tu es honnête, je ne me fâcherai pas.|as long as : tant que, à condition que.
+B2|They *came to terms with* the defeat.|Ils ont fini par accepter la défaite.|come to terms with : accepter, faire son deuil de.
+B2|She *made up her mind* to leave.|Elle s'est décidée à partir.|make up one's mind : se décider.
+B2|The costs *outweigh* the benefits.|Les coûts l'emportent sur les bénéfices.|outweigh : peser plus lourd que.
+B2|We should *look into* other options.|Nous devrions étudier d'autres options.|look into : examiner, se pencher sur.
+B2|He *has every right to* be upset.|Il a tout à fait le droit d'être contrarié.|have every right to.
+B2|The law *came into force* in January.|La loi est entrée en vigueur en janvier.|come into force.
+B2|Public opinion has *shifted* dramatically.|L'opinion publique a radicalement changé.|shift : se déplacer, évoluer.
+B2|*Given* the circumstances, he did well.|Compte tenu des circonstances, il s'en est bien sorti.|given + nom : étant donné.
+B2|The mayor *came under fire* for his remarks.|Le maire a été vivement critiqué pour ses propos.|come under fire : essuyer des critiques.
+B2|I *can't put my finger on* what's wrong.|Je n'arrive pas à dire précisément ce qui cloche.|put one's finger on : mettre le doigt sur.
+B2|The two sides found *common ground*.|Les deux camps ont trouvé un terrain d'entente.|common ground.
+C1|*On no account* should you sign this.|Vous ne devez signer cela sous aucun prétexte.|Inversion après on no account.
+C1|The decision *sets a dangerous precedent*.|Cette décision crée un dangereux précédent.|set a precedent.
+C1|His theory *rests on* a false assumption.|Sa théorie repose sur une hypothèse fausse.|rest on : reposer sur.
+C1|The proposal *met with* fierce resistance.|La proposition s'est heurtée à une vive résistance.|meet with : rencontrer, susciter.
+C1|We must not *lose sight of* the real issue.|Il ne faut pas perdre de vue la vraie question.|lose sight of.
+C1|The minister *stopped short of* apologising.|Le ministre n'est pas allé jusqu'à s'excuser.|stop short of + -ing.
+C1|This is *not so much* a crisis *as* a turning point.|C'est moins une crise qu'un tournant.|not so much A as B.
+C1|The evidence is *inconclusive at best*.|Les preuves sont, au mieux, peu concluantes.|at best : au mieux.
+C1|*Regardless of* the outcome, she has earned respect.|Quel que soit le résultat, elle a gagné le respect.|regardless of + nom.
+C1|The scandal *took its toll on* his health.|Le scandale a pesé sur sa santé.|take its toll on : laisser des traces.
+C1|He *has a tendency to* oversimplify.|Il a tendance à trop simplifier.|oversimplify : simplifier à l'excès.
+C1|The text *lends itself to* several readings.|Le texte se prête à plusieurs lectures.|lend itself to.
+C1|They *drew on* decades of research.|Ils se sont appuyés sur des décennies de recherche.|draw on : puiser dans.
+C1|*Such was* the anger *that* the vote was postponed.|La colère était telle que le vote a été reporté.|such was … that : soutenu.
+C1|The reform is *long overdue*.|Cette réforme aurait dû être faite depuis longtemps.|long overdue.
 `.trim().split("\n").map((l,i)=>{const p=l.split("|");return{id:i,lv:p[0],raw:p[1],en:p[1].replace(/\*/g,""),fr:p[2],n:p[3]}});
 
 /* Test de placement : niveau, question, choix, bon choix */
@@ -261,7 +291,11 @@ const LISTES=[
 ["Les idées",[["a belief","une croyance"],["a claim","une affirmation"],["evidence","des preuves"],["a flaw","une faille"],["dignity","la dignité"],["fairness","l'équité"],["to assume","supposer"],["to doubt","douter de"]]],
 ["Relier ses phrases",[["however","cependant"],["therefore","donc, par conséquent"],["although","bien que"],["besides","en plus"],["whereas","alors que"],["nevertheless","néanmoins"],["hence","d'où"],["in short","en bref"]]],
 ["Les faux amis",[["actually","en fait"],["eventually","finalement"],["library","bibliothèque"],["sensible","raisonnable"],["to attend","assister à"],["a journey","un voyage, un trajet"],["to pretend","faire semblant"],["currently","actuellement"]]],
-["Petits verbes, grands sens",[["to give up","abandonner"],["to look after","s'occuper de"],["to find out","découvrir"],["to get along","bien s'entendre"],["to take off","décoller, enlever"],["to make up","inventer, se réconcilier"],["to break down","tomber en panne"],["to look up","chercher (un mot)"]]]
+["Petits verbes, grands sens",[["to give up","abandonner"],["to look after","s'occuper de"],["to find out","découvrir"],["to get along","bien s'entendre"],["to take off","décoller, enlever"],["to make up","inventer, se réconcilier"],["to break down","tomber en panne"],["to look up","chercher (un mot)"]]],
+["Menus et interface de jeu",[["settings","les réglages"],["inventory","l'inventaire"],["to equip","équiper"],["to unlock","débloquer"],["difficulty","la difficulté"],["a checkpoint","un point de passage"],["a skill tree","un arbre de compétences"],["a side quest","une quête annexe"]]],
+["Entendu en plein combat",[["watch out","attention"],["behind you","derrière toi"],["take cover","mets-toi à couvert"],["hold on","attends, tiens bon"],["cover me","couvre-moi"],["fall back","repliez-vous"],["I'm hit","je suis touché"],["stay close","reste près de moi"]]],
+["Séries policières et thrillers",[["a suspect","un suspect"],["a witness","un témoin"],["a clue","un indice"],["to arrest","arrêter quelqu'un"],["guilty","coupable"],["a lawyer","un avocat"],["an alibi","un alibi"],["to confess","avouer"]]],
+["Ce qu'on dit tout le temps en série",[["what's going on","que se passe-t-il"],["I mean it","je suis sérieux"],["leave me alone","laisse-moi tranquille"],["it's none of your business","ça ne te regarde pas"],["calm down","calme-toi"],["get out","sors d'ici"],["no way","pas question, pas possible"],["I've got your back","je te couvre, je te soutiens"]]]
 ];
 
 /* Chasse à l'erreur : phrase fautive, mot à cliquer (le premier identique), version juste, explication */
@@ -284,4 +318,138 @@ const ERREURS=[
 ["He made a photo of us.","made","He took a photo of us.","take a photo."],
 ["I listen music every day.","music","I listen to music every day.","Il manque to avant music."],
 ["The life is beautiful.","The","Life is beautiful.","En général : pas d'article."]
+];
+
+/* ---- Entraînement de type examen ---- */
+/* Former le mot : phrase, mot de départ, réponse, explication */
+const FORMES=[
+["Her ___ to listen makes her a good mayor.","WILLING","willingness","Après her, il faut un nom : -ness."],
+["It is ___ to expect results in one week.","REAL","unrealistic","Le sens est négatif : un- + realistic."],
+["The ___ of the bridge took three years.","CONSTRUCT","construction","the … of : un nom."],
+["He spoke so ___ that everyone was convinced.","PERSUADE","persuasively","Il qualifie spoke : un adverbe en -ly."],
+["There is a growing ___ between rich and poor.","EQUAL","inequality","Un nom, et un sens négatif : in- + -ity."],
+["The minister gave an ___ answer.","SATISFY","unsatisfactory/unsatisfying/satisfactory/satisfying","Devant answer, un adjectif. Dans ce contexte, plutôt négatif."],
+["Scientists made a remarkable ___.","DISCOVER","discovery","Un nom en -y."],
+["The instructions were ___, so nobody understood.","CLEAR","unclear","La suite impose un sens négatif."],
+["Her ___ with the police helped solve the case.","OPERATE","cooperation","co- + operation : agir ensemble."],
+["The figures are ___ high this year.","EXCEPTION","exceptionally","Devant un adjectif : un adverbe."],
+["He was accused of ___.","HONEST","dishonesty","Un nom négatif : dis- + -y."],
+["We need to ___ the process.","SIMPLE","simplify","Un verbe : -ify."],
+["The film received ___ praise.","CRITIC","critical","critical praise, comme critical acclaim : les éloges de la critique."],
+["Their ___ to the plan surprised us.","OPPOSE","opposition","opposition to."],
+["It was a ___ mistake, and it ruined him.","DISASTER","disastrous","Attention à l'orthographe : le e disparaît."],
+["Nobody questioned the ___ of his argument.","VALID","validity","valid donne validity."],
+["The ___ of the population agrees.","MAJOR","majority","the majority of."],
+["She was ___ by the criticism.","AFFECT","unaffected/affected","affected ou unaffected, selon le sens voulu."],
+["The new rules will ___ small companies.","DANGER","endanger","Un verbe : en- + danger."],
+["He showed great ___ in difficult times.","STRONG","strength","strong donne strength."]
+];
+/* Transformer : phrase, mot imposé (invariable), début, fin, réponses sans début ni fin, explication */
+const TRANSFO=[
+["I regret not studying more.","WISH","I","more.","wish i had studied/wish that i had studied","wish + had + participe pour un regret passé."],
+["It's possible that she forgot.","MIGHT","She","forgotten.","might have","might have + participe."],
+["People say he is very rich.","SAID","He","very rich.","is said to be","Passif impersonnel : is said to."],
+["I haven't seen him for years.","SINCE","It's","saw him.","been years since i last/years since i last/been years since i","It's been years since + prétérit."],
+["Someone repaired our roof last week.","HAD","We","last week.","had our roof repaired","Faire faire : have + objet + participe."],
+["He didn't arrive until midnight.","ONLY","It was","that he arrived.","only at midnight","It was only … that : mise en relief."],
+["I would prefer you not to smoke here.","RATHER","I'd","smoke here.","rather you did not","would rather + sujet + prétérit."],
+["Although it was raining, we went out.","DESPITE","We went out","rain.","despite the","despite + nom."],
+["I'm sure she didn't steal it.","CANNOT","She","it.","cannot have stolen/can not have stolen","Impossible dans le passé : cannot have."],
+["If you don't hurry, you'll miss the train.","UNLESS","You'll miss the train","hurry.","unless you","unless : à moins que, sans négation."],
+["The film was so boring that I left.","SUCH","It was","that I left.","such a boring film","such a + adjectif + nom."],
+["I have never read a better book.","BEST","It is","I have ever read.","the best book/the best book that","superlatif + ever."],
+["He started working here ten years ago.","BEEN","He","ten years.","has been working here for/has been here for","Present perfect en -ing + for."],
+["You should apologise to her.","OUGHT","You","to her.","ought to apologise/ought to apologize","ought to = should."],
+["As soon as I sat down, the phone rang.","SOONER","No","the phone rang.","sooner had i sat down than","no sooner + had + sujet … than."],
+["They postponed the vote because of the strike.","OFF","They","because of the strike.","put the vote off/put off the vote","put off : reporter."]
+];
+/* Textes à trous : un seul mot par trou, {réponses} dans le texte */
+const TROUS=[
+{t:"Learning to disagree",x:"Most of us would rather avoid an argument {than/then} start one. Yet a society {in} which nobody disagrees is not peaceful; it is simply silent. The problem is not disagreement {itself}, but the way we go {about} it. {If/When/Whenever} we assume that the other person is stupid, we stop listening. If, {on} the other hand, we try to explain their view better {than} they could, something changes. We may still be right, but at {least} we now know why."},
+{t:"The return of paper",x:"For years, experts predicted that printed books would disappear. They could not {have} been more wrong. {Despite/Notwithstanding} the success of screens, paper has held {its} ground. Many readers say they remember more {when/if/whenever} they turn real pages, and some find long texts on a computer tiring. This is not {to} say that screens are useless. It depends {on/upon} what you are reading and {why/where/how/when}. A novel and a train timetable do not ask for the same kind {of} attention."},
+{t:"Small councils, big decisions",x:"National politics gets most of the attention, but it is often local councils {that/which} shape our daily lives. They decide {where/when/whether/how} a school is built, how a street is lit and {who/what} gets help first. Few people attend their meetings, {even} though these are usually open {to} the public. As {a} result, a handful of residents can have a great {deal} of influence. Should more citizens take part, decisions might take longer, but they would probably be easier to live {with}."}
+];
+/* Associations : phrase, choix, bon choix, explication */
+const COLLOC=[
+["to ___ a decision",["make","do","give"],0,"On fabrique une décision : make."],
+["to ___ research",["make","do","have"],1,"do research, sans s à research."],
+["a ___ majority",["narrow","thin","little"],0,"a narrow majority : une courte majorité."],
+["to ___ attention to",["make","give","pay"],2,"pay attention : en anglais, l'attention se paie."],
+["___ criticism",["fierce","angry","strong-minded"],0,"fierce criticism : de vives critiques."],
+["to ___ a conclusion",["make","draw","do"],1,"draw a conclusion, comme on tire un trait."],
+["___ evidence",["compelling","obliging","pushing"],0,"compelling evidence : des preuves convaincantes."],
+["to ___ a risk",["make","take","do"],1,"take ou run a risk."],
+["a ___ difference",["subtle","thin","slim"],0,"a subtle difference."],
+["to ___ a promise",["hold","respect","keep"],2,"keep a promise, break a promise."],
+["___ aware of",["greatly","highly","acutely"],2,"acutely aware : intensément conscient."],
+["to ___ an example",["set","do","put"],0,"set an example : montrer l'exemple."],
+["to ___ doubt on",["throw","cast","send"],1,"cast doubt on : jeter le doute sur."],
+["___ unlikely",["highly","strongly","deeply"],0,"highly likely, highly unlikely."],
+["___ concerned",["highly","heavily","deeply"],2,"deeply concerned : profondément préoccupé."],
+["to ___ progress",["do","make","take"],1,"make progress, toujours au singulier."],
+["to ___ a compromise",["reach","arrive","touch"],0,"reach a compromise, an agreement."],
+["a ___ argument",["firm","valid","right"],1,"a valid argument : un argument recevable."]
+];
+/* Jalons : ce que tu dois réussir pour de vrai. Formulations personnelles, inspirées de l'esprit du CECRL. */
+const JALONS={
+A2:["Raconter mon week-end pendant une minute, au passé, sans préparation","Comprendre l'essentiel d'une histoire lente de trois minutes","Poser cinq questions à quelqu'un sans chercher mes mots","Écrire un message de 50 mots qu'un Anglais comprend du premier coup"],
+B1:["Tenir dix minutes de conversation, même avec des erreurs","Suivre une vidéo claire sur un sujet que je connais, avec sous-titres anglais","Raconter l'intrigue d'un film ou d'un jeu en deux minutes","Écrire 100 mots pour donner mon avis, avec deux raisons"],
+B2:["Défendre une opinion face à quelqu'un qui n'est pas d'accord","Regarder un épisode de série en anglais sans sous-titres français","Lire un article de presse et en résumer l'argument à voix haute","Écrire 180 mots bien construits, avec une objection et ma réponse"],
+C1:["Débattre quinze minutes d'un sujet abstrait sans revenir au français","Suivre une conférence ou un débat politique sans sous-titres","Repérer l'ironie ou le sous-entendu dans un texte","Écrire 250 mots nuancés, avec moins de cinq vraies fautes","Réussir un examen blanc complet de niveau C1"]
+};
+/* Programme de la semaine : minutes par activité */
+const SEMAINE={
+A2:[["seance","Séances du site",100],["ecoute","Écouter ou regarder",120],["lecture","Lire",40],["parler","Parler avec quelqu'un",60],["ecrit","Écrire",30]],
+B1:[["seance","Séances du site",100],["ecoute","Écouter ou regarder",160],["lecture","Lire",60],["parler","Parler avec quelqu'un",70],["ecrit","Écrire",30]],
+B2:[["seance","Séances du site",100],["ecoute","Écouter ou regarder",160],["lecture","Lire",80],["parler","Parler avec quelqu'un",80],["ecrit","Écrire",50]],
+C1:[["seance","Séances et examen",120],["ecoute","Écouter ou regarder",140],["lecture","Lire",90],["parler","Parler avec quelqu'un",80],["ecrit","Écrire",60]]
+};
+
+/* Deviner un mot sans dictionnaire : phrase, mot, choix, bon choix, l'indice qui aidait */
+const DEVINE=[
+["The cave was so gloomy that we had to light a torch.","gloomy",["sombre","humide","immense"],0,"S'il faut allumer une torche, c'est qu'on n'y voit rien."],
+["He was starving: he ate three plates in five minutes.","starving",["en colère","affamé","malade"],1,"Trois assiettes en cinq minutes : la suite t'explique le mot."],
+["The bridge collapsed, and the truck fell into the river.","collapsed",["s'est effondré","a été peint","s'est ouvert"],0,"La conséquence, le camion qui tombe, donne le sens."],
+["Keep your voice down, or the guards will spot us.","spot",["aider","repérer","attendre"],1,"On parle bas pour ne pas être… repéré."],
+["She loathes him. She can't even be in the same room.","loathes",["adore","craint","déteste"],2,"La deuxième phrase explique la première."],
+["Unlike his talkative brother, Tom is rather quiet.","talkative",["bavard","grand","poli"],0,"Unlike annonce un contraire : le contraire de quiet."],
+["The soldier limped back to camp with a wounded leg.","limped",["a couru","a boité","a nagé"],1,"Avec une jambe blessée, comment marche-t-on ?"],
+["The blade was blunt, so it couldn't even cut bread.","blunt",["tranchante","émoussée","neuve"],1,"so : la conséquence. Elle ne coupe pas."],
+["He tried to lure the monster out with a piece of meat.","lure",["attirer","tuer","soigner"],0,"À quoi sert un morceau de viande, ici ?"],
+["Despite the scorching heat, nobody had any water left.","scorching",["légère","agréable","brûlante"],2,"Le manque d'eau rend la chaleur dramatique."],
+["I was so exhausted that I dozed off during the film.","dozed off",["ai pleuré","me suis assoupi","suis parti"],1,"Épuisé, pendant un film : que se passe-t-il ?"],
+["The old king had no heir, so his cousins fought over the throne.","heir",["ami","héritier","ennemi"],1,"Sans lui, la famille se bat pour le trône."],
+["Don't bother knocking, the door is never locked.","bother",["prendre la peine de","avoir peur de","oublier de"],0,"La porte est ouverte : frapper est inutile."],
+["His speech was so dull that half the audience left.","dull",["ennuyeux","court","drôle"],0,"La moitié du public s'en va : ce n'est pas un compliment."]
+];
+/* L'anglais tel qu'on le parle : forme entendue, forme complète, sens */
+const PARLE=[
+["I'm gonna go.","I am going to go.","Je vais y aller."],
+["Do you wanna come?","Do you want to come?","Tu veux venir ?"],
+["I gotta run.","I have got to run.","Il faut que je file."],
+["Gimme a second.","Give me a second.","Donne-moi une seconde."],
+["Lemme see.","Let me see.","Fais voir."],
+["I dunno.","I do not know.","J'sais pas."],
+["Whatcha doing?","What are you doing?","Tu fais quoi ?"],
+["It's kinda weird.","It is kind of weird.","C'est un peu bizarre."],
+["He ain't coming.","He is not coming.","Il ne vient pas. (familier)"],
+["You shoulda told me.","You should have told me.","Tu aurais dû me le dire."],
+["I coulda died!","I could have died!","J'aurais pu mourir !"],
+["Get outta here!","Get out of here!","Dégage ! Ou : sans blague !"],
+["C'mon, let's go!","Come on, let us go!","Allez, on y va !"],
+["What's up?","What is happening?","Quoi de neuf ?"],
+["You good?","Are you all right?","Ça va ?"],
+["Gotcha.","I have got you.","Compris. Ou : je t'ai eu."],
+["'Cause I said so.","Because I said so.","Parce que je l'ai dit."],
+["I'd've helped you.","I would have helped you.","Je t'aurais aidé."],
+["S'pose so.","I suppose so.","J'imagine que oui."],
+["Long time no see!","I have not seen you for a long time!","Ça fait un bail !"]
+];
+/* Ressources gratuites : nom, usage, niveaux, adresse */
+const RESSOURCES=[
+["6 Minute English (BBC)","Six minutes d'écoute avec transcription. Écoute une fois sans lire, une fois en lisant.","A2 B1 B2","https://www.bbc.co.uk/learningenglish"],
+["LearnEnglish, écoute (British Council)","Des écoutes classées de A1 à C1, avec exercices.","A2 B1 B2 C1","https://learnenglish.britishcouncil.org/free-resources/listening"],
+["LearnEnglish, test de niveau","Un deuxième avis, gratuit, sur ton niveau.","A2 B1 B2 C1","https://learnenglish.britishcouncil.org/test-your-english"],
+["Lecture C1 (British Council)","Des textes longs avec préparation et questions.","C1","https://learnenglish.britishcouncil.org/free-resources/reading/c1"],
+["Format et sujets du C1 Advanced (Cambridge)","Le vrai format de l'examen, avec des exemples de sujets.","B2 C1","https://www.cambridgeenglish.org/exams-and-tests/qualifications/advanced/format/"]
 ];
