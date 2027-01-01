@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Apprendre le droit</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap">
+<style>
+:root{--bg:#f3f5f8;--surface:#fff;--fg:#17202e;--muted:#5b6678;--line:#d9dee7;--soft:#eef1f6;--accent:#a61b3a;--accent-fg:#fff;--ok:#1f7a4d;--ok-bg:#e3f3ea;--bad:#b42318;--bad-bg:#fbe9e7;
+--c1:#b4232f;--c2:#1f6f8b;--c3:#6a4c93;--c4:#2f7d4f;--c5:#a8650f;--c6:#3b5bb5;
+--serif:'Newsreader',Georgia,serif;--sans:'Instrument Sans',system-ui,sans-serif;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#10151d;--surface:#18202b;--fg:#e8ecf2;--muted:#9aa5b6;--line:#2b3544;--soft:#202a37;--accent:#ff6b86;--accent-fg:#1a0a0f;--ok:#5fd19a;--ok-bg:#12301f;--bad:#ff8f84;--bad-bg:#3a1a17;
+--c1:#ff7b87;--c2:#5fc3e0;--c3:#b79ae0;--c4:#6fd49a;--c5:#e8b04a;--c6:#8aa5ff;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.6 var(--sans);padding:18px max(16px,env(safe-area-inset-right,0px)) 56px max(16px,env(safe-area-inset-left,0px))}
+main{max-width:820px;margin:0 auto}
+a{color:var(--accent)}
+.crumbs{display:flex;flex-wrap:wrap;gap:6px;font-size:.9rem;color:var(--muted);min-height:32px;align-items:center}
+.crumbs a{color:var(--muted);text-decoration:none}.crumbs a:hover{color:var(--accent)}
+h1{font:500 2rem/1.2 var(--serif);margin:8px 0 6px;text-wrap:balance}
+h2{font:500 1.45rem/1.25 var(--serif);margin:30px 0 10px;text-wrap:balance}
+h3{font:600 1.03rem/1.35 var(--sans);margin:0 0 4px}
+p{margin:0 0 12px;max-width:68ch}
+.lead,.small{color:var(--muted)}.small{font-size:.9rem}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+.tile{display:flex;flex-direction:column;gap:6px;background:var(--surface);border:1px solid var(--line);border-left:6px solid var(--col);border-radius:12px;padding:16px 18px;text-decoration:none;color:var(--fg)}
+.tile:hover{border-color:var(--col)}
+.tile b{font:500 1.25rem/1.25 var(--serif)}.tile span{color:var(--muted);font-size:.93rem;line-height:1.45}
+.tile i{font-style:normal;margin-top:auto;padding-top:6px;color:var(--col);font-weight:600;font-size:.86rem}
+.steps{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 4px}
+.steps a{padding:9px 14px;min-height:44px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--fg);text-decoration:none;font-size:.92rem;font-weight:600}
+.steps a[aria-current]{background:var(--accent);border-color:var(--accent);color:var(--accent-fg)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px;margin:0 0 16px}
+.card p:last-child{margin-bottom:0}
+.src{display:block;font-size:.87rem;margin-top:8px}
+.piege{background:var(--soft);border-radius:10px;padding:14px 16px;margin:0 0 16px}
+.facts{font:400 1.18rem/1.55 var(--serif);margin:0 0 12px}
+textarea,input[type=text]{width:100%;font:inherit;padding:12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg)}
+textarea{min-height:96px;resize:vertical}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.btn{font:600 .95rem/1.3 var(--sans);border-radius:8px;padding:11px 16px;min-height:44px;cursor:pointer;border:1px solid var(--line);background:var(--surface);color:var(--fg);text-align:left;text-decoration:none}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-fg)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn.good{background:var(--ok-bg);border-color:var(--ok);opacity:1}.btn.wrong{background:var(--bad-bg);border-color:var(--bad);opacity:1}
+.pt{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;margin-top:8px;border:1px solid var(--line);border-radius:8px;background:var(--soft);cursor:pointer}
+.pt input{width:20px;height:20px;margin:3px 0 0;flex:none;accent-color:var(--ok)}
+.fb{margin-top:12px;padding:12px 14px;border-radius:8px;background:var(--soft)}
+.fb.good{background:var(--ok-bg)}.fb.wrong{background:var(--bad-bg)}
+ol.meth{padding-left:22px}ol.meth li{margin-bottom:10px;max-width:66ch}
+.due{border-left:6px solid var(--accent)}
+@media (max-width:560px){.steps a{flex:1 1 45%;text-align:center}.card{padding:16px}}
+</style>
+</head>
+<body>
+<main>
+<nav class="crumbs" id="crumbs" aria-label="Fil d'Ariane"></nav>
+<div id="view"></div>
+</main>
+<script>
+/* Pour ajouter une matière : un objet de plus dans MATIERES, au même format.
+   regles : t titre, x explication, s [nom de la source, adresse]
+   chasse : q question, c code, a numéro attendu, u adresse
+   qualif : f fait, o choix, a bon choix (0 = premier), e explication
+   cas    : t titre, f faits, e [faits qualifiés, problème, règle, application, conclusion], chacun = liste de points */
+const VERIF="1er janvier 2027";
+const L="https://www.legifrance.gouv.fr/codes/",SP="https://www.service-public.gouv.fr/particuliers/vosdroits/";
+const SRC={
+ legis:["Guide de légistique, Légifrance","https://www.legifrance.gouv.fr/contenu/Media/files/autour-de-la-loi/guide-de-legistique/2024_02_07_fiche_1.3.1_differentes_normes.pdf"],
+ sources:["Les sources du droit, ministère de la Justice","https://www.justice.gouv.fr/justice-france/fondements-principes/sources-du-droit"],
+ a55:["Article 55 de la Constitution, cité par le Conseil constitutionnel","https://www.conseil-constitutionnel.fr/nouveaux-cahiers-du-conseil-constitutionnel/rapport-francais"],
+ a1128:["Article 1128 du Code civil",L+"article_lc/LEGIARTI000032040911"],
+ validite:["Articles 1128 à 1171 du Code civil",L+"id/LEGISCTA000032040930"],
+ a1137:["Article 1137 du Code civil",L+"article_lc/LEGIARTI000036829827"],
+ a1144:["Article 1144 du Code civil",L+"article_lc/LEGIARTI000032040957/2025-02-27"],
+ a2224:["Article 2224 du Code civil, cité par la cour d'appel de Reims","https://www.legifrance.gouv.fr/juri/id/JURITEXT000038137202"],
+ retract:["Droit de rétractation, service-public.gouv.fr",SP+"F10485"],
+ retract2:["Achats en ligne et exceptions, economie.gouv.fr","https://www.economie.gouv.fr/particuliers/mes-droits-conso/gerer-un-litige/achats-et-services-en-ligne-6-conseils-en-cas-de-litige"],
+ conf:["Garantie légale de conformité, service-public.gouv.fr",SP+"F11094"],
+ vices:["Conformité et vices cachés, DGCCRF","https://www.economie.gouv.fr/dgccrf/les-fiches-pratiques/les-garanties-legales-de-conformite-et-contre-les-vices-caches"],
+ a1240:["Articles 1240 et 1241, cours de l'Université numérique juridique francophone","https://cours.unjf.fr/repository/coursefilearea/file.php/61/Cours/02_item/support02.pdf"],
+ parents:["Ce que change la loi du 23 juin 2025, Conseil national des barreaux","https://cnb.avocat.fr/actualite/responsabilite-civile-des-parents-ce-que-change-la-loi-attal-1"],
+ a1242old:["Article 1242, version d'avant la réforme, Légifrance","https://legifrance.gouv.fr/codes/article_lc/LEGIARTI000032041559/2024-08-21"],
+ essai:["Articles L1221-19 à L1221-26 du Code du travail",L+"section_lc/LEGITEXT000006072050/LEGISCTA000019067609/"],
+ licen:["Articles L1232-1 à L1232-14 du Code du travail",L+"section_lc/LEGITEXT000006072050/LEGISCTA000006177858/"],
+ l1471:["Article L1471-1 du Code du travail",L+"id/LEGISCTA000027550102"],
+ cph:["Saisir les prud'hommes, service-public.gouv.fr",SP+"F2360"],
+ penal1:["Code pénal, livre Ier (articles 111-1 à 133-17)","https://legifrance.gouv.fr/codes/section_lc/LEGITEXT000006070719/LEGISCTA000006117596/2026-08-17"],
+ penalp:["Code pénal, partie législative",L+"section_lc/LEGITEXT000006070719/LEGISCTA000006089684/"],
+ a1225:["Article 122-5 du Code pénal",L+"article_lc/LEGIARTI000006417218/2022-01-11"],
+ vol:["Code pénal, chapitre « Du vol »",L+"section_lc/LEGITEXT000006070719/LEGISCTA000006149833/"],
+ a3113:["Article 311-3 du Code pénal",L+"article_lc/LEGIARTI000006418131"],
+ volsp:["Vol, cambriolage, service-public.gouv.fr",SP+"F1523"],
+ benj:["Benjamin, 19 mai 1933, Conseil d'État","https://conseil-etat.fr/decisions-de-justice/jurisprudence/les-grandes-decisions-depuis-1873/conseil-d-etat-19-mai-1933-benjamin"],
+ mors:["Morsang-sur-Orge, 27 octobre 1995, Conseil d'État","https://www.conseil-etat.fr/decisions-de-justice/jurisprudence/les-grandes-decisions-depuis-1873/conseil-d-etat-27-octobre-1995-commune-de-morsang-sur-orge-et-ville-d-aix-en-provence"],
+ silence:["Articles L231-1 à L231-6 du Code des relations entre le public et l'administration",L+"section_lc/LEGITEXT000031366350/LEGISCTA000031367607/"],
+ r421:["Article R421-1 du Code de justice administrative, cité par le Conseil d'État","https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000043482932"],
+ ja:["Saisir le juge administratif, service-public.gouv.fr",SP+"F2478"],
+ reflib:["Référé-liberté, service-public.gouv.fr",SP+"F2551"],
+ refsus:["Référé-suspension, service-public.gouv.fr",SP+"F2549"],
+ a51514:["Statut de l'animal, réponse ministérielle, Assemblée nationale","https://www.assemblee-nationale.fr/dyn/15/questions/QANR5L15QE1957.pdf"],
+ l214:["Articles L214-1 et suivants du Code rural",L+"id/LEGISCTA000022200247/"],
+ l2143:["Articles L214-1 et L214-3, réponse ministérielle, Assemblée nationale","https://www.assemblee-nationale.fr/dyn/12/questions/QANR5L12QE66871.pdf"],
+ a5211:["Articles 521-1 à 521-2 du Code pénal",L+"section_lc/LEGITEXT000006070719/LEGISCTA000006149860/"],
+ a5211b:["Article 521-1 du Code pénal",L+"article_lc/LEGIARTI000044394119"],
+ volani:["Vol d'animaux, réponse ministérielle, Assemblée nationale","https://questions.assemblee-nationale.fr/dyn/15/questions/QANR5L15QE5523.pdf"],
+ abandon:["Protection des animaux, ministère de la Justice","https://www.justice.gouv.fr/sites/default/files/migrations/portail/art_pix/fp_pmaf20110811.pdf"],
+ encadre:["Code de la consommation, annexes sur les garanties",L+"section_lc/LEGITEXT000006069565/LEGISCTA000032887060/2025-12-10"]
+};
+const MATIERES=[
+{id:"bases",t:"Les bases du droit",d:"Quel texte l'emporte quand deux règles se contredisent ?",c:6,
+intro:"Avant d'ouvrir un code, il faut savoir où se place chaque texte. Le droit français n'est pas une liste de règles posées côte à côte : c'est une échelle. Une règle ne tient que si elle respecte celles qui sont au-dessus d'elle. C'est ce qui permet à un citoyen de contester un arrêté, et pas seulement de le subir.",
+regles:[
+{t:"Au sommet, le bloc de constitutionnalité",x:"Ce n'est pas seulement la Constitution de 1958. On y trouve aussi le préambule de 1946, la Déclaration des droits de l'homme de 1789 et la Charte de l'environnement. Un texte de 1789 sert donc encore à juger les lois d'aujourd'hui.",s:"legis"},
+{t:"Les traités passent avant les lois",x:"L'article 55 de la Constitution donne aux traités régulièrement ratifiés ou approuvés, une fois publiés, une autorité supérieure à celle des lois.",s:"a55"},
+{t:"La loi passe avant le règlement",x:"Le Parlement vote la loi. Les décrets et les arrêtés, pris par le pouvoir exécutif, sont des textes réglementaires : ils sont en dessous.",s:"sources"},
+{t:"Chaque texte respecte ceux du dessus",x:"C'est le principe de légalité. Un texte qui méconnaît une norme supérieure est illégal, et cela peut même engager la responsabilité de l'administration.",s:"legis"}],
+piege:"« Plus récent » ne veut pas dire « plus fort ». Un arrêté signé ce matin reste inférieur à une loi de 1905. On compare d'abord le rang, pas la date.",
+chasse:[{q:"Quel article de la Constitution place les traités au-dessus des lois ?",c:"Constitution",a:"55",u:"a55"}],
+qualif:[
+{f:"Un maire signe un texte qui interdit de stationner rue des Lilas.",o:["Une loi","Un règlement","Une norme constitutionnelle"],a:1,e:"Un arrêté municipal est un texte réglementaire. Il doit respecter la loi, les traités et la Constitution."},
+{f:"Un avocat invoque la Déclaration des droits de l'homme de 1789.",o:["Un simple texte historique","Une loi ancienne","Une norme constitutionnelle"],a:2,e:"La Déclaration de 1789 fait partie du bloc de constitutionnalité."}],
+cas:[
+{t:"L'arrêté qui en demande trop",f:"Une loi permet à tout habitant de s'inscrire à un service municipal sans condition de durée de résidence. Un arrêté, signé plus tard, exige deux ans de résidence. Inès, arrivée il y a trois mois, se voit refuser l'inscription.",e:[
+["Inès est une administrée à qui un refus est opposé","L'arrêté est un texte réglementaire","L'autre texte est une loi"],
+["Un arrêté peut-il ajouter une condition que la loi exclut ?"],
+["Une norme doit respecter celles qui ont une force supérieure (principe de légalité)","La loi est supérieure au règlement"],
+["La loi n'exige aucune durée, l'arrêté en exige une : ils se contredisent","La date plus récente de l'arrêté n'y change rien"],
+["L'arrêté est illégal sur ce point","Inès peut contester le refus fondé sur lui"]],s:["legis","sources"]},
+{t:"La loi contre le traité",f:"Un traité ratifié et publié garantit un droit à certaines personnes. Une loi votée cinq ans plus tard supprime ce droit. Marc demande au juge d'appliquer le traité.",e:[
+["Le traité est ratifié et publié","La loi est postérieure au traité"],
+["Une loi plus récente peut-elle écarter un traité ?"],
+["Article 55 de la Constitution : autorité du traité supérieure à celle des lois","Conditions : ratification ou approbation régulière, et publication"],
+["Le traité remplit les conditions de l'énoncé","Le rang compte, pas l'ordre des dates"],
+["Le traité doit l'emporter sur la loi contraire"]],s:["a55"]}]},
+
+{id:"contrats",t:"Droit civil : les contrats",d:"Former un contrat, être trompé, changer d'avis, obtenir une réparation.",c:1,
+intro:"Un contrat n'est pas forcément un papier signé : tu en conclus un quand tu achètes du pain. L'idée de fond est simple : on est tenu parce qu'on l'a voulu. Toute la matière découle de là. Si la volonté a été faussée par un mensonge, le contrat perd sa base. Et quand une des parties est beaucoup plus faible que l'autre, comme un consommateur face à un vendeur, la loi lui donne des droits en plus.",
+regles:[
+{t:"Trois conditions pour un contrat valable",x:"Le consentement des parties, leur capacité de contracter, et un contenu licite et certain. S'il en manque une, la validité du contrat est en cause.",s:"a1128"},
+{t:"Trois vices du consentement",x:"L'erreur, le dol et la violence. Ils ne comptent que s'ils ont été déterminants : sans eux, la personne n'aurait pas contracté, ou à des conditions très différentes (article 1130).",s:"validite"},
+{t:"Le dol : tromper pour obtenir un oui",x:"Ce sont des manœuvres ou des mensonges. Mais se taire peut suffire : cacher exprès une information dont on sait qu'elle est déterminante pour l'autre est aussi un dol.",s:"a1137"},
+{t:"Le délai part de la découverte",x:"Pour l'erreur et le dol, le délai pour demander la nullité court du jour où on les a découverts. Pour la violence, du jour où elle a cessé.",s:"a1144"},
+{t:"Cinq ans en principe",x:"Les actions personnelles ou mobilières se prescrivent par cinq ans, à partir du jour où la personne a connu, ou aurait dû connaître, les faits.",s:"a2224"},
+{t:"Achat à distance : 14 jours pour changer d'avis",x:"Aucune raison à donner. Il y a des exceptions, par exemple les produits personnalisés ou les billets datés.",s:"retract2"},
+{t:"Garantie de conformité : 2 ans",x:"Elle est obligatoire chez un vendeur professionnel et couvre les défauts qui apparaissent dans les deux ans après la délivrance, pour du neuf comme pour de l'occasion.",s:"conf"},
+{t:"Vices cachés : 2 ans après la découverte",x:"C'est une autre garantie. Elle vise un défaut caché qui rend le bien impropre à son usage ou en diminue fortement l'utilité. Le point de départ n'est pas le même.",s:"vices"}],
+piege:"Ne confonds pas trois situations : j'ai changé d'avis (rétractation), le produit a un défaut (garantie), on m'a trompé (dol). Le bon réflexe est de choisir la bonne avant de chercher l'article.",
+chasse:[
+{q:"Quel article donne les trois conditions de validité du contrat ?",c:"Code civil",a:"1128",u:"a1128"},
+{q:"Quel article définit le dol ?",c:"Code civil",a:"1137",u:"a1137"},
+{q:"Quel article dit à partir de quand court le délai pour demander la nullité ?",c:"Code civil",a:"1144",u:"a1144"}],
+qualif:[
+{f:"Un vendeur sait que la maison est inondée chaque hiver. Il ne le dit pas, alors que l'acheteur lui a écrit que ce point était décisif.",o:["Dol","Violence","Simple changement d'avis"],a:0,e:"C'est une dissimulation intentionnelle d'une information que le vendeur sait déterminante : un dol, même sans mensonge prononcé."},
+{f:"Léa reçoit des chaussures commandées en ligne. Elles sont conformes, mais ne lui plaisent plus.",o:["Garantie de conformité","Droit de rétractation","Dol"],a:1,e:"Il n'y a ni défaut ni tromperie. Elle change d'avis après un achat à distance : c'est la rétractation."},
+{f:"Un lave-linge neuf, vendu par un magasin, tombe en panne au bout de 18 mois.",o:["Rétractation","Garantie légale de conformité","Aucun droit"],a:1,e:"Le défaut apparaît dans les deux ans qui suivent la délivrance par un professionnel."}],
+cas:[
+{t:"La voiture accidentée",f:"Karim achète la voiture de Paul, un particulier. Il lui a écrit : « Je n'achète que si elle n'a jamais été accidentée. » Paul sait qu'elle a eu un grave accident, mais il ne répond pas sur ce point. Karim signe. Trois ans plus tard, un garagiste découvre l'accident. Un mois après, Karim veut agir.",e:[
+["Un contrat de vente entre deux particuliers","Paul connaissait l'accident et s'est tu","Karim avait dit que l'information était décisive"],
+["Le silence gardé par un vendeur sur une information déterminante permet-il de faire annuler la vente ?","Karim agit-il à temps, trois ans après ?"],
+["Article 1130 : le vice doit avoir été déterminant","Article 1137 : la dissimulation intentionnelle d'une information déterminante est un dol","Article 1144 : le délai court à partir de la découverte","Article 2224 : cinq ans"],
+["Paul savait, et savait que c'était décisif : le message le prouve","Sans ce silence, Karim n'aurait pas acheté","Le délai n'a commencé qu'il y a un mois"],
+["Karim peut demander la nullité de la vente pour dol","Son action n'est pas prescrite"]],s:["validite","a1137","a1144","a2224"]},
+{t:"Le maillot floqué",f:"Nora commande sur internet un maillot avec son prénom imprimé dessus. Elle le reçoit, sans défaut. Cinq jours plus tard, elle n'en veut plus et demande un remboursement.",e:[
+["Nora est une consommatrice, le vendeur un professionnel","L'achat est fait à distance","Le produit est personnalisé et n'a pas de défaut"],
+["Peut-on se rétracter pour un produit personnalisé acheté à distance ?"],
+["Principe : 14 jours pour se rétracter sans motif","Exception : les produits personnalisés"],
+["Elle est bien dans les 14 jours, le principe semblait donc jouer","Mais le prénom imprimé fait jouer l'exception"],
+["Elle ne peut pas imposer le remboursement par la rétractation","Il en irait autrement si le maillot avait un défaut"]],s:["retract","retract2"]}]},
+
+{id:"responsabilite",t:"Droit civil : la responsabilité",d:"Qui répare quand quelqu'un subit un dommage ?",c:5,
+intro:"Ici, personne n'a signé de contrat. Quelqu'un subit un dommage, et on se demande qui doit le réparer. Le point de départ est la faute : si tu causes un dommage par ta faute, tu répares. Mais le droit a peu à peu admis qu'on réponde aussi d'autres personnes, pour que la victime ne reste pas sans solution. Attention : réparer n'est pas punir. Punir, c'est le droit pénal.",
+regles:[
+{t:"Trois éléments à réunir",x:"Une faute, un dommage, et un lien de causalité entre les deux. C'est la base du raisonnement : il faut vérifier les trois, un par un, sans en sauter.",s:"a1240"},
+{t:"La faute peut être une négligence",x:"L'article 1240 pose le principe. L'article 1241 ajoute qu'on répond aussi de sa négligence et de son imprudence. L'intention de nuire n'est donc pas nécessaire.",s:"a1240"},
+{t:"Les parents répondent de leur enfant mineur",x:"Les parents qui exercent l'autorité parentale sont solidairement responsables, de plein droit, du dommage causé par leur enfant mineur. L'exception : l'enfant confié à un tiers par une décision administrative ou judiciaire.",s:"parents"},
+{t:"Une réforme récente à connaître",x:"Avant la loi du 23 juin 2025, le texte visait les enfants « habitant avec eux ». Cette condition a disparu. Beaucoup de fiches en ligne et de manuels anciens ne sont donc plus à jour.",s:"a1242old"}],
+piege:"Le lien de causalité est l'élément le plus oublié. Une faute et un dommage ne suffisent pas : il faut que l'une ait causé l'autre.",
+chasse:[
+{q:"Quel article pose le principe de la responsabilité pour faute ? (C'était l'ancien 1382.)",c:"Code civil",a:"1240",u:"a1240"},
+{q:"Quel article vise la négligence et l'imprudence ?",c:"Code civil",a:"1241",u:"a1240"},
+{q:"Quel article parle de la responsabilité des parents ?",c:"Code civil",a:"1242",u:"parents"}],
+qualif:[
+{f:"Tom regarde son téléphone en marchant et renverse l'ordinateur d'une inconnue.",o:["Pas de faute, il ne l'a pas fait exprès","Une faute d'imprudence","Une inexécution de contrat"],a:1,e:"L'article 1241 vise l'imprudence. Il n'y a pas de contrat entre eux."},
+{f:"Un enfant de 9 ans casse une vitre. Il a été confié à un tiers par une décision du juge.",o:["Ses parents répondent de plein droit","L'exception s'applique aux parents"],a:1,e:"L'enfant confié à un tiers par une décision judiciaire ou administrative est l'exception prévue par l'article 1242."}],
+cas:[
+{t:"Le ballon et les parents séparés",f:"En octobre 2026, Hugo, 12 ans, casse la vitre d'un voisin avec son ballon. Ses parents sont séparés mais exercent tous les deux l'autorité parentale. Hugo vit chez sa mère. Le voisin réclame la réparation au père, qui répond : « Il n'habite pas chez moi. »",e:[
+["Hugo est mineur et a causé un dommage","Ses deux parents exercent l'autorité parentale","Hugo n'est pas confié à un tiers par une décision"],
+["Le père répond-il du dommage si l'enfant n'habite pas avec lui ?"],
+["Article 1242 du Code civil, alinéa 4, dans sa version issue de la loi du 23 juin 2025","Parents exerçant l'autorité parentale : responsables de plein droit et solidairement"],
+["Les faits datent d'octobre 2026 : la nouvelle version s'applique","La cohabitation n'est plus une condition","L'exception ne joue pas : aucune décision ne confie Hugo à un tiers"],
+["Le père est responsable, solidairement avec la mère","Le voisin peut lui réclamer la réparation"]],s:["parents","a1242old"]},
+{t:"La vitre déjà cassée",f:"Sami roule trop vite à vélo et frôle la vitrine d'un magasin, sans la toucher. Le commerçant voit une fissure et lui demande de payer. La caméra montre que la fissure existait déjà la veille.",e:[
+["Sami a commis une imprudence en roulant trop vite","Le commerçant a bien un dommage, la fissure","La fissure est antérieure au passage de Sami"],
+["Une imprudence oblige-t-elle à réparer un dommage qu'elle n'a pas causé ?"],
+["Articles 1240 et 1241 : faute, dommage et lien de causalité"],
+["La faute et le dommage existent","La vidéo exclut le lien de causalité"],
+["Sami n'a pas à réparer","Un seul élément manquant fait tomber toute la demande"]],s:["a1240"]}]},
+
+{id:"travail",t:"Droit du travail",d:"Période d'essai, licenciement, prud'hommes.",c:2,
+intro:"Le contrat de travail est un contrat, mais pas entre égaux : le salarié travaille sous les ordres de l'employeur. Le Code du travail sert à compenser ce déséquilibre. C'est pour cela qu'il est si attaché aux procédures : un entretien, une lettre, un délai. Ce ne sont pas des détails, c'est ce qui oblige l'employeur à réfléchir et permet au salarié de se défendre.",
+regles:[
+{t:"La période d'essai a une durée maximale",x:"En CDI : deux mois pour les ouvriers et employés, trois mois pour les agents de maîtrise et techniciens, quatre mois pour les cadres (article L1221-19). Avec renouvellement, le total ne dépasse pas quatre, six et huit mois, et un accord doit le permettre.",s:"essai"},
+{t:"Il faut une cause réelle et sérieuse",x:"Tout licenciement pour motif personnel doit être motivé et reposer sur une cause réelle et sérieuse (article L1232-1).",s:"licen"},
+{t:"L'entretien vient avant la décision",x:"L'employeur convoque le salarié avant toute décision, par lettre recommandée ou remise en main propre contre décharge. L'entretien a lieu au moins cinq jours ouvrables après (article L1232-2).",s:"licen"},
+{t:"Le salarié peut être assisté",x:"Par une personne de son choix appartenant à l'entreprise. Sans représentants du personnel, il peut aussi faire appel à un conseiller du salarié (article L1232-4).",s:"licen"},
+{t:"La lettre fixe les motifs",x:"Le licenciement est notifié par lettre recommandée avec avis de réception, au moins deux jours ouvrables après l'entretien. Elle contient les motifs (article L1232-6).",s:"licen"},
+{t:"Douze mois pour contester",x:"Une action sur la rupture du contrat se prescrit par douze mois à partir de la notification (article L1471-1). Pour l'exécution du contrat, c'est en principe deux ans.",s:"l1471"}],
+piege:"Sépare toujours deux questions : le motif (y a-t-il une cause réelle et sérieuse ?) et la procédure (les étapes ont-elles été suivies ?). On peut avoir un bon motif et une mauvaise procédure, ou l'inverse.",
+chasse:[
+{q:"Quel article exige une cause réelle et sérieuse pour un licenciement personnel ?",c:"Code du travail",a:"L1232-1",u:"licen"},
+{q:"Quel article fixe la durée maximale de la période d'essai en CDI ?",c:"Code du travail",a:"L1221-19",u:"essai"},
+{q:"Quel article donne douze mois pour contester la rupture ?",c:"Code du travail",a:"L1471-1",u:"l1471"}],
+qualif:[
+{f:"Un employeur a un vrai motif, mais il envoie la lettre de licenciement sans avoir convoqué le salarié.",o:["Problème de motif","Problème de procédure","Aucun problème"],a:1,e:"Le motif existe, mais l'entretien préalable manque : c'est la procédure qui est en cause."},
+{f:"Une employée en CDI conteste des heures non payées alors qu'elle travaille toujours dans l'entreprise.",o:["Exécution du contrat","Rupture du contrat"],a:0,e:"Le contrat n'est pas rompu. Le délai de douze mois sur la rupture n'est donc pas le bon."}],
+cas:[
+{t:"Le licenciement par SMS",f:"Lundi, le patron de Julie, employée en CDI depuis trois ans, lui écrit par SMS : « Tu es licenciée, inutile de revenir. » Il ne donne aucune raison. Il n'y a eu ni convocation, ni entretien.",e:[
+["Julie est salariée en CDI, hors période d'essai","La rupture vient de l'employeur : c'est un licenciement","Aucun motif, aucune convocation, aucun entretien, un simple SMS"],
+["Un licenciement annoncé par SMS, sans entretien ni motif, respecte-t-il le Code du travail ?"],
+["L1232-1 : cause réelle et sérieuse","L1232-2 : convocation et entretien préalable","L1232-6 : lettre recommandée qui énonce les motifs","L1471-1 : douze mois pour agir"],
+["Motif : rien n'est invoqué","Procédure : aucune étape n'est respectée","Un SMS n'est pas une lettre recommandée avec avis de réception"],
+["Julie peut contester son licenciement, sur le motif et sur la procédure","Elle doit saisir le conseil de prud'hommes dans les douze mois"]],s:["licen","l1471","cph"]},
+{t:"Treize mois trop tard ?",f:"Mehdi reçoit sa lettre de licenciement le 10 janvier 2026. Il pense que le motif est faux. Il saisit le conseil de prud'hommes le 20 février 2027.",e:[
+["Mehdi conteste un licenciement : l'action porte sur la rupture","Notification : 10 janvier 2026. Saisine : 20 février 2027"],
+["L'action est-elle encore recevable ?"],
+["L1471-1 : douze mois à compter de la notification de la rupture"],
+["Il s'est écoulé plus de treize mois","Que le motif soit faux ou non ne change rien à ce stade"],
+["L'action est en principe prescrite","On vérifie toujours le délai avant de discuter le fond"]],s:["l1471","cph"]}]},
+
+{id:"penal",t:"Droit pénal",d:"L'infraction, la tentative, la légitime défense, le vol.",c:3,
+intro:"Le droit pénal est celui où l'État peut priver quelqu'un de liberté. Il est donc très strict : pas de peine sans texte. Une conduite peut être choquante, injuste ou immorale sans être une infraction. Le juge ne peut pas combler un vide parce que le résultat lui déplaît. Ton travail est de vérifier chaque mot du texte, un par un.",
+regles:[
+{t:"Pas de peine sans texte",x:"Nul ne peut être puni d'une peine que la loi ne prévoit pas pour un crime ou un délit, ou que le règlement ne prévoit pas pour une contravention.",s:"penal1"},
+{t:"Trois familles d'infractions",x:"Les contraventions, les délits et les crimes, de la moins grave à la plus grave. L'emprisonnement correspond aux délits, la réclusion criminelle aux crimes.",s:"penal1"},
+{t:"La tentative",x:"Elle suppose un commencement d'exécution, et un échec dû à des circonstances indépendantes de la volonté de l'auteur (article 121-5). Tenter un crime est toujours punissable. Tenter un délit ne l'est que si la loi le prévoit (article 121-4).",s:"penalp"},
+{t:"La légitime défense des personnes",x:"Il faut une atteinte injustifiée, une réaction dans le même temps, un acte nécessaire, et des moyens qui ne soient pas disproportionnés par rapport à la gravité de l'atteinte (article 122-5).",s:"penalp"},
+{t:"Pour défendre un bien, c'est plus strict",x:"L'acte doit être strictement nécessaire et proportionné, et l'homicide volontaire est toujours exclu.",s:"a1225"},
+{t:"Le vol",x:"C'est « la soustraction frauduleuse de la chose d'autrui » (article 311-1). Le vol simple est puni de trois ans d'emprisonnement et 45 000 € d'amende (article 311-3). Des circonstances aggravantes, comme l'effraction, alourdissent la peine.",s:"vol"}],
+piege:"La légitime défense n'est pas une vengeance. Dès que l'attaque est finie, frapper n'est plus se défendre. Les mots « dans le même temps » décident de beaucoup de cas.",
+chasse:[
+{q:"Quel article définit le vol ?",c:"Code pénal",a:"311-1",u:"vol"},
+{q:"Quel article parle de la légitime défense ?",c:"Code pénal",a:"122-5",u:"a1225"},
+{q:"Quel article définit la tentative ?",c:"Code pénal",a:"121-5",u:"penalp"}],
+qualif:[
+{f:"Un homme force la serrure d'une maison pour voler. Une alarme se déclenche et il s'enfuit.",o:["Simple préparation","Commencement d'exécution interrompu malgré lui","Abandon volontaire"],a:1,e:"Il a commencé à agir, et c'est l'alarme, extérieure à sa volonté, qui l'arrête : les critères de la tentative sont réunis."},
+{f:"Une femme prend sur une table un parapluie qu'elle croit sincèrement être le sien.",o:["Vol","Pas de soustraction frauduleuse"],a:1,e:"La chose est à autrui, mais la prise n'est pas frauduleuse : elle se trompe. Service-public rappelle que c'est la volonté de voler qui est réprimée."}],
+cas:[
+{t:"Dix minutes plus tard",f:"Dans la rue, Alex reçoit un coup de poing d'un inconnu, qui s'en va. Dix minutes plus tard, Alex le retrouve assis à une terrasse et le frappe. Il dit s'être défendu.",e:[
+["Alex a d'abord subi une atteinte injustifiée","L'agresseur était parti, puis assis et inoffensif","Alex frappe dix minutes après"],
+["Peut-on invoquer la légitime défense quand l'attaque est terminée ?"],
+["Article 122-5 : atteinte injustifiée, riposte dans le même temps, nécessité, proportion"],
+["L'atteinte injustifiée a bien existé","Mais la riposte n'a pas lieu dans le même temps","Elle n'est pas nécessaire : il n'y a plus de danger"],
+["La légitime défense est exclue","Alex peut être poursuivi pour ses coups, et reste victime du premier"]],s:["penalp"]},
+{t:"La main dans le sac",f:"Dans le métro, Enzo ouvre le sac d'une passagère et saisit le portefeuille. Un voyageur lui attrape le bras avant qu'il ne le sorte. Le portefeuille est resté dans le sac.",e:[
+["Enzo a agi volontairement sur la chose d'autrui","Il n'a pas réussi à emporter le portefeuille","C'est un tiers qui l'a arrêté"],
+["Y a-t-il tentative de vol quand l'auteur est stoppé juste avant d'emporter l'objet ?"],
+["Article 311-1 : définition du vol","Article 121-5 : commencement d'exécution et échec involontaire","Article 121-4 : la tentative d'un délit n'est punie que si la loi le prévoit"],
+["Ouvrir le sac et saisir l'objet : l'exécution a commencé","L'échec vient du voyageur, pas d'un renoncement","Il reste à trouver le texte qui punit la tentative de vol : cherche-le à la fin du chapitre « Du vol »"],
+["Les éléments de la tentative sont réunis","Elle est punissable si tu as bien trouvé le texte qui la prévoit"]],s:["vol","penalp"]}]},
+
+{id:"administratif",t:"Droit administratif",d:"Les pouvoirs du maire, le silence de l'administration, les recours.",c:4,
+intro:"L'administration n'est pas une voisine comme une autre : elle peut t'imposer une décision sans te demander ton accord. En échange, elle doit respecter la loi, et un juge la contrôle. Tout le droit administratif tient dans cet équilibre entre l'intérêt général et les libertés. C'est aussi la matière la plus proche de la science politique.",
+regles:[
+{t:"La liberté est la règle",x:"Avec l'arrêt Benjamin (1933), le juge vérifie qu'une mesure de police répond à un vrai risque de trouble, et qu'elle est proportionnée à ce risque. Un maire ne peut pas tout interdire pour être tranquille.",s:"benj"},
+{t:"La dignité fait partie de l'ordre public",x:"Avec l'arrêt Morsang-sur-Orge (1995), une autorité de police peut interdire une attraction qui porte atteinte à la dignité de la personne humaine, même sans circonstances locales particulières.",s:"mors"},
+{t:"Le silence vaut acceptation, en principe",x:"Deux mois de silence sur une demande valent acceptation (article L231-1 du Code des relations entre le public et l'administration). Mais les exceptions sont nombreuses : pour un recours administratif, le silence vaut rejet (article L231-4).",s:"silence"},
+{t:"Deux mois pour saisir le juge",x:"En général, le délai court à partir de la notification ou de la publication de la décision (article R421-1 du Code de justice administrative).",s:"r421"},
+{t:"Le référé-suspension",x:"Il suspend une décision en attendant le jugement. Il faut une urgence, un doute sérieux sur la légalité, et avoir aussi demandé l'annulation.",s:"refsus"},
+{t:"Le référé-liberté",x:"Il faut une urgence et une atteinte grave et manifestement illégale à une liberté fondamentale. Le juge se prononce en 48 heures, et aucun recours principal n'est exigé.",s:"reflib"}],
+piege:"Une mesure de police peut avoir un but tout à fait légitime et rester illégale, parce qu'une mesure moins lourde aurait suffi. Demande-toi toujours : pouvait-on faire moins ?",
+chasse:[
+{q:"Quel article dit que deux mois de silence valent acceptation ?",c:"Code des relations entre le public et l'administration",a:"L231-1",u:"silence"},
+{q:"Quel article fixe le délai de deux mois pour saisir le juge ?",c:"Code de justice administrative",a:"R421-1",u:"r421"}],
+qualif:[
+{f:"Une préfecture interdit une manifestation prévue demain, sans raison apparente. Les organisateurs veulent une décision avant ce soir.",o:["Référé-suspension","Référé-liberté","Attendre deux mois"],a:1,e:"L'urgence est extrême et une liberté fondamentale est en jeu. Il faudra montrer que l'atteinte est grave et manifestement illégale."},
+{f:"Un habitant a demandé au maire de revenir sur sa décision. Deux mois passent sans réponse.",o:["Son recours est accepté","Son recours est rejeté"],a:1,e:"C'est un recours administratif : l'exception de l'article L231-4 joue, le silence vaut rejet."}],
+cas:[
+{t:"Le maire interdit tout",f:"Une association veut tenir une réunion publique dans une salle. Un groupe opposé annonce sur internet qu'il viendra protester. Le maire interdit toutes les réunions publiques de la commune pendant un mois. La police disposait d'assez d'agents pour sécuriser la salle.",e:[
+["L'arrêté du maire est une mesure de police","Il limite la liberté de réunion","Il est général (toutes les réunions) et long (un mois)"],
+["Un maire peut-il interdire toutes les réunions à cause du risque de trouble que pose une seule d'entre elles ?"],
+["Arrêt Benjamin, 19 mai 1933","La mesure doit répondre à un risque réel et lui être proportionnée"],
+["Un risque existe : l'annonce du groupe opposé","Mais des agents suffisaient à assurer l'ordre : une mesure moins lourde était possible","Viser toutes les réunions pendant un mois va bien au-delà du risque"],
+["L'interdiction est disproportionnée, donc illégale","L'association peut en demander l'annulation, et un référé si la date est proche"]],s:["benj","reflib"]},
+{t:"Le courrier oublié",f:"Claire reçoit le 3 mars la notification d'une décision de la mairie, avec les voies et délais de recours. Elle la range dans un tiroir. Le 10 juin, elle saisit le tribunal administratif, sans avoir écrit à la mairie entre-temps.",e:[
+["Une décision administrative notifiée le 3 mars","Le courrier indiquait les voies et délais de recours","Aucun recours administratif avant le 10 juin"],
+["Le recours de Claire est-il encore recevable ?"],
+["R421-1 du Code de justice administrative : deux mois à partir de la notification"],
+["Entre le 3 mars et le 10 juin, plus de trois mois ont passé","Aucun recours préalable n'a pu prolonger le délai"],
+["Le recours est tardif, donc en principe irrecevable","Même une décision illégale peut ainsi devenir très difficile à attaquer"]],s:["r421","ja"]}]},
+
+{id:"animaux",t:"Droit des animaux",d:"Ni une chose comme les autres, ni une personne.",c:5,
+intro:"L'animal occupe une place étrange dans notre droit. Le Code civil reconnaît qu'il est un être vivant doué de sensibilité, puis ajoute aussitôt qu'il suit le régime des biens. On peut donc le vendre, mais pas le traiter comme un meuble. Cette matière oblige à circuler entre trois codes : civil, rural et pénal. C'est un excellent entraînement.",
+regles:[
+{t:"Un être sensible, soumis au régime des biens",x:"C'est l'article 515-14 du Code civil, issu de la loi du 16 février 2015. Il s'applique sous réserve des lois qui protègent les animaux.",s:"a51514"},
+{t:"La sensibilité était déjà reconnue en 1976",x:"Le Code rural (article L214-1) l'affirmait depuis la loi du 10 juillet 1976. Le Code civil a donc suivi près de quarante ans plus tard.",s:"a51514"},
+{t:"Les mauvais traitements sont interdits",x:"L'article L214-3 du Code rural pose l'interdiction. Les mauvais traitements sont punis par des contraventions, les actes les plus graves par des délits.",s:"l2143"},
+{t:"Sévices graves et actes de cruauté",x:"Trois ans d'emprisonnement et 45 000 € d'amende (article 521-1 du Code pénal, depuis la loi du 30 novembre 2021). Le texte vise l'animal domestique, apprivoisé ou tenu en captivité.",s:"a5211"},
+{t:"Une circonstance aggravante : la présence d'un mineur",x:"Commettre ces actes devant un mineur aggrave l'infraction. La peine monte alors à quatre ans et 60 000 €, hors cas où l'animal est mort.",s:"a5211b"},
+{t:"L'abandon est puni comme les sévices graves",x:"L'abandon d'un animal domestique, apprivoisé ou tenu en captivité encourt les mêmes peines, sauf pour les animaux destinés au repeuplement.",s:"abandon"}],
+piege:"Le délit de l'article 521-1 ne couvre pas l'animal sauvage qui vit en liberté. D'autres textes peuvent le protéger, mais pas celui-là. Vérifie toujours de quel animal parle le texte.",
+chasse:[
+{q:"Quel article reconnaît l'animal comme un être vivant doué de sensibilité ?",c:"Code civil",a:"515-14",u:"a51514"},
+{q:"Quel article punit les sévices graves et les actes de cruauté ?",c:"Code pénal",a:"521-1",u:"a5211"},
+{q:"Quel article reconnaît l'animal comme un être sensible dans le Code rural ?",c:"Code rural",a:"L214-1",u:"l214"}],
+qualif:[
+{f:"Un homme exerce des sévices graves sur un renard sauvage, en pleine forêt.",o:["Délit de l'article 521-1","Hors du champ de l'article 521-1"],a:1,e:"Le renard n'est ni domestique, ni apprivoisé, ni captif. La loi pénale ne s'étend pas par ressemblance : il faut chercher un autre texte."},
+{f:"Quelqu'un prend le chat de sa voisine pour le garder.",o:["Aucune infraction, un chat n'est pas une chose","Un vol"],a:1,e:"L'animal est soumis au régime des biens. Le vol d'animaux relève de l'article 311-1 du Code pénal, comme le rappelle une réponse ministérielle."}],
+cas:[
+{t:"Le chien laissé sur l'aire d'autoroute",f:"En partant en vacances, Bruno attache son chien à un poteau sur une aire d'autoroute et s'en va pour de bon. Une automobiliste le trouve et prévient les gendarmes. Bruno dit : « C'est mon chien, je fais ce que je veux de mes biens. »",e:[
+["Le chien est un animal domestique","Bruno en est le propriétaire","Il l'a laissé définitivement : c'est un abandon"],
+["Le propriétaire d'un animal peut-il l'abandonner au nom de son droit de propriété ?"],
+["Article 515-14 du Code civil : régime des biens, sous réserve des lois de protection","Article 521-1 du Code pénal : l'abandon encourt les peines des sévices graves"],
+["Le régime des biens ne lui donne pas tous les droits : la loi pénale est justement une de ces lois de protection","L'animal est domestique, et l'exception du repeuplement ne joue pas"],
+["L'argument de la propriété ne tient pas","Bruno encourt trois ans d'emprisonnement et 45 000 € d'amende"]],s:["a51514","a5211","abandon"]}]}
+];
+
+const KEY="droit:v1";let S={done:{},notes:{}};
+try{const r=JSON.parse(localStorage.getItem(KEY));if(r&&r.done)S=Object.assign(S,r)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const src=k=>'<a class="src" href="'+SRC[k][1]+'" target="_blank" rel="noopener">Source : '+esc(SRC[k][0])+' ↗</a>';
+const DAY=864e5,NOMS=["Qualifier les faits","Poser le problème de droit","Énoncer la règle","Appliquer la règle aux faits","Conclure"];
+const AIDE=["Traduis l'histoire en mots juridiques : qui est qui, et qu'est-ce qui s'est passé qui compte en droit ?","Une question générale, sans les prénoms.","Le texte et ses conditions. Pas encore les faits.","Reprends chaque condition et dis si elle est remplie, et pourquoi.","Réponds clairement à la question, en une ou deux phrases."];
+const ONG=[["lecon","1. Comprendre"],["chasse","2. Trouver l'article"],["qualif","3. Qualifier"],["cas","4. Cas pratique"]];
+function crumbs(a){$("#crumbs").innerHTML=a.map((x,i)=>i<a.length-1?'<a href="'+x[1]+'">'+esc(x[0])+'</a><span aria-hidden="true">›</span>':'<b>'+esc(x[0])+'</b>').join("")}
+const caseId=(m,i)=>m.id+"/"+i;
+function due(){const o=[];MATIERES.forEach(m=>m.cas.forEach((c,i)=>{const d=S.done[caseId(m,i)];if(d&&d.due<=Date.now())o.push([m,c,i])}));return o}
+
+function home(){
+ document.title="Apprendre le droit";crumbs([["Accueil","index.html"],["Droit"]]);
+ const d=due();
+ $("#view").innerHTML='<h1>Apprendre le droit</h1><p class="lead">Le droit ne s\'apprend pas par cœur, il se pratique. Chaque matière te fait comprendre la règle, la retrouver dans son code, puis l\'utiliser sur une histoire concrète.</p>'
+ +(d.length?'<div class="card due"><h3>À refaire aujourd\'hui</h3>'+d.map(x=>'<p><a href="#'+x[0].id+'/cas/'+x[2]+'">'+esc(x[1].t)+'</a> <span class="small">('+esc(x[0].t)+')</span></p>').join("")+'</div>':'')
+ +'<div class="grid">'+MATIERES.map(m=>{const n=m.cas.filter((c,i)=>S.done[caseId(m,i)]).length;return '<a class="tile" style="--col:var(--c'+m.c+')" href="#'+m.id+'"><b>'+esc(m.t)+'</b><span>'+esc(m.d)+'</span><i>'+n+' cas sur '+m.cas.length+' travaillés</i></a>'}).join("")
+ +'<a class="tile" style="--col:var(--c6)" href="culture-institutions.html"><b>Droit constitutionnel</b><span>Tes cartes sur les institutions de la Ve République.</span><i>Ouvrir les cartes</i></a></div>'
+ +'<h2>La méthode</h2><ol class="meth"><li><b>Comprendre.</b> À quoi sert la règle, avant son numéro. Une règle dont tu connais la raison se retient bien mieux.</li><li><b>Trouver l\'article.</b> Tu le cherches toi-même sur Légifrance. Un juriste ne sait pas tout, il sait où chercher.</li><li><b>Qualifier.</b> Passer du langage courant au mot juridique. « Il m\'a caché un accident » devient « dol ».</li><li><b>Le cas pratique.</b> Le syllogisme : la règle, les faits, la conclusion. C\'est l\'exercice central des études de droit.</li></ol><p class="small">Un cas réussi revient au bout de 7 jours, puis 21. Un cas difficile revient dès le lendemain.</p>'
+ +'<h2>Ce qui est vérifié</h2><p class="small">Règles et sources contrôlées le '+VERIF+'. Chaque règle a son lien vers la source. Les histoires des cas pratiques sont inventées, et leurs corrigés sont une application des règles citées. Le droit change : vérifie la version en vigueur sur <a href="https://www.legifrance.gouv.fr" target="_blank" rel="noopener">Légifrance</a>. Cet espace sert à apprendre, il ne remplace pas un avocat pour un vrai litige.</p>';
+}
+function matiere(m,tab,n){
+ document.title=m.t+" · Droit";crumbs([["Accueil","index.html"],["Droit","#"],[m.t]]);
+ let h='<h1>'+esc(m.t)+'</h1><nav class="steps" aria-label="Étapes">'+ONG.map(o=>'<a href="#'+m.id+'/'+o[0]+'"'+(o[0]===tab?' aria-current="page"':'')+'>'+o[1]+'</a>').join("")+'</nav>';
+ if(tab==="lecon"){
+  h+='<h2>L\'idée de départ</h2><p>'+esc(m.intro)+'</p><h2>Les règles</h2>'+m.regles.map(r=>'<section class="card"><h3>'+esc(r.t)+'</h3><p>'+esc(r.x)+'</p>'+src(r.s)+'</section>').join("")
+  +'<div class="piege"><h3>Le piège</h3><p>'+esc(m.piege)+'</p></div><a class="btn primary" href="#'+m.id+'/chasse">Étape suivante : trouver l\'article</a>';
+ }else if(tab==="chasse"){
+  h+='<h2>Trouve l\'article toi-même</h2><p class="lead">Ouvre <a href="https://www.legifrance.gouv.fr/liste/code" target="_blank" rel="noopener">la liste des codes sur Légifrance</a>, cherche, puis tape le numéro.</p>'
+  +m.chasse.map((c,i)=>'<section class="card" data-i="'+i+'"><h3>'+esc(c.q)+'</h3><p class="small">À chercher dans : '+esc(c.c)+'</p><input type="text" aria-label="Numéro de l\'article" placeholder="Numéro de l\'article"><div class="row"><button class="btn primary ok">Vérifier</button><button class="btn voir">Voir la réponse</button></div><div class="out" aria-live="polite"></div></section>').join("")
+  +'<a class="btn primary" href="#'+m.id+'/qualif">Étape suivante : qualifier</a>';
+ }else if(tab==="qualif"){
+  h+='<h2>Mets le bon mot sur les faits</h2><p class="lead">Lis, décide, et essaie de te justifier à voix haute avant de cliquer.</p>'
+  +m.qualif.map((q,i)=>'<section class="card" data-i="'+i+'"><p class="facts">'+esc(q.f)+'</p><div class="row">'+q.o.map((o,j)=>'<button class="btn ch" data-j="'+j+'">'+esc(o)+'</button>').join("")+'</div><div class="out" aria-live="polite"></div></section>').join("")
+  +'<a class="btn primary" href="#'+m.id+'/cas">Étape suivante : les cas pratiques</a>';
+ }else if(n===undefined){
+  h+='<h2>Choisis un cas</h2><div class="grid">'+m.cas.map((c,i)=>{const d=S.done[caseId(m,i)];return '<a class="tile" style="--col:var(--c'+m.c+')" href="#'+m.id+'/cas/'+i+'"><b>'+esc(c.t)+'</b><i>'+(d?'Dernier score : '+d.pct+' %':'À faire')+'</i></a>'}).join("")+'</div>';
+ }
+ $("#view").innerHTML=h;
+ if(tab==="chasse")$$(".card[data-i]").forEach(el=>{
+  const c=m.chasse[el.dataset.i],inp=el.querySelector("input"),out=el.querySelector(".out");
+  const n=s=>s.toLowerCase().replace(/article|art\.?/g,"").replace(/[^a-z0-9]/g,"");
+  const go=()=>{if(!inp.value.trim())return;const ok=n(inp.value)===n(c.a);out.innerHTML='<div class="fb '+(ok?'good':'wrong')+'">'+(ok?'Oui, article '+esc(c.a)+'. Lis-le en entier avant de continuer.'+src(c.u):'Ce n\'est pas celui-là. Cherche encore, ou affiche la réponse.')+'</div>'};
+  el.querySelector(".ok").onclick=go;inp.onkeydown=e=>{if(e.key==="Enter")go()};
+  el.querySelector(".voir").onclick=()=>{out.innerHTML='<div class="fb">Article '+esc(c.a)+'. Ouvre-le et lis-le en entier.'+src(c.u)+'</div>'};
+ });
+ if(tab==="qualif")$$(".card[data-i]").forEach(el=>{
+  const q=m.qualif[el.dataset.i];el.querySelectorAll(".ch").forEach(b=>b.onclick=()=>{
+   const j=+b.dataset.j,ok=j===q.a;el.querySelectorAll(".ch").forEach((x,k)=>{x.disabled=true;if(k===q.a)x.classList.add("good");else if(k===j)x.classList.add("wrong")});
+   el.querySelector(".out").innerHTML='<div class="fb '+(ok?'good':'wrong')+'"><b>'+(ok?'Exact.':'Pas tout à fait.')+'</b> '+esc(q.e)+'</div>'});
+ });
+}
+function cas(m,i){
+ const c=m.cas[i],id=caseId(m,i);let k=0;const ticks=c.e.map(e=>e.map(()=>false)),rep=(S.notes[id]||[]).slice();
+ document.title=c.t+" · Droit";crumbs([["Accueil","index.html"],["Droit","#"],[m.t,"#"+m.id+"/cas"],[c.t]]);
+ $("#view").innerHTML='<h1>'+esc(c.t)+'</h1><section class="card"><p class="facts">'+esc(c.f)+'</p></section><div id="st"></div>';
+ const st=$("#st");
+ function step(){
+  const s=document.createElement("section");s.className="card";const n=k;
+  s.innerHTML='<h3>Étape '+(n+1)+' sur 5 : '+NOMS[n]+'</h3><p class="small">'+AIDE[n]+'</p><textarea aria-label="'+NOMS[n]+'" placeholder="Écris ou dicte ta réponse"></textarea><div class="row"><button class="btn primary v">Comparer avec le corrigé</button><button class="btn d">Dicter</button></div><p class="small msg" aria-live="polite"></p><div class="out"></div>';
+  st.appendChild(s);const ta=s.querySelector("textarea"),v=s.querySelector(".v"),msg=s.querySelector(".msg");ta.value=rep[n]||"";
+  v.onclick=()=>{
+   if(ta.value.trim().length<4){msg.textContent="Essaie d'abord, même une phrase maladroite : c'est l'effort qui fait retenir.";ta.focus();return}
+   msg.textContent="";rep[n]=ta.value;S.notes[id]=rep;save();s.querySelector(".row").remove();
+   s.querySelector(".out").innerHTML='<p class="small">Coche ce que tu avais, même avec d\'autres mots.</p>'+c.e[n].map((p,j)=>'<label class="pt"><input type="checkbox" data-j="'+j+'"><span>'+esc(p)+'</span></label>').join("")+'<div class="row"><button class="btn primary nx">'+(n<4?'Étape suivante':'Voir mon bilan')+'</button></div>';
+   s.querySelectorAll("input").forEach(x=>x.onchange=()=>{ticks[n][+x.dataset.j]=x.checked});
+   s.querySelector(".nx").onclick=e=>{s.querySelectorAll("input").forEach(x=>x.disabled=true);e.target.remove();k++;k<5?step():bilan()};
+  };
+  s.querySelector(".d").onclick=()=>{const R=window.SpeechRecognition||window.webkitSpeechRecognition;if(!R){msg.textContent="La dictée n'est pas disponible dans ce navigateur. Utilise le micro du clavier.";return}
+   try{const r=new R();r.lang="fr-FR";r.onresult=e=>{ta.value=(ta.value+" "+e.results[0][0].transcript).trim();msg.textContent="Dictée ajoutée."};r.onerror=()=>{msg.textContent="Micro indisponible."};r.start();msg.textContent="J'écoute…"}catch(e){msg.textContent="Micro indisponible."}};
+  if(n>0){s.scrollIntoView({block:"start"});ta.focus({preventScroll:true})}
+ }
+ function bilan(){
+  const a=ticks.flat(),pct=Math.round(100*a.filter(Boolean).length/a.length),old=S.done[id];
+  const r=ticks.map(t=>t.filter(Boolean).length/t.length),low=r.indexOf(Math.min(...r));
+  const days=pct>=80?(old&&old.days>=7?21:7):pct>=50?3:1;
+  S.done[id]={pct,days,due:Date.now()+days*DAY};save();
+  const b=document.createElement("section");b.className="card";
+  b.innerHTML='<h2 style="margin-top:0">Bilan : '+pct+' %</h2><p>'+(pct===100?'Le raisonnement est complet.':'L\'étape à retravailler : <b>'+NOMS[low].toLowerCase()+'</b>.')+' Ce cas reviendra dans '+days+(days>1?' jours.':' jour.')+'</p><h3>Pour relire les textes</h3>'+c.s.map(src).join("")+'<div class="row"><a class="btn primary" href="#'+m.id+'/cas">Autres cas</a><a class="btn" href="#">Toutes les matières</a></div>';
+  st.appendChild(b);b.scrollIntoView({block:"start"});
+ }
+ step();
+}
+function route(){
+ const p=location.hash.slice(1).split("/"),m=MATIERES.find(x=>x.id===p[0]);
+ if(!m)home();else if(p[1]==="cas"&&m.cas[+p[2]]&&p[2]!==undefined)cas(m,+p[2]);else matiere(m,ONG.some(o=>o[0]===p[1])?p[1]:"lecon");
+ window.scrollTo(0,0);
+}
+window.addEventListener("hashchange",route);route();
+</script>
+</body>
+</html>
