@@ -171,6 +171,131 @@ C1|The text *lends itself to* several readings.|Le texte se prête à plusieurs 
 C1|They *drew on* decades of research.|Ils se sont appuyés sur des décennies de recherche.|draw on : puiser dans.
 C1|*Such was* the anger *that* the vote was postponed.|La colère était telle que le vote a été reporté.|such was … that : soutenu.
 C1|The reform is *long overdue*.|Cette réforme aurait dû être faite depuis longtemps.|long overdue.
+A2|The lift is *out of order* again.|L'ascenseur est encore en panne.|out of order : en panne.
+A2|Put the *leftovers* in the fridge.|Mets les restes au frigo.|leftovers : ce qui reste d'un repas.
+A2|He *tripped* on the stairs.|Il a trébuché dans l'escalier.|trip : trébucher. a trip : un voyage.
+A2|My neighbours are very *noisy*.|Mes voisins sont très bruyants.|noise, noisy.
+A2|The *bill*, please.|L'addition, s'il vous plaît.|Une facture, c'est aussi a bill.
+A2|I can't find my *keys* anywhere.|Je ne trouve mes clés nulle part.|not … anywhere : nulle part.
+A2|She *smiled* at me and waved.|Elle m'a souri et m'a fait signe de la main.|wave : faire signe de la main, ou une vague.
+A2|The water is too *shallow* to swim.|L'eau n'est pas assez profonde pour nager.|shallow : peu profond. Contraire : deep.
+A2|We *got lost* in the forest.|On s'est perdus dans la forêt.|get lost : se perdre.
+A2|Is this seat *taken*?|Cette place est prise ?|Utile dans le train ou à la fac.
+A2|He has a *sore throat*.|Il a mal à la gorge.|sore : douloureux. throat : gorge.
+A2|The shop is *on the corner*.|Le magasin est au coin de la rue.|corner : coin.
+A2|I *overslept* this morning.|Je ne me suis pas réveillé ce matin.|oversleep : dormir trop longtemps.
+A2|Could you take the *rubbish* out?|Tu peux sortir les poubelles ?|rubbish en Grande-Bretagne, trash aux États-Unis.
+A2|It's *freezing* outside, take your gloves.|Il gèle dehors, prends tes gants.|freezing : très froid. gloves : des gants.
+A2|The cat is hiding *underneath* the bed.|Le chat se cache sous le lit.|underneath : en dessous.
+A2|She *whispered* something in his ear.|Elle lui a murmuré quelque chose à l'oreille.|whisper : chuchoter.
+A2|I need to *charge* my phone.|Il faut que je recharge mon téléphone.|charge : recharger, ou faire payer.
+A2|He *threw* the ball over the wall.|Il a lancé le ballon par-dessus le mur.|throw, threw, thrown.
+A2|This soup *tastes* strange.|Cette soupe a un goût bizarre.|taste : avoir le goût de, goûter.
+A2|The guard *fell asleep* on his chair.|Le garde s'est endormi sur sa chaise.|fall asleep, fell asleep.
+A2|We have *plenty of* time.|On a largement le temps.|plenty of : bien assez de.
+A2|Her *handwriting* is hard to read.|Son écriture est difficile à lire.|hand + writing.
+A2|The wind *blew* the door open.|Le vent a ouvert la porte.|blow, blew, blown : souffler.
+A2|I *owe* you ten euros.|Je te dois dix euros.|owe : devoir de l'argent.
+A2|Don't *waste* your time on that.|Ne perds pas ton temps avec ça.|waste : gaspiller.
+A2|The stairs are *steep* and narrow.|L'escalier est raide et étroit.|steep : en forte pente.
+A2|He *shook* his head and left.|Il a secoué la tête et il est parti.|shake, shook, shaken.
+A2|There's a *hole* in my pocket.|J'ai un trou dans ma poche.|hole : trou. pocket : poche.
+A2|The chest is *empty*.|Le coffre est vide.|chest : un coffre, ou la poitrine.
+B1|The villagers *warned* us about the forest.|Les villageois nous ont mis en garde contre la forêt.|warn someone about.
+B1|You'd better *duck* when he swings his axe.|Tu ferais mieux de te baisser quand il balance sa hache.|duck : se baisser. axe : hache.
+B1|We're *running low on* ammo.|On commence à manquer de munitions.|run low on. ammo : ammunition.
+B1|The lock is *rusty*, it won't turn.|La serrure est rouillée, elle ne veut pas tourner.|rust : la rouille. won't : refuse de.
+B1|He *sneaked* past the guards.|Il est passé discrètement devant les gardes.|sneak : se faufiler.
+B1|Her *grip* on the rope was slipping.|Sa prise sur la corde glissait.|grip : prise. slip : glisser.
+B1|The bridge looks *sturdy* enough.|Le pont a l'air assez solide.|sturdy : solide, robuste.
+B1|I *swear* I didn't touch anything.|Je jure que je n'ai touché à rien.|swear : jurer, dans les deux sens.
+B1|Someone *tampered with* the brakes.|Quelqu'un a trafiqué les freins.|tamper with : trafiquer, saboter.
+B1|They *dragged* the boat onto the beach.|Ils ont traîné le bateau sur la plage.|drag : traîner, tirer.
+B1|The *wound* isn't deep, you'll be fine.|La blessure n'est pas profonde, ça va aller.|wound : blessure.
+B1|You *startled* me!|Tu m'as fait sursauter !|startle : faire sursauter.
+B1|He's *hiding* something from us.|Il nous cache quelque chose.|hide something from someone.
+B1|We should *split up* and search the house.|On devrait se séparer et fouiller la maison.|La phrase à ne jamais dire dans un film d'horreur.
+B1|The *rumour* turned out to be true.|La rumeur s'est révélée vraie.|turn out to be : se révéler.
+B1|She *slammed* the door behind her.|Elle a claqué la porte derrière elle.|slam : claquer.
+B1|He *barely* escaped with his life.|Il s'en est sorti de justesse.|barely : à peine, de justesse.
+B1|I've got a *hunch* he's lying.|J'ai l'intuition qu'il ment.|a hunch : une intuition.
+B1|The soup *smells delicious*.|La soupe sent délicieusement bon.|Après smell, un adjectif, pas un adverbe.
+B1|They *raised money* for the hospital.|Ils ont récolté de l'argent pour l'hôpital.|raise money : lever des fonds.
+B1|The *crowd* cheered when he appeared.|La foule a applaudi quand il est apparu.|crowd : foule. cheer : acclamer.
+B1|He's *stubborn*, but he means well.|Il est têtu, mais ses intentions sont bonnes.|mean well : vouloir bien faire.
+B1|We *bumped into* an old teacher.|On est tombés par hasard sur un ancien prof.|bump into : croiser par hasard.
+B1|I *nodded*, but I didn't understand.|J'ai hoché la tête, mais je n'ai pas compris.|nod : hocher la tête.
+B1|The town was *flooded* last winter.|La ville a été inondée l'hiver dernier.|flood : inondation, inonder.
+B1|She *struggles* with maths.|Elle a du mal en maths.|struggle with : avoir des difficultés avec.
+B1|His *behaviour* was unacceptable.|Son comportement était inacceptable.|behave : se comporter.
+B1|There must be a *hidden* passage.|Il doit y avoir un passage secret.|hide, hid, hidden.
+B1|The *deal* fell through at the last minute.|L'accord est tombé à l'eau au dernier moment.|fall through : échouer, ne pas se faire.
+B1|He *crept* along the corridor.|Il a avancé à pas de loup dans le couloir.|creep, crept : se glisser sans bruit.
+B1|We *cheered him up* with a film.|On lui a remonté le moral avec un film.|cheer someone up.
+B1|The engine *roared* into life.|Le moteur a démarré en rugissant.|roar : rugir.
+B1|That's a *relief*!|Quel soulagement !|relieved : soulagé.
+B1|I *can't bear* that song.|Je ne supporte pas cette chanson.|can't bear : ne pas supporter.
+B1|He left without a *trace*.|Il est parti sans laisser de trace.|without a trace.
+B2|The suspect *fled* before the police arrived.|Le suspect s'est enfui avant l'arrivée de la police.|flee, fled, fled : fuir.
+B2|The mayor *turned a deaf ear to* their complaints.|Le maire a fait la sourde oreille à leurs plaintes.|turn a deaf ear to.
+B2|He was *torn between* loyalty and justice.|Il était tiraillé entre la loyauté et la justice.|torn : participe de tear, déchirer.
+B2|The city is *on the verge of* collapse.|La ville est au bord de l'effondrement.|on the verge of : sur le point de.
+B2|She *begged* him to spare her brother.|Elle l'a supplié d'épargner son frère.|beg : supplier. spare : épargner.
+B2|They *betrayed* everything we fought for.|Ils ont trahi tout ce pour quoi nous nous sommes battus.|betray : trahir.
+B2|The ship was *wrecked* in the storm.|Le navire a fait naufrage dans la tempête.|wreck : épave, détruire.
+B2|He *held a grudge* for twenty years.|Il a gardé rancune pendant vingt ans.|hold a grudge against someone.
+B2|The *stakes* have never been higher.|Les enjeux n'ont jamais été aussi importants.|the stakes : les enjeux.
+B2|We're *outnumbered*, pull back!|Ils sont plus nombreux que nous, repli !|outnumber : surpasser en nombre.
+B2|The plan has a major *drawback*.|Le plan a un inconvénient majeur.|drawback : inconvénient.
+B2|He *smuggled* weapons across the border.|Il a fait passer des armes en contrebande à la frontière.|smuggle : passer en fraude. border : frontière.
+B2|The council *overturned* the decision.|Le conseil a annulé la décision.|overturn : renverser, annuler.
+B2|She *grew up* in a deprived area.|Elle a grandi dans un quartier défavorisé.|deprived : défavorisé.
+B2|The *witness* refused to testify.|Le témoin a refusé de témoigner.|testify : témoigner devant un tribunal.
+B2|His alibi is *watertight*.|Son alibi est en béton.|watertight : étanche, donc inattaquable.
+B2|They *took advantage of* his kindness.|Ils ont profité de sa gentillesse.|take advantage of : profiter de, abuser de.
+B2|The workers *went on strike* over wages.|Les ouvriers se sont mis en grève à cause des salaires.|go on strike : faire grève.
+B2|He *narrowly* lost the election.|Il a perdu l'élection de peu.|narrowly : de justesse.
+B2|The smell was *overwhelming*.|L'odeur était insoutenable.|overwhelming : écrasant, accablant.
+B2|She *kept a low profile* after the scandal.|Elle s'est faite discrète après le scandale.|keep a low profile.
+B2|We have to *face up to* our past.|Nous devons regarder notre passé en face.|face up to : affronter.
+B2|The *ransom* was paid in cash.|La rançon a été payée en liquide.|ransom : rançon. cash : espèces.
+B2|He's *reckless*, he'll get us killed.|Il est imprudent, il va nous faire tuer.|reckless : inconscient, téméraire.
+B2|The truth will *come out* sooner or later.|La vérité éclatera tôt ou tard.|come out : se savoir.
+B2|The law *bans* smoking in public places.|La loi interdit de fumer dans les lieux publics.|ban : interdire.
+B2|I *took it for* a joke.|J'ai pris ça pour une blague.|take something for : prendre pour.
+B2|The old man *mumbled* a few words.|Le vieil homme a marmonné quelques mots.|mumble : marmonner.
+B2|Support for the party is *dwindling*.|Le soutien au parti s'amenuise.|dwindle : diminuer peu à peu.
+B2|He *stormed out of* the meeting.|Il a quitté la réunion, furieux.|storm out : sortir en colère.
+B2|They *swore an oath* to protect the king.|Ils ont prêté serment de protéger le roi.|swear an oath : prêter serment.
+B2|The evidence was *planted*.|Les preuves ont été placées là exprès.|plant evidence : fabriquer des preuves.
+B2|The tension was *unbearable*.|La tension était insupportable.|bear, unbearable.
+B2|She *talked me into* joining the team.|Elle m'a convaincu de rejoindre l'équipe.|talk someone into doing.
+B2|He *couldn't care less* about the rules.|Il se fiche complètement des règles.|couldn't care less : s'en moquer totalement.
+C1|The regime *clamped down on* dissent.|Le régime a durement réprimé la contestation.|clamp down on : sévir contre.
+C1|His *whereabouts* remain unknown.|On ignore toujours où il se trouve.|whereabouts : l'endroit où se trouve quelqu'un.
+C1|She *saw through* his lies at once.|Elle a tout de suite percé ses mensonges à jour.|see through : ne pas être dupe.
+C1|The speech was *a thinly veiled* threat.|Le discours était une menace à peine voilée.|thinly veiled : à peine voilé.
+C1|The allies are *wary of* his promises.|Les alliés se méfient de ses promesses.|wary of : méfiant envers.
+C1|The uprising was *ruthlessly* crushed.|Le soulèvement a été écrasé sans pitié.|uprising : soulèvement. ruthless : impitoyable.
+C1|He *relinquished* power reluctantly.|Il a abandonné le pouvoir à contrecœur.|relinquish : renoncer à. reluctantly : à contrecœur.
+C1|The ruins are *eerily* quiet.|Les ruines sont d'un calme inquiétant.|eerie : étrange et inquiétant.
+C1|Their friendship *soured* over the years.|Leur amitié s'est dégradée avec les années.|sour : aigre, tourner au vinaigre.
+C1|The report was *scathing*.|Le rapport était cinglant.|scathing : d'une sévérité cinglante.
+C1|He *squandered* his inheritance.|Il a dilapidé son héritage.|squander : gaspiller. inheritance : héritage.
+C1|The government *backtracked on* the tax.|Le gouvernement a fait marche arrière sur la taxe.|backtrack on : revenir sur.
+C1|She is *notoriously* hard to please.|Elle est connue pour être difficile à satisfaire.|notoriously : connu, plutôt en mal.
+C1|The peace is *fragile at best*.|La paix est fragile, pour ne pas dire plus.|at best : dans le meilleur des cas.
+C1|He *harbours* no illusions about politics.|Il ne se fait aucune illusion sur la politique.|harbour : nourrir un sentiment, abriter.
+C1|The crowd *dispersed* without incident.|La foule s'est dispersée sans incident.|disperse : se disperser.
+C1|Her tone was *condescending*.|Son ton était condescendant.|condescending : qui prend de haut.
+C1|The two cases are *strikingly* similar.|Les deux affaires se ressemblent de façon frappante.|strikingly : de façon frappante.
+C1|They were *lulled into* a false sense of security.|On les a bercés d'un faux sentiment de sécurité.|lull : bercer, endormir la méfiance.
+C1|The crisis *laid bare* deep divisions.|La crise a mis à nu de profondes divisions.|lay bare : révéler, mettre à nu.
+C1|He *shrugged off* the criticism.|Il a balayé la critique d'un haussement d'épaules.|shrug : hausser les épaules.
+C1|The treaty is *riddled with* loopholes.|Le traité est plein de failles.|loophole : faille juridique.
+C1|Her resolve never *wavered*.|Sa détermination n'a jamais faibli.|waver : vaciller, hésiter.
+C1|The plot *thickens*.|L'affaire se corse.|Expression toute faite, souvent ironique.
+C1|We are *grappling with* a moral dilemma.|Nous sommes aux prises avec un dilemme moral.|grapple with : se débattre avec.
 `.trim().split("\n").map((l,i)=>{const p=l.split("|");return{id:i,lv:p[0],raw:p[1],en:p[1].replace(/\*/g,""),fr:p[2],n:p[3]}});
 
 /* Test de placement : niveau, question, choix, bon choix */
