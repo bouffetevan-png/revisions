@@ -236,12 +236,12 @@ const TEXTES=[
 /* Sons : titre, explication, paires de mots */
 const SONS=[
 ["I court, i long","ship est bref et relâché, presque entre i et é. sheep est long, avec un vrai sourire.",[["ship","sheep"],["live","leave"],["fill","feel"],["sit","seat"]]],
-["Le TH de think","Langue entre les dents, on souffle. Ce n'est ni un S, ni un F.",[["think","sink"],["three","free"],["thin","tin"],["mouth","mouse"]]],
+["Le TH de think","Langue entre les dents, on souffle. Ce n'est ni un S, ni un F.",[["think","sink"],["three","free"],["thank","tank"],["mouth","mouse"]]],
 ["Le TH de this","Même position, mais la gorge vibre. Ce n'est ni un Z, ni un D.",[["they","day"],["then","den"],["breathe","breeze"],["those","doze"]]],
-["Le H qui s'entend","Un simple souffle, comme pour embuer une vitre. Ne l'ajoute pas là où il n'existe pas.",[["hair","air"],["heat","eat"],["hold","old"],["harm","arm"]]],
-["A de cat, U de cut","cat : bouche grande ouverte. cut : bref, proche d'un a très court.",[["cat","cut"],["bad","bud"],["match","much"],["ran","run"]]],
-["Voyelles longues et courtes","La longueur et le son changent ensemble : full est relâché, fool est tendu.",[["full","fool"],["pull","pool"],["not","note"],["cot","caught"]]],
-["La fin des mots","Le français avale souvent les fins. En anglais, elles changent le sens.",[["walk","walked"],["need","neat"],["price","prize"],["card","cart"]]]
+["Le H qui s'entend","Un simple souffle, comme pour embuer une vitre. Ne l'ajoute pas là où il n'existe pas.",[["hold","old"],["high","eye"],["hate","eight"],["hedge","edge"]]],
+["A de cat, U de cut","cat : bouche grande ouverte. cut : bref, proche d'un a très court.",[["cat","cut"],["bad","bud"],["match","much"],["fan","fun"]]],
+["Voyelles longues et courtes","La longueur et le son changent ensemble : full est relâché, fool est tendu.",[["full","fool"],["look","Luke"],["not","note"],["foot","food"]]],
+["La fin des mots","Le français avale souvent les fins. En anglais, elles changent le sens.",[["walk","walked"],["feed","feet"],["price","prize"],["card","cart"]]]
 ];
 
 /* Sujets : niveau, consigne pour parler ou écrire */
@@ -452,4 +452,16 @@ const RESSOURCES=[
 ["LearnEnglish, test de niveau","Un deuxième avis, gratuit, sur ton niveau.","A2 B1 B2 C1","https://learnenglish.britishcouncil.org/test-your-english"],
 ["Lecture C1 (British Council)","Des textes longs avec préparation et questions.","C1","https://learnenglish.britishcouncil.org/free-resources/reading/c1"],
 ["Format et sujets du C1 Advanced (Cambridge)","Le vrai format de l'examen, avec des exemples de sujets.","B2 C1","https://www.cambridgeenglish.org/exams-and-tests/qualifications/advanced/format/"]
+];
+
+/* Prononciation : titre, explication, [à dire, aide] */
+const PRONON=[
+["Une syllabe plus forte que les autres","Le français donne presque la même force à chaque syllabe. L'anglais en choisit une, plus forte, plus longue, et écrase le reste. Se tromper de syllabe gêne souvent plus la compréhension qu'un son imparfait.",[["photograph","PHO-to-graph"],["photographer","pho-TO-gra-pher"],["comfortable","COMF-ta-ble : trois syllabes, pas quatre"],["develop","de-VE-lop"],["politics","PO-li-tics"],["political","po-LI-ti-cal"]]],
+["Le petit son paresseux","Le son le plus fréquent de l'anglais est un « e » très bref et mou, comme dans « je ». Presque toutes les voyelles non accentuées deviennent ce son. C'est lui qui donne l'air naturel.",[["about","e-BAOUT"],["banana","be-NAA-ne"],["support","se-PORT"],["a cup of tea","a et of sont presque avalés"],["for a moment","for devient fe"],["the problem","the : the avec ce e mou"]]],
+["Les trois fins en -ed","On ne dit jamais « work-ED ». Après un son soufflé : t. Après un son vibrant : d. On n'ajoute une syllabe qu'après t ou d.",[["worked","workt"],["stopped","stopt"],["played","pleyd"],["called","cold"],["wanted","wan-tid : une syllabe de plus"],["needed","nee-did : une syllabe de plus"]]],
+["Les lettres qu'on ne dit pas","L'orthographe anglaise garde des lettres que plus personne ne prononce depuis des siècles.",[["know","le k est muet"],["island","AÏ-lend : le s est muet"],["answer","AAN-se : le w est muet"],["castle","KAA-sel : le t est muet"],["doubt","daout : le b est muet"],["climb","claïm : le b est muet"],["listen","LI-sen : le t est muet"],["Wednesday","WENZ-dey"]]],
+["Attacher les mots","Une consonne finale s'accroche à la voyelle suivante, comme nos liaisons. C'est souvent pour ça que tu n'entends pas les mots séparés dans une série.",[["Turn it off.","tur-ni-toff"],["Not at all.","no-ta-tall"],["Pick it up.","pi-ki-tup"],["An old friend.","a-nold friend"],["Come on in.","co-mo-nin"],["What do you want?","do you se réduit presque à rien"]]],
+["Le rythme : des mots forts, des mots faibles","Les mots qui portent le sens frappent, les petits mots se pressent entre eux. Tape dans tes mains sur les mots en majuscules.",[["I want to go home.","WANT, HOME"],["She can swim, but she can't dive.","SWIM, CAN'T DIVE"],["We should have told them.","TOLD"],["The problem is the price.","PROBLEM, PRICE"],["He went to the shop for some bread.","WENT, SHOP, BREAD"]]],
+["La mélodie","En général, la voix descend à la fin d'une affirmation et des questions en where, what, why. Elle monte pour une question à laquelle on répond oui ou non.",[["Where are you going?","ça descend"],["Are you ready?","ça monte"],["It's over.","ça descend"],["Do you like it?","ça monte"],["I need eggs, milk and bread.","monte, monte, descend"]]],
+["Le R et le W","Pour le R, la langue recule sans rien toucher, et les lèvres s'arrondissent un peu : rien à voir avec le R français. Le W part de lèvres très rondes, comme pour « ou ».",[["red","la langue ne touche rien"],["right","raït, lèvres arrondies"],["very","un vrai v, dents sur la lèvre"],["west","ouest"],["vest","v, pas w"],["world","ou-eu-rld : prends ton temps"]]]
 ];
